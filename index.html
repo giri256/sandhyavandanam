@@ -139,6 +139,14 @@ body{background:var(--bg1);color:var(--txt1);font-family:'Crimson Pro',Georgia,s
 .pi-v{font-family:'Noto Serif Telugu',serif;font-size:.88rem;color:var(--gold2);font-weight:600}
 .pi-e{font-size:.68rem;color:var(--txt3);margin-top:1px;font-style:italic}
 
+/* AUDIO BUTTON */
+.a-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:var(--r-sm);
+  background:var(--glow);border:1px solid var(--border);color:var(--gold2);
+  font-family:'Cinzel',serif;font-size:.68rem;cursor:pointer;transition:var(--t);margin-bottom:10px}
+.a-btn:hover{background:var(--glow2);border-color:var(--gold)}
+.a-btn.playing{background:var(--saffron);color:#fff;border-color:var(--saffron2)}
+.a-btn svg{width:14px;height:14px;fill:currentColor}
+
 /* STEP CARDS */
 .sc{background:linear-gradient(135deg,rgba(201,162,39,.04),rgba(201,162,39,.02));
   border:1px solid var(--border);border-radius:var(--r-lg);padding:20px;
@@ -207,28 +215,16 @@ body.lrn .sk-te,body.lrn .sk-dev,body.lrn .sk-ia{line-height:1}
 /* LANGUAGE VISIBILITY */
 /* all-3 (default) — show all columns */
 body.la .mc2,body.la .mc3{display:block}
-
-/* te only */
 body.lt .mc2,body.lt .mc3{display:none}
 body.lt .m3{grid-template-columns:1fr}
-
-/* dev only */
 body.ld .mc1,body.ld .mc3{display:none}
 body.ld .m3{grid-template-columns:1fr}
-
-/* iast only */
 body.li .mc1,body.li .mc2{display:none}
 body.li .m3{grid-template-columns:1fr}
-
-/* te+dev */
 body.ltd .mc3{display:none}
 body.ltd .m3{grid-template-columns:1fr 1fr}
-
-/* te+iast */
 body.lti .mc2{display:none}
 body.lti .m3{grid-template-columns:1fr 1fr}
-
-/* Sankalpa lang visibility */
 body.lt .sk-dev,body.lt .sk-ia{display:none}
 body.ld .sk-te,body.ld .sk-ia{display:none}
 body.li .sk-te,body.li .sk-dev{display:none}
@@ -249,7 +245,6 @@ body.lti .sk-dev{display:none}
   padding:1px 4px;border-radius:3px;border-bottom:1.5px solid rgba(201,162,39,.42)}
 .plc{color:var(--saffron2);font-weight:700;background:rgba(224,123,39,.11);
   padding:1px 4px;border-radius:3px;border-bottom:1.5px solid rgba(224,123,39,.42)}
-/* learning mode highlights preserved */
 body.lrn .dyn{background:rgba(201,162,39,.22)}
 body.lrn .plc{background:rgba(224,123,39,.2)}
 
@@ -428,61 +423,21 @@ body.lrn .plc{background:rgba(224,123,39,.2)}
 <div id="mobnav"></div>
 <script>
 // ============================================================
-// ASTRONOMY ENGINE — Drik Panchanga (self-contained)
+// ASTRONOMY ENGINE
 // ============================================================
 const D2R=Math.PI/180;
 function mod360(a){return((a%360)+360)%360}
-function jdFromDate(y,m,d,h=12){
-  if(m<=2){y--;m+=12}
-  const A=Math.floor(y/100),B=2-A+Math.floor(A/4);
-  return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+h/24+B-1524.5;
-}
-function ayanamsha(jd){
-  return 23.8567+(jd-2451545.0)/365.25*50.29/3600;
-}
-function sunLon(jd){
-  const T=(jd-2451545)/36525;
-  const L0=mod360(280.46646+36000.76983*T+0.0003032*T*T);
-  const M=mod360(357.52911+35999.05029*T-0.0001537*T*T)*D2R;
-  const C=(1.914602-0.004817*T-0.000014*T*T)*Math.sin(M)
-    +(0.019993-0.000101*T)*Math.sin(2*M)+0.000289*Math.sin(3*M);
-  return mod360(L0+C-ayanamsha(jd));
-}
-function moonLon(jd){
-  const T=(jd-2451545)/36525;
-  const L1=mod360(218.3164477+481267.88123421*T);
-  const D=mod360(297.8501921+445267.1114034*T)*D2R;
-  const M=mod360(357.5291092+35999.0502909*T)*D2R;
-  const Mp=mod360(134.9633964+477198.8675055*T)*D2R;
-  const F=mod360(93.2720950+483202.0175233*T)*D2R;
-  const c=6.288774*Math.sin(Mp)+1.274027*Math.sin(2*D-Mp)
-    +0.658314*Math.sin(2*D)+0.213618*Math.sin(2*Mp)
-    -0.185116*Math.sin(M)-0.114332*Math.sin(2*F)
-    +0.058793*Math.sin(2*D-2*Mp)+0.057066*Math.sin(2*D-M-Mp)
-    +0.053322*Math.sin(2*D+Mp)+0.045758*Math.sin(2*D-M)
-    -0.040923*Math.sin(M-Mp)-0.034720*Math.sin(D)
-    -0.030383*Math.sin(M+Mp)+0.015327*Math.sin(2*D-2*F)
-    -0.012528*Math.sin(Mp+2*F)+0.010980*Math.sin(Mp-2*F);
-  return mod360(L1+c-ayanamsha(jd));
-}
+function jdFromDate(y,m,d,h=12){if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+h/24+B-1524.5;}
+function ayanamsha(jd){return 23.8567+(jd-2451545.0)/365.25*50.29/3600;}
+function sunLon(jd){const T=(jd-2451545)/36525;const L0=mod360(280.46646+36000.76983*T+0.0003032*T*T);const M=mod360(357.52911+35999.05029*T-0.0001537*T*T)*D2R;const C=(1.914602-0.004817*T-0.000014*T*T)*Math.sin(M)+(0.019993-0.000101*T)*Math.sin(2*M)+0.000289*Math.sin(3*M);return mod360(L0+C-ayanamsha(jd));}
+function moonLon(jd){const T=(jd-2451545)/36525;const L1=mod360(218.3164477+481267.88123421*T);const D=mod360(297.8501921+445267.1114034*T)*D2R;const M=mod360(357.5291092+35999.0502909*T)*D2R;const Mp=mod360(134.9633964+477198.8675055*T)*D2R;const F=mod360(93.2720950+483202.0175233*T)*D2R;const c=6.288774*Math.sin(Mp)+1.274027*Math.sin(2*D-Mp)+0.658314*Math.sin(2*D)+0.213618*Math.sin(2*Mp)-0.185116*Math.sin(M)-0.114332*Math.sin(2*F)+0.058793*Math.sin(2*D-2*Mp)+0.057066*Math.sin(2*D-M-Mp)+0.053322*Math.sin(2*D+Mp)+0.045758*Math.sin(2*D-M)-0.040923*Math.sin(M-Mp)-0.034720*Math.sin(D)-0.030383*Math.sin(M+Mp)+0.015327*Math.sin(2*D-2*F)-0.012528*Math.sin(Mp+2*F)+0.010980*Math.sin(Mp-2*F);return mod360(L1+c-ayanamsha(jd));}
 function getTithi(jd){const d=mod360(moonLon(jd)-sunLon(jd));const t=Math.floor(d/12)+1;return t>30?1:t;}
 function getNakshatra(jd){return Math.floor(moonLon(jd)/(360/27))+1;}
 function getWeekday(jd){return Math.floor(jd+1.5)%7;}
 function getAyana(jd){const s=sunLon(jd);return(s>=90&&s<270)?'d':'u';}
-
-// CORRECT Samvatsara using South Indian Shaka reckoning
-function getShaka(date){
-  const y=date.getFullYear(),m=date.getMonth()+1,d=date.getDate();
-  let shaka=y-78;
-  // Approximation for Ugadi threshold (March 19 matches 2026 exactly)
-  if(m<3||(m===3&&d<19)){shaka=y-79;}
-  return shaka;
-}
+function getShaka(date){const y=date.getFullYear(),m=date.getMonth()+1,d=date.getDate();let shaka=y-78;if(m<3||(m===3&&d<19)){shaka=y-79;}return shaka;}
 function getSamvat(date){return((getShaka(date)+11)%60+60)%60;}
 
-// ============================================================
-// LOOKUP TABLES — exact from words.txt
-// ============================================================
 const SAM_TE=['ప్రభవ','విభవ','శుక్ల','ప్రమోదూత','ప్రజోత్పత్తి','అంగీరస','శ్రీముఖ','భావ','యువ','ధాతృ','ఈశ్వర','బహుధాన్య','ప్రమాది','విక్రమ','వృష','చిత్రభాను','సుభాను','తారణ','పార్థివ','వ్యయ','సర్వజిత్','సర్వధారి','విరోధి','వికృతి','ఖర','నందన','విజయ','జయ','మన్మథ','దుర్ముఖి','హేవిళంబి','విళంబి','వికారి','శార్వరి','ప్లవ','శుభకృత్','శోభకృత్','క్రోధి','విశ్వావసు','పరాభవ','ప్లవంగ','కీలక','సౌమ్య','సాధారణ','విరోధికృత్','పరిధావి','ప్రమాదీచ','ఆనంద','రాక్షస','నల','పింగళ','కాళయుక్తి','సిద్ధార్థి','రౌద్ర','దుర్మతి','దుందుభి','రుధిరోద్గారి','రక్తాక్షి','క్రోధన','క్షయ'];
 const SAM_DEV=['प्रभव','विभव','शुक्ल','प्रमोदूत','प्रजोत्पत्ति','अंगीरस','श्रीमुख','भाव','युव','धातृ','ईश्वर','बहुधान्य','प्रमादि','विक्रम','वृष','चित्रभानु','सुभानु','तारण','पार्थिव','व्यय','सर्वजित्','सर्वधारि','विरोधि','विकृति','खर','नन्दन','विजय','जय','मन्मथ','दुर्मुखि','हेविळंबि','विळंबि','विकारि','शार्वरि','प्लव','शुभकृत्','शोभकृत्','क्रोधि','विश्वावसु','पराभव','प्लवंग','कीलक','सौम्य','साधारण','विरोधिकृत्','परिधावि','प्रमादीच','आनन्द','राक्षस','नल','पिंगळ','काळयुक्ति','सिद्धार्थि','रौद्र','दुर्मति','दुन्दुभि','रुधिरोद्गारि','रक्ताक्षि','क्रोधन','क्षय'];
 const SAM_IAST=['prabhava','vibhava','śukla','pramōdūta','prajōtpatti','aṅgīrasa','śrīmukha','bhāva','yuva','dhātṛ','īśvara','bahudhānya','pramādi','vikrama','vṛṣa','citrabhānu','subhānu','tāraṇa','pārthiva','vyaya','sarvajit','sarvadhāri','virōdhi','vikṛti','khara','nandana','vijaya','jaya','manmatha','durmukhi','hēviḷaṃbi','viḷaṃbi','vikāri','śārvari','plava','śubhakṛt','śōbhakṛt','krōdhi','viśvāvasu','parābhava','plavaṃga','kīlaka','saumya','sādhāraṇa','virōdhikṛt','paridhāvi','pramādīca','ānanda','rākṣasa','nala','piṃgaḷa','kāḷayukti','siddhārthi','raudra','durmati','dundubhi','rudhirōdgāri','raktākṣi','krōdhana','kṣaya'];
@@ -511,467 +466,254 @@ const M_SK_TE=['చైత్ర మాసే','వైశాఖ మాసే','�
 const M_SK_DEV=['चैत्र मासे','वैशाख मासे','ज्येष्ठ मासे','आषाढ मासे','श्रावण मासे','भाद्रपद मासे','आश्वयुज मासे','कार्तिक मासे','मार्गशिर मासे','पौष मासे','माघ मासे','फाल्गुण मासे'];
 const M_SK_IA=['caitra māsē','vaiśākha māsē','jyēṣṭha māsē','āṣāḍha māsē','śrāvaṇa māsē','bhādrapada māsē','āśvayuja māsē','kārtika māsē','mārgaśira māsē','pauṣa māsē','māgha māsē','phālguṇa māsē'];
 
-const AYANA={
-  u:{te:'ఉత్తరాయణే',dev:'उत्तरायणे',ia:'uttarāyaṇē',en:'Uttarayana'},
-  d:{te:'దక్షిణాయనే',dev:'दक्षिणायने',ia:'dakṣiṇāyanē',en:'Dakshinayana'}
-};
-const RITU=[
-  {te:'వసంత ఋతౌ',dev:'वसन्त ऋतौ',ia:'vasanta ṛtau',en:'Vasanta'},
-  {te:'గ్రీష్మ ఋతౌ',dev:'ग्रीष्म ऋतौ',ia:'grīṣma ṛtau',en:'Greeshma'},
-  {te:'వర్ష ఋతౌ',dev:'वर्ष ऋतौ',ia:'varṣa ṛtau',en:'Varsha'},
-  {te:'శరద్ ఋతౌ',dev:'शरद् ऋतौ',ia:'śarad ṛtau',en:'Sharad'},
-  {te:'హేమంత ఋతౌ',dev:'हेमन्त ऋतौ',ia:'hēmanta ṛtau',en:'Hemanta'},
-  {te:'శిశిర ఋతౌ',dev:'शिशिर ऋतौ',ia:'śiśira ṛtau',en:'Shishira'}
-];
+const AYANA={u:{te:'ఉత్తరాయణే',dev:'उत्तरायणे',ia:'uttarāyaṇē',en:'Uttarayana'},d:{te:'దక్షిణాయనే',dev:'दक्षिणायने',ia:'dakṣiṇāyanē',en:'Dakshinayana'}};
+const RITU=[{te:'వసంత ఋతౌ',dev:'वसन्त ऋतौ',ia:'vasanta ṛtau'},{te:'గ్రీష్మ ఋతౌ',dev:'ग्रीष्म ऋतौ',ia:'grīṣma ṛtau'},{te:'వర్ష ఋతౌ',dev:'वर्ष ऋतौ',ia:'varṣa ṛtau'},{te:'శరద్ ఋతౌ',dev:'शरद् ऋतौ',ia:'śarad ṛtau'},{te:'హేమంత ఋతౌ',dev:'हेमन्त ऋतौ',ia:'hēmanta ṛtau'},{te:'శిశిర ఋతౌ',dev:'शिशिर ऋतौ',ia:'śiśira ṛtau'}];
 
 // ============================================================
-// GEOGRAPHY
+// GEOGRAPHY & CITIES
 // ============================================================
-const TIRTHAS=[
-  {n:'Srisaila',lt:16.0777,ln:78.8681,te:'శ్రీశైలస్య',dev:'श्रीशैलस्य',ia:'śrīśailasya'},
-  {n:'Tirupati',lt:13.6288,ln:79.4192,te:'తిరుపతేః',dev:'तिरुपतेः',ia:'tirupatēḥ'},
-  {n:'Varanasi',lt:25.3176,ln:82.9739,te:'కాశ్యాః',dev:'काश्याः',ia:'kāśyāḥ'},
-  {n:'Puri',lt:19.8135,ln:85.8312,te:'జగన్నాథస్య',dev:'जगन्नाथस्य',ia:'jagannāthasya'},
-  {n:'Rameswaram',lt:9.2881,ln:79.3174,te:'రామేశ్వరస్య',dev:'रामेश्वरस्य',ia:'rāmēśvarasya'},
-  {n:'Badrinath',lt:30.7433,ln:79.4938,te:'బదరీనాథస్య',dev:'बदरीनाथस्य',ia:'badarīnāthasya'},
-  {n:'Dwarka',lt:22.2442,ln:68.9685,te:'ద్వారకాయాః',dev:'द्वारकायाः',ia:'dvārakāyāḥ'},
-  {n:'Somnath',lt:20.8880,ln:70.4010,te:'సోమనాథస్య',dev:'सोमनाथस्य',ia:'sōmanāthasya'},
-  {n:'Mathura',lt:27.4924,ln:77.6737,te:'మధురాయాః',dev:'मधुरायाः',ia:'madhurāyāḥ'},
-  {n:'Pandharpur',lt:17.6742,ln:75.3311,te:'పండరీపురస్య',dev:'पण्डरीपुरस्य',ia:'paṇḍarīpurasya'},
-  {n:'Nasik',lt:20.0059,ln:73.7891,te:'నాసిక్‌తః',dev:'नासिकतः',ia:'nāsikataḥ'},
-  {n:'Udupi',lt:13.3409,ln:74.7421,te:'ఉడుపేః',dev:'उडुपेः',ia:'uḍupēḥ'},
-  {n:'Guruvayur',lt:10.5939,ln:76.0422,te:'గురువాయూపురస్య',dev:'गुरुवायूपुरस्य',ia:'guruvāyūpurasya'},
-  {n:'Kedarnath',lt:30.7346,ln:79.0669,te:'కేదారనాథస్య',dev:'केदारनाथस्य',ia:'kēdāranāthasya'},
-  {n:'Haridwar',lt:29.9457,ln:78.1642,te:'హరిద్వారస్య',dev:'हरिद्वारस्य',ia:'haridvārasya'},
-  {n:'Gaya',lt:24.7955,ln:85.0002,te:'గయాయాః',dev:'गयायाः',ia:'gayāyāḥ'},
-  {n:'Kurukshetra',lt:29.9695,ln:76.8783,te:'కురుక్షేత్రస్య',dev:'कुरुक्षेत्रस्य',ia:'kurukṣētrasya'},
-  {n:'Ayodhya',lt:26.7922,ln:82.1998,te:'అయోధ్యాయాః',dev:'अयोध्यायाः',ia:'ayōdhyāyāḥ'},
-];
-const RIVERS=[
-  {n:'Ganga',lt:25.4,ln:82.0,te:'గంగా',dev:'गंगा',ia:'gaṅgā'},
-  {n:'Yamuna',lt:27.5,ln:78.1,te:'యమునా',dev:'यमुना',ia:'yamunā'},
-  {n:'Godavari',lt:17.0,ln:80.5,te:'గోదావరి',dev:'गोदावरी',ia:'gōdāvari'},
-  {n:'Krishna',lt:15.9,ln:78.9,te:'కృష్ణా',dev:'कृष्णा',ia:'kṛṣṇā'},
-  {n:'Kaveri',lt:11.5,ln:77.5,te:'కావేరి',dev:'कावेरी',ia:'kāvēri'},
-  {n:'Narmada',lt:23.0,ln:77.0,te:'నర్మదా',dev:'नर्मदा',ia:'narmadā'},
-  {n:'Tungabhadra',lt:15.3,ln:76.8,te:'తుంగభద్రా',dev:'तुंगभद्रा',ia:'tuṅgabhadrā'},
-  {n:'Mahanadi',lt:20.5,ln:84.5,te:'మహానది',dev:'महानदी',ia:'mahānadī'},
-  {n:'Brahmaputra',lt:27.0,ln:91.0,te:'బ్రహ్మపుత్రా',dev:'ब्रह्मपुत्रा',ia:'brahmaputrā'},
-  {n:'Tapti',lt:21.0,ln:73.5,te:'తాపీ',dev:'तापी',ia:'tāpī'},
-];
-const DIR={
-  n:{te:'ఉత్తర ప్రదేశే',dev:'उत्तर प्रदेशे',ia:'uttara pradēśē'},
-  s:{te:'దక్షిణ ప్రదేశే',dev:'दक्षिण प्रदेशे',ia:'dakṣiṇa pradēśē'},
-  e:{te:'పూర్వ ప్రదేశే',dev:'पूर्व प्रदेशे',ia:'pūrva pradēśē'},
-  w:{te:'పశ్చిమ ప్రదేశే',dev:'पश्चिम प्रदेशे',ia:'paścima pradēśē'},
-  ne:{te:'ఈశాన్య ప్రదేశే',dev:'ईशान्य प्रदेशे',ia:'īśānya pradēśē'},
-  nw:{te:'వాయవ్య ప్రదేశే',dev:'वायव्य प्रदेशे',ia:'vāyavya pradēśē'},
-  se:{te:'ఆగ్నేయ ప్రదేశే',dev:'आग्नेय प्रदेशे',ia:'āgnēya pradēśē'},
-  sw:{te:'నైరుతి ప్రదేశే',dev:'नैरुति प्रदेशे',ia:'nairuti pradēśē'},
-  c:{te:'సమీపే',dev:'समीपे',ia:'samīpē'}
-};
+const TIRTHAS=[{n:'Srisaila',lt:16.0777,ln:78.8681,te:'శ్రీశైలస్య',dev:'श्रीशैलस्य',ia:'śrīśailasya'},{n:'Tirupati',lt:13.6288,ln:79.4192,te:'తిరుపతేః',dev:'तिरुपतेः',ia:'tirupatēḥ'},{n:'Varanasi',lt:25.3176,ln:82.9739,te:'కాశ్యాః',dev:'काश्याः',ia:'kāśyāḥ'},{n:'Rameswaram',lt:9.2881,ln:79.3174,te:'రామేశ్వరస్య',dev:'रामेश्वरस्य',ia:'rāmēśvarasya'}];
+const RIVERS=[{n:'Ganga',lt:25.4,ln:82.0,te:'గంగా',dev:'गंगा',ia:'gaṅgā'},{n:'Yamuna',lt:27.5,ln:78.1,te:'యమునా',dev:'यमुना',ia:'yamunā'},{n:'Godavari',lt:17.0,ln:80.5,te:'గోదావరి',dev:'गोदावरी',ia:'gōdāvari'},{n:'Krishna',lt:15.9,ln:78.9,te:'కృష్ణా',dev:'कृष्णा',ia:'kṛṣṇā'},{n:'Kaveri',lt:11.5,ln:77.5,te:'కావేరి',dev:'कावेरी',ia:'kāvēri'}];
+const DIR={n:{te:'ఉత్తర ప్రదేశే',dev:'उत्तर प्रदेशे',ia:'uttara pradēśē'},s:{te:'దక్షిణ ప్రదేశే',dev:'दक्षिण प्रदेशे',ia:'dakṣiṇa pradēśē'},e:{te:'పూర్వ ప్రదేశే',dev:'पूर्व प्रदेशे',ia:'pūrva pradēśē'},w:{te:'పశ్చిమ ప్రదేశే',dev:'पश्चिम प्रदेशे',ia:'paścima pradēśē'},ne:{te:'ఈశాన్య ప్రదేశే',dev:'ईशान्य प्रदेशे',ia:'īśānya pradēśē'},nw:{te:'వాయవ్య ప్రదేశే',dev:'वायव्य प्रदेशे',ia:'vāyavya pradēśē'},se:{te:'ఆగ్నేయ ప్రదేశే',dev:'आग्नेय प्रदेशे',ia:'āgnēya pradēśē'},sw:{te:'నైరుతి ప్రదేశే',dev:'नैरुति प्रदेशे',ia:'nairuti pradēśē'},c:{te:'సమీపే',dev:'समीपे',ia:'samīpē'}};
 
-function hav(a,b,c,d){const R=6371,dA=(c-a)*D2R,dB=(d-b)*D2R;
-  const x=Math.sin(dA/2)**2+Math.cos(a*D2R)*Math.cos(c*D2R)*Math.sin(dB/2)**2;
-  return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
-function dirKey(t,la,lo){
-  const dLa=la-t.lt,dLo=lo-t.ln;
-  if(Math.abs(dLa)<0.5&&Math.abs(dLo)<0.5)return'c';
-  const n=dLa>0,e=dLo>0,a=Math.abs(dLa),b=Math.abs(dLo);
-  if(a>b*1.8)return n?'n':'s';if(b>a*1.8)return e?'e':'w';
-  return(n?'n':'s')+(e?'e':'w');
-}
-function calcLS(lat,lon,city){
-  const t=TIRTHAS.map(x=>({...x,d:hav(lat,lon,x.lt,x.ln)})).sort((a,b)=>a.d-b.d)[0];
-  const dk=dirKey(t,lat,lon);const d=DIR[dk];
-  const rv=RIVERS.map(x=>({...x,d:hav(lat,lon,x.lt,x.ln)})).sort((a,b)=>a.d-b.d);
-  const r1=rv[0],r2=rv[1];
-  return{t,d,r1,r2,
-    disp:`${t.te} ${d.te} · ${r1.te}–${r2.te} మధ్యే`,city:city||`${lat.toFixed(2)}°,${lon.toFixed(2)}°`};
-}
-
-// Cities
-const CITIES=[
-  {n:'Hyderabad',s:'TS',lt:17.385,ln:78.487},{n:'Secunderabad',s:'TS',lt:17.440,ln:78.498},
-  {n:'Warangal',s:'TS',lt:17.978,ln:79.594},{n:'Nizamabad',s:'TS',lt:18.673,ln:78.094},
-  {n:'Karimnagar',s:'TS',lt:18.439,ln:79.129},{n:'Khammam',s:'TS',lt:17.247,ln:80.151},
-  {n:'Nalgonda',s:'TS',lt:17.058,ln:79.268},{n:'Mahbubnagar',s:'TS',lt:16.738,ln:77.984},
-  {n:'Visakhapatnam',s:'AP',lt:17.687,ln:83.218},{n:'Vijayawada',s:'AP',lt:16.506,ln:80.648},
-  {n:'Guntur',s:'AP',lt:16.307,ln:80.437},{n:'Tirupati',s:'AP',lt:13.629,ln:79.419},
-  {n:'Nellore',s:'AP',lt:14.443,ln:79.987},{n:'Kurnool',s:'AP',lt:15.828,ln:78.037},
-  {n:'Kadapa',s:'AP',lt:14.467,ln:78.824},{n:'Anantapur',s:'AP',lt:14.682,ln:77.601},
-  {n:'Kakinada',s:'AP',lt:16.989,ln:82.247},{n:'Rajahmundry',s:'AP',lt:17.001,ln:81.804},
-  {n:'Eluru',s:'AP',lt:16.711,ln:81.095},{n:'Ongole',s:'AP',lt:15.506,ln:80.050},
-  {n:'Srisailam',s:'AP',lt:16.078,ln:78.868},{n:'Amaravati',s:'AP',lt:16.573,ln:80.356},
-  {n:'Chennai',s:'TN',lt:13.083,ln:80.271},{n:'Coimbatore',s:'TN',lt:11.017,ln:76.956},
-  {n:'Madurai',s:'TN',lt:9.925,ln:78.120},{n:'Tiruchirappalli',s:'TN',lt:10.791,ln:78.705},
-  {n:'Tirunelveli',s:'TN',lt:8.714,ln:77.757},{n:'Vellore',s:'TN',lt:12.917,ln:79.133},
-  {n:'Thanjavur',s:'TN',lt:10.787,ln:79.138},{n:'Kanchipuram',s:'TN',lt:12.838,ln:79.701},
-  {n:'Rameswaram',s:'TN',lt:9.288,ln:79.317},{n:'Kumbakonam',s:'TN',lt:10.962,ln:79.395},
-  {n:'Bangalore',s:'KA',lt:12.972,ln:77.595},{n:'Mysore',s:'KA',lt:12.296,ln:76.639},
-  {n:'Hubli',s:'KA',lt:15.365,ln:75.124},{n:'Mangalore',s:'KA',lt:12.914,ln:74.856},
-  {n:'Bellary',s:'KA',lt:15.139,ln:76.921},{n:'Belgaum',s:'KA',lt:15.850,ln:74.498},
-  {n:'Udupi',s:'KA',lt:13.341,ln:74.742},{n:'Dharwad',s:'KA',lt:15.459,ln:75.008},
-  {n:'Gulbarga',s:'KA',lt:17.330,ln:76.834},{n:'Bijapur',s:'KA',lt:16.830,ln:75.710},
-  {n:'Mumbai',s:'MH',lt:19.076,ln:72.878},{n:'Pune',s:'MH',lt:18.520,ln:73.857},
-  {n:'Nagpur',s:'MH',lt:21.146,ln:79.088},{n:'Nashik',s:'MH',lt:20.006,ln:73.789},
-  {n:'Aurangabad',s:'MH',lt:19.876,ln:75.343},{n:'Solapur',s:'MH',lt:17.681,ln:75.906},
-  {n:'Kolhapur',s:'MH',lt:16.705,ln:74.243},{n:'Pandharpur',s:'MH',lt:17.674,ln:75.331},
-  {n:'Shirdi',s:'MH',lt:19.767,ln:74.477},{n:'New Delhi',s:'DL',lt:28.614,ln:77.209},
-  {n:'Noida',s:'UP',lt:28.536,ln:77.391},{n:'Gurgaon',s:'HR',lt:28.460,ln:77.027},
-  {n:'Lucknow',s:'UP',lt:26.847,ln:80.946},{n:'Kanpur',s:'UP',lt:26.450,ln:80.332},
-  {n:'Varanasi',s:'UP',lt:25.318,ln:82.974},{n:'Agra',s:'UP',lt:27.177,ln:78.008},
-  {n:'Allahabad',s:'UP',lt:25.436,ln:81.846},{n:'Mathura',s:'UP',lt:27.492,ln:77.674},
-  {n:'Ayodhya',s:'UP',lt:26.792,ln:82.200},{n:'Vrindavan',s:'UP',lt:27.570,ln:77.686},
-  {n:'Gorakhpur',s:'UP',lt:26.761,ln:83.373},{n:'Varanasi',s:'UP',lt:25.318,ln:82.974},
-  {n:'Jaipur',s:'RJ',lt:26.912,ln:75.787},{n:'Jodhpur',s:'RJ',lt:26.239,ln:73.024},
-  {n:'Udaipur',s:'RJ',lt:24.585,ln:73.713},{n:'Ajmer',s:'RJ',lt:26.450,ln:74.640},
-  {n:'Pushkar',s:'RJ',lt:26.490,ln:74.551},{n:'Bikaner',s:'RJ',lt:28.023,ln:73.312},
-  {n:'Ahmedabad',s:'GJ',lt:23.023,ln:72.571},{n:'Surat',s:'GJ',lt:21.170,ln:72.831},
-  {n:'Vadodara',s:'GJ',lt:22.307,ln:73.181},{n:'Rajkot',s:'GJ',lt:22.304,ln:70.802},
-  {n:'Dwarka',s:'GJ',lt:22.244,ln:68.969},{n:'Somnath',s:'GJ',lt:20.888,ln:70.401},
-  {n:'Kolkata',s:'WB',lt:22.573,ln:88.364},{n:'Howrah',s:'WB',lt:22.596,ln:88.264},
-  {n:'Siliguri',s:'WB',lt:26.727,ln:88.395},{n:'Bhopal',s:'MP',lt:23.260,ln:77.413},
-  {n:'Indore',s:'MP',lt:22.720,ln:75.858},{n:'Ujjain',s:'MP',lt:23.177,ln:75.789},
-  {n:'Gwalior',s:'MP',lt:26.218,ln:78.183},{n:'Jabalpur',s:'MP',lt:23.182,ln:79.986},
-  {n:'Patna',s:'BR',lt:25.594,ln:85.138},{n:'Gaya',s:'BR',lt:24.796,ln:85.000},
-  {n:'Bodh Gaya',s:'BR',lt:24.696,ln:84.991},{n:'Ranchi',s:'JH',lt:23.344,ln:85.310},
-  {n:'Bhubaneswar',s:'OD',lt:20.296,ln:85.825},{n:'Puri',s:'OD',lt:19.814,ln:85.831},
-  {n:'Guwahati',s:'AS',lt:26.145,ln:91.736},{n:'Chandigarh',s:'PB',lt:30.733,ln:76.779},
-  {n:'Ludhiana',s:'PB',lt:30.901,ln:75.857},{n:'Amritsar',s:'PB',lt:31.634,ln:74.872},
-  {n:'Shimla',s:'HP',lt:31.105,ln:77.173},{n:'Dehradun',s:'UK',lt:30.317,ln:78.032},
-  {n:'Haridwar',s:'UK',lt:29.946,ln:78.164},{n:'Rishikesh',s:'UK',lt:30.087,ln:78.268},
-  {n:'Kedarnath',s:'UK',lt:30.735,ln:79.067},{n:'Badrinath',s:'UK',lt:30.743,ln:79.494},
-  {n:'Thiruvananthapuram',s:'KL',lt:8.524,ln:76.937},{n:'Kochi',s:'KL',lt:9.931,ln:76.267},
-  {n:'Kozhikode',s:'KL',lt:11.259,ln:75.780},{n:'Guruvayur',s:'KL',lt:10.594,ln:76.042},
-  {n:'Kottayam',s:'KL',lt:9.592,ln:76.522},{n:'Alappuzha',s:'KL',lt:9.498,ln:76.339},
-  {n:'Panaji',s:'GA',lt:15.491,ln:73.828},{n:'Margao',s:'GA',lt:15.283,ln:73.986},
-  {n:'Jammu',s:'JK',lt:32.727,ln:74.857},{n:'Srinagar',s:'JK',lt:34.084,ln:74.797},
-  {n:'Kurukshetra',s:'HR',lt:29.970,ln:76.878},{n:'Ambala',s:'HR',lt:30.378,ln:76.777},
-];
+function hav(a,b,c,d){const R=6371,dA=(c-a)*D2R,dB=(d-b)*D2R;const x=Math.sin(dA/2)**2+Math.cos(a*D2R)*Math.cos(c*D2R)*Math.sin(dB/2)**2;return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
+function dirKey(t,la,lo){const dLa=la-t.lt,dLo=lo-t.ln;if(Math.abs(dLa)<0.5&&Math.abs(dLo)<0.5)return'c';const n=dLa>0,e=dLo>0,a=Math.abs(dLa),b=Math.abs(dLo);if(a>b*1.8)return n?'n':'s';if(b>a*1.8)return e?'e':'w';return(n?'n':'s')+(e?'e':'w');}
+function calcLS(lat,lon,city){const t=TIRTHAS.map(x=>({...x,d:hav(lat,lon,x.lt,x.ln)})).sort((a,b)=>a.d-b.d)[0];const dk=dirKey(t,lat,lon);const d=DIR[dk];const rv=RIVERS.map(x=>({...x,d:hav(lat,lon,x.lt,x.ln)})).sort((a,b)=>a.d-b.d);return{t,d,r1:rv[0],r2:rv[1],disp:`${t.te} ${d.te} · ${rv[0].te}–${rv[1].te} మధ్యే`,city:city||`${lat.toFixed(2)}°,${lon.toFixed(2)}°`};}
+const CITIES=[{n:'Hyderabad',s:'TS',lt:17.385,ln:78.487},{n:'Vijayawada',s:'AP',lt:16.506,ln:80.648},{n:'Chennai',s:'TN',lt:13.083,ln:80.271},{n:'Bangalore',s:'KA',lt:12.972,ln:77.595},{n:'Mumbai',s:'MH',lt:19.076,ln:72.878},{n:'New Delhi',s:'DL',lt:28.614,ln:77.209}];
 
 // ============================================================
 // STATE
 // ============================================================
-const S={lat:17.385,lon:78.487,city:'Hyderabad',sandhya:'auto',pc:null,ls:null,
-  manualSD:false,learning:true,lang:'la',_lastSD:null};
+const S={lat:17.385,lon:78.487,city:'Hyderabad',sandhya:'auto',pc:null,ls:null,manualSD:false,learning:true,lang:'la',_lastSD:null};
 
 function computePC(){
-  const now=new Date();
-  const tz=-now.getTimezoneOffset()/60;
+  const now=new Date();const tz=-now.getTimezoneOffset()/60;
   const h=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
   const jd=jdFromDate(now.getFullYear(),now.getMonth()+1,now.getDate(),h-tz);
   const ti=getTithi(jd)-1,na=getNakshatra(jd)-1,wd=getWeekday(jd);
-  const ay=getAyana(jd),sv=getSamvat(now);
-  const pk=ti<15?'s':'k';
-  
-  // High-precision detection of Adhika Masa
-  // Approximates the previous and next new moons to check if the Sun transitions a rashi.
-  let j = jd;
-  let d = mod360(moonLon(j) - sunLon(j));
-  let nmPrev = j - (d / 12.190749);
-  for(let i=0; i<5; i++) {
-     let err = mod360(moonLon(nmPrev) - sunLon(nmPrev));
-     if(err > 180) err -= 360;
-     nmPrev -= err / 12.190749;
-  }
-  let nmNext = nmPrev + 29.530588;
-  for(let i=0; i<5; i++) {
-     let err = mod360(moonLon(nmNext) - sunLon(nmNext));
-     if(err > 180) err -= 360;
-     nmNext -= err / 12.190749;
-  }
-  
-  // Calculate solar Rashi right after prev NM and right before next NM
-  let sunRashiPrev = Math.floor(sunLon(nmPrev + 0.5) / 30);
-  let sunRashiNext = Math.floor(sunLon(nmNext - 0.5) / 30);
-  
-  // If the Sun did not cross a Rashi boundary in the entire lunar month -> Adhika Masa
-  let adhika = (sunRashiPrev === sunRashiNext);
-  let ma = (sunRashiPrev + 1) % 12;
-  const ri = Math.floor(ma/2)%6;
-  
+  const ay=getAyana(jd),sv=getSamvat(now),pk=ti<15?'s':'k';
+  let j=jd,d=mod360(moonLon(j)-sunLon(j)),nmPrev=j-(d/12.190749);
+  for(let i=0;i<5;i++){let err=mod360(moonLon(nmPrev)-sunLon(nmPrev));if(err>180)err-=360;nmPrev-=err/12.190749;}
+  let nmNext=nmPrev+29.530588;
+  for(let i=0;i<5;i++){let err=mod360(moonLon(nmNext)-sunLon(nmNext));if(err>180)err-=360;nmNext-=err/12.190749;}
+  let sunRashiPrev=Math.floor(sunLon(nmPrev+0.5)/30),sunRashiNext=Math.floor(sunLon(nmNext-0.5)/30);
+  let adhika=(sunRashiPrev===sunRashiNext);
+  let ma=(sunRashiPrev+1)%12,ri=Math.floor(ma/2)%6;
   return{ti,na,wd,ay,ri,sv,pk,ma,adhika,jd,date:now};
 }
+function getSD(){if(S.sandhya!=='auto')return S.sandhya;const h=new Date().getHours()+new Date().getMinutes()/60;return h<11?'pratah':h<16?'madhya':'sayam';}
 
-function getSD(){
-  if(S.sandhya!=='auto')return S.sandhya;
-  const h=new Date().getHours()+new Date().getMinutes()/60;
-  return h<11?'pratah':h<16?'madhya':'sayam';
+// ============================================================
+// AUDIO ENGINE
+// ============================================================
+let curAud=null,curBtn=null;
+function playAud(src,btn){
+  if(curAud){
+    curAud.pause();
+    if(curBtn)curBtn.classList.remove('playing');
+    if(curAud.src.endsWith(src)){curAud=null;curBtn=null;return;}
+  }
+  curAud=new Audio(src);curAud.play();
+  curBtn=btn;curBtn.classList.add('playing');
+  curAud.onended=()=>{if(curBtn)curBtn.classList.remove('playing');curAud=null;curBtn=null;};
+}
+function aBtn(src){
+  if(!src)return '';
+  return `<button class="a-btn" onclick="playAud('${src}', this)">
+  <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Play Audio</button>`;
 }
 
 // ============================================================
-// UI
+// UI UPDATES
 // ============================================================
 function updateAll(){
   S.pc=computePC();S.ls=calcLS(S.lat,S.lon,S.city);
   updateClock();updateBadge();updatePC();updateSB();updateLocDisp();buildSK();syncTabs();
 }
-function updateClock(){
-  const n=new Date();
-  const el=document.getElementById('hClock');
-  if(el)el.textContent=`${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}:${String(n.getSeconds()).padStart(2,'0')}`;
-}
-function updateBadge(){
-  const s=getSD(),el=document.getElementById('hBadge');if(!el)return;
-  const M={pratah:{te:'ప్రాతః సంధ్య',c:'pratah'},madhya:{te:'మాధ్యాహ్నిక సంధ్య',c:'madhya'},sayam:{te:'సాయం సంధ్య',c:'sayam'}};
-  el.textContent=M[s].te;el.className='h-badge '+M[s].c;
-}
-function updateLocDisp(){
-  const el=document.getElementById('locDisp');if(!el||!S.ls)return;
-  const l=S.ls;
-  el.innerHTML=`<strong>${S.city}</strong><br><span style="color:var(--saffron2);font-size:.72rem">${l.t.te} ${l.d.te}</span><br><span style="color:var(--txt3);font-size:.68rem">${l.r1.te}–${l.r2.te} మధ్యే</span>`;
-}
+function updateClock(){const n=new Date();const el=document.getElementById('hClock');if(el)el.textContent=`${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}:${String(n.getSeconds()).padStart(2,'0')}`;}
+function updateBadge(){const s=getSD(),el=document.getElementById('hBadge');if(!el)return;const M={pratah:{te:'ప్రాతః సంధ్య',c:'pratah'},madhya:{te:'మాధ్యాహ్నిక సంధ్య',c:'madhya'},sayam:{te:'సాయం సంధ్య',c:'sayam'}};el.textContent=M[s].te;el.className='h-badge '+M[s].c;}
+function updateLocDisp(){const el=document.getElementById('locDisp'),l=S.ls;if(!el||!l)return;el.innerHTML=`<strong>${S.city}</strong><br><span style="color:var(--saffron2);font-size:.72rem">${l.t.te} ${l.d.te}</span><br><span style="color:var(--txt3);font-size:.68rem">${l.r1.te}–${l.r2.te} మధ్యే</span>`;}
 function updatePC(){
-  const p=S.pc;if(!p)return;
-  const s=getSD();
-  const SM={pratah:{te:'ప్రాతః సంధ్య',en:'Morning Sandhya'},madhya:{te:'మాధ్యాహ్నిక సంధ్య',en:'Midday Sandhya'},sayam:{te:'సాయం సంధ్య',en:'Evening Sandhya'}};
-  const pk=p.pk==='s';
-  const adhTe=p.adhika?'అధిక ':'';
-  const adhEn=p.adhika?'Adhika ':'';
-
+  const p=S.pc;if(!p)return;const s=getSD(),SM={pratah:{te:'ప్రాతః సంధ్య',en:'Morning Sandhya'},madhya:{te:'మాధ్యాహ్నిక సంధ్య',en:'Midday Sandhya'},sayam:{te:'సాయం సంధ్య',en:'Evening Sandhya'}},pk=p.pk==='s',adhTe=p.adhika?'అధిక ':'',adhEn=p.adhika?'Adhika ':'';
   document.getElementById('dateDisp').textContent=p.date.toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-  document.getElementById('sdLabel').textContent=SM[s].te;
-  document.getElementById('sdLabelEn').textContent=SM[s].en;
-  document.getElementById('pcT').textContent=T_TE[p.ti];
-  document.getElementById('pcTE').textContent=T_EN[p.ti];
-  document.getElementById('pcV').textContent=V_TE[p.wd];
-  document.getElementById('pcVE').textContent=V_EN[p.wd];
-  document.getElementById('pcN').textContent=N_TE[p.na];
-  document.getElementById('pcNE').textContent=N_EN[p.na];
-  document.getElementById('pcM').textContent=adhTe+M_TE[p.ma]+(pk?' శుక్ల':', కృష్ణ')+' పక్షే';
-  document.getElementById('pcME').textContent=adhEn+M_EN[p.ma]+(pk?' Shukla':'Krishna');
-  document.getElementById('pcS').textContent=SAM_TE[p.sv%60];
-  document.getElementById('pcAR').textContent=AYANA[p.ay].te+' · '+RITU[p.ri%6].te;
+  document.getElementById('sdLabel').textContent=SM[s].te;document.getElementById('sdLabelEn').textContent=SM[s].en;
+  document.getElementById('pcT').textContent=T_TE[p.ti];document.getElementById('pcTE').textContent=T_EN[p.ti];
+  document.getElementById('pcV').textContent=V_TE[p.wd];document.getElementById('pcVE').textContent=V_EN[p.wd];
+  document.getElementById('pcN').textContent=N_TE[p.na];document.getElementById('pcNE').textContent=N_EN[p.na];
+  document.getElementById('pcM').textContent=adhTe+M_TE[p.ma]+(pk?' శుక్ల':', కృష్ణ')+' పక్షే';document.getElementById('pcME').textContent=adhEn+M_EN[p.ma]+(pk?' Shukla':'Krishna');
+  document.getElementById('pcS').textContent=SAM_TE[p.sv%60];document.getElementById('pcAR').textContent=AYANA[p.ay].te+' · '+RITU[p.ri%6].te;
   if(S.ls)document.getElementById('pcLoc').textContent=S.ls.disp;
 }
 function updateSB(){
-  const p=S.pc;if(!p)return;
-  const adhTe=p.adhika?'అధిక ':'';
-  document.getElementById('sbSam').textContent=SAM_TE[p.sv%60];
-  document.getElementById('sbAya').textContent=AYANA[p.ay].te;
-  document.getElementById('sbRit').textContent=RITU[p.ri%6].te;
-  document.getElementById('sbMas').textContent=adhTe+M_TE[p.ma];
-  document.getElementById('sbPak').textContent=p.pk==='s'?'శుక్ల పక్షే':'కృష్ణ పక్షే';
-  document.getElementById('sbTit').textContent=T_TE[p.ti];
-  document.getElementById('sbVas').textContent=V_TE[p.wd];
-  document.getElementById('sbNak').textContent=N_TE[p.na];
+  const p=S.pc;if(!p)return;const adhTe=p.adhika?'అధిక ':'';
+  document.getElementById('sbSam').textContent=SAM_TE[p.sv%60];document.getElementById('sbAya').textContent=AYANA[p.ay].te;
+  document.getElementById('sbRit').textContent=RITU[p.ri%6].te;document.getElementById('sbMas').textContent=adhTe+M_TE[p.ma];
+  document.getElementById('sbPak').textContent=p.pk==='s'?'శుక్ల పక్షే':'కృష్ణ పక్షే';document.getElementById('sbTit').textContent=T_TE[p.ti];
+  document.getElementById('sbVas').textContent=V_TE[p.wd];document.getElementById('sbNak').textContent=N_TE[p.na];
 }
 
 // ============================================================
-// SANKALPA — word-by-word, learning mode chips, all 3 scripts
-// Each word is wrapped in <span class="w"> for learning gap effect
+// DATA & PARSING ENGINE
 // ============================================================
-function w(te,dev,ia){return{te:`<span class="w">${te}</span>`,dev:`<span class="w">${dev}</span>`,ia:`<span class="w">${ia}</span>`};}
-function wd(te,dev,ia){return{te:`<span class="w dyn">${te}</span>`,dev:`<span class="w dyn">${dev}</span>`,ia:`<span class="w dyn">${ia}</span>`};}
-function wp(te,dev,ia){return{te:`<span class="w plc">${te}</span>`,dev:`<span class="w plc">${dev}</span>`,ia:`<span class="w plc">${ia}</span>`};}
+// Wrap words in span for learning mode effect
+function wrap(s){return (s||'').split(/\s+/).filter(x=>x).map(x=>`<span class="w">${x}</span>`).join(' ');}
+function wd(s){return (s||'').split(/\s+/).filter(x=>x).map(x=>`<span class="w dyn">${x}</span>`).join(' ');}
+function wp(s){return (s||'').split(/\s+/).filter(x=>x).map(x=>`<span class="w plc">${x}</span>`).join(' ');}
+
+function m3(rows){
+  const te=rows.map(r=>wrap(r.te)).join(' ');
+  const dev=rows.map(r=>wrap(r.dev)).join(' ');
+  const ia=rows.map(r=>wrap(r.ia)).join(' ');
+  return `<div class="m3"><div class="mc1"><div class="cl">తెలుగు</div><div class="mte">${te}</div></div><div class="mc2"><div class="cl">देवनागरी</div><div class="mdev">${dev}</div></div><div class="mc3"><div class="cl">IAST</div><div class="mia">${ia}</div></div></div>`;
+}
 
 function buildSK(){
   const p=S.pc,l=S.ls,s=getSD();if(!p||!l)return;
-  const v=p.sv%60,ti=p.ti,ma=p.ma,na=p.na,wd_=p.wd;
-  const pk=p.pk==='s';
+  const v=p.sv%60,ti=p.ti,ma=p.ma,na=p.na,wd_=p.wd,pk=p.pk==='s';
   const svow={
-    pratah:w('ప్రాతః సంధ్యాముపాసిష్యే','प्रातः सन्ध्यामुपासिष्ये','prātaḥ sandhyāmupāsiṣyē'),
-    madhya:w('మాధ్యాహ్నిక సంధ్యాముపాసిష్యే','माध्याह्निक सन्ध्यामुपासिष्ये','mādhyāhnika sandhyāmupāsiṣyē'),
-    sayam:w('సాయం సంధ్యాముపాసిష్యే','सायं सन्ध्यामुपासिष्ये','sāyaṃ sandhyāmupāsiṣyē'),
+    pratah:{te:'ప్రాతః సంధ్యాముపాసిష్యే',dev:'प्रातः सन्ध्यामुपासिष्ये',ia:'prātaḥ sandhyāmupāsiṣyē'},
+    madhya:{te:'మాధ్యాహ్నిక సంధ్యాముపాసిష్యే',dev:'माध्याह्निक सन्ध्यामुपासिष्ये',ia:'mādhyāhnika sandhyāmupāsiṣyē'},
+    sayam:{te:'సాయం సంధ్యాముపాసిష్యే',dev:'सायं सन्ध्यामुपासिष्ये',ia:'sāyaṃ sandhyāmupāsiṣyē'},
   }[s];
-
-  const adhTe=p.adhika?'అధిక ':'';
-  const adhDev=p.adhika?'अधिक ':'';
-  const adhIa=p.adhika?'adhika ':'';
-
-  // Every word from words.txt lines 90-143 in exact sequence
-  const words=[
-    w('మమ','मम','mama'),
-    w('ఉపాత్త','उपात्त','upātta'),
-    w('దురితక్షయ ద్వారా','दुरितक्षय द्वारा','duritakṣaya dvārā'),
-    w('శ్రీ పరమేశ్వర ముద్దిశ్య','श्री परमेश्वर मुद्दिश्य','śrī paramēśvara muddiśya'),
-    w('శ్రీ పరమేశ్వర ప్రీత్యర్థం','श्री परमेश्वर प्रीत्यर्थं','śrī paramēśvara prītyarthaṃ'),
-    w('శుభే','शुभे','śubhē'),
-    w('శోభనే','शोभने','śōbhanē'),
-    w('ముహూర్తే','मुहूर्ते','muhūrtē'),
-    w('శ్రీ మహావిష్ణోర్','श्री महाविष्णोर्','śrī mahāviṣṇōr'),
-    w('ఆజ్ఞయా','आज्ञया','ājñayā'),
-    w('ప్రవర్తమానస్య','प्रवर्तमानस्य','pravartamānasya'),
-    w('అద్య','अद्य','adya'),
-    w('బ్రహ్మణః','ब्रह्मणः','brahmaṇaḥ'),
-    w('ద్వితీయ పరార్థే','द्वितीय परार्धे','dvitīya parārthē'),
-    w('శ్వేతవరాహ కల్పే','श्वेतवराह कल्पे','śvētavarāha kalpē'),
-    w('వైవస్వత మన్వంతరే','वैवस्वत मन्वन्तरे','vaivasvata manvantarē'),
-    w('కలియుగే','कलियुगे','kaliyugē'),
-    w('ప్రథమ పాదే','प्रथम पादे','prathama pādē'),
-    w('జంబూద్వీపే','जम्बूद्वीपे','jambūdvīpē'),
-    w('భారత వర్షే','भारत वर्षे','bhārata varṣē'),
-    w('భారత ఖండే','भारत खण्डे','bhārata khaṇḍē'),
-    w('మేరోః','मेरोः','mērōḥ'),
-    w('దక్షిణ దిగ్భాగే','दक्षिण दिग्भागे','dakṣiṇa digbhāgē'),
-    wp(l.t.te,l.t.dev,l.t.ia),
-    wp(l.d.te,l.d.dev,l.d.ia),
-    wp(l.r1.te+' '+l.r2.te+'యోః',l.r1.dev+' '+l.r2.dev+'योः',l.r1.ia+' '+l.r2.ia+'yōḥ'),
-    w('మధ్య దేశే','मध्य देशे','madhya dēśē'),
-    w('సమస్త దేవతా','समस्त देवता','samasta dēvatā'),
-    w('బ్రాహ్మణ','ब्राह्मण','brāhmaṇa'),
-    w('హరిహర','हरिहर','harihara'),
-    w('గురుచరణ','गुरुचरण','gurucaraṇa'),
-    w('సన్నిధౌ','सन्निधौ','sannidhau'),
-    w('అస్మిన్','अस्मिन्','asmin'),
-    w('వర్తమాన','वर्तमान','vartamāna'),
-    w('వ్యావహారిక','व्यावहारिक','vyāvahārika'),
-    w('చాంద్రమానేన','चान्द्रमानेन','cāndramānēna'),
-    w('శ్రీ','श्री','śrī'),
-    wd(SAM_TE[v]+' నామ సంవత్సరే', SAM_DEV[v]+' नाम संवत्सरे', SAM_IAST[v]+' nāma saṃvatsarē'),
-    wd(AYANA[p.ay].te, AYANA[p.ay].dev, AYANA[p.ay].ia),
-    wd(RITU[p.ri%6].te, RITU[p.ri%6].dev, RITU[p.ri%6].ia),
-    wd(adhTe+M_SK_TE[ma], adhDev+M_SK_DEV[ma], adhIa+M_SK_IA[ma]),
-    wd(pk?'శుక్ల పక్షే':'కృష్ణ పక్షే', pk?'शुक्ल पक्षे':'कृष्ण पक्षे', pk?'śukla pakṣē':'kṛṣṇa pakṣē'),
-    wd(T_SK_TE[ti], T_SK_DEV[ti], T_SK_IA[ti]),
-    wd(V_SK_TE[wd_], V_SK_DEV[wd_], V_SK_IA[wd_]),
-    wd(N_SK_TE[na], N_SK_DEV[na], N_SK_IA[na]),
-    w('శుభ యోగే','शुभ योगे','śubha yōgē'),
-    w('శుభ కరణే','शुभ करणे','śubha karaṇē'),
-    w('ఏవం గుణ','एवं गुण','ēvaṃ guṇa'),
-    w('విశేషణ','विशेषण','viśēṣaṇa'),
-    w('విశిష్టాయాం','विशिष्टायां','viśiṣṭāyāṃ'),
-    w('శుభ తిథౌ','शुभ तिथौ','śubha tithau'),
-    w('శ్రీ పరమేశ్వర ముద్దిశ్య','श्री परमेश्वर मुद्दिश्य','śrī paramēśvara muddiśya'),
-    w('శ్రీ పరమేశ్వర ప్రీత్యర్థం','श्री परमेश्वर प्रीत्यर्थं','śrī paramēśvara prītyarthaṃ'),
-    wd(svow.te.replace(/<[^>]+>/g,''),svow.dev.replace(/<[^>]+>/g,''),svow.ia.replace(/<[^>]+>/g,'')),
+  const adhTe=p.adhika?'అధిక ':'',adhDev=p.adhika?'अधिक ':'',adhIa=p.adhika?'adhika ':'';
+  
+  const wds=[
+    {t:'మమ ఉపాత్త దురితక్షయ ద్వారా శ్రీ పరమేశ్వర ముద్దిశ్య శ్రీ పరమేశ్వర ప్రీత్యర్థం శుభే శోభనే ముహూర్తే శ్రీ మహావిష్ణోర్ ఆజ్ఞయా ప్రవర్తమానస్య అద్య బ్రహ్మణః ద్వితీయ పరార్థే శ్వేతవరాహ కల్పే వైవస్వత మన్వంతరే కలియుగే ప్రథమ పాదే జంబూద్వీపే భారత వర్షే భారత ఖండే మేరోః దక్షిణ దిగ్భాగే',
+     d:'मम उपात्त दुरितक्षय द्वारा श्री परमेश्वर मुद्दिश्य श्री परमेश्वर प्रीत्यर्थं शुभे शोभने मुहूर्ते श्री महाविष्णोर् आज्ञया प्रवर्तमानस्य अद्य ब्रह्मणः द्वितीय परार्धे श्वेतवराह कल्पे वैवस्वत मन्वन्तरे कलियुगे प्रथम पादे जम्बूद्वीपे भारत वर्षे भारत खण्डे मेरोः दक्षिण दिग्भागे',
+     i:'mama upātta duritakṣaya dvārā śrī paramēśvara muddiśya śrī paramēśvara prītyarthaṃ śubhē śōbhanē muhūrtē śrī mahāviṣṇōr ājñayā pravartamānasya adya brahmaṇaḥ dvitīya parārthē śvētavarāha kalpē vaivasvata manvantarē kaliyugē prathama pādē jambūdvīpē bhārata varṣē bhārata khaṇḍē mērōḥ dakṣiṇa digbhāgē', w:true},
+    {t:l.t.te, d:l.t.dev, i:l.t.ia, p:true}, {t:l.d.te, d:l.d.dev, i:l.d.ia, p:true},
+    {t:l.r1.te+' '+l.r2.te+'యోః', d:l.r1.dev+' '+l.r2.dev+'योः', i:l.r1.ia+' '+l.r2.ia+'yōḥ', p:true},
+    {t:'మధ్య దేశే సమస్త దేవతా బ్రాహ్మణ హరిహర గురుచరణ సన్నిధౌ అస్మిన్ వర్తమాన వ్యావహారిక చాంద్రమానేన శ్రీ',
+     d:'मध्य देशे समस्त देवता ब्राह्मण हरिहर गुरुचरण सन्निधौ अस्मिन् वर्तमान व्यावहारिक चान्द्रमानेन श्री',
+     i:'madhya dēśē samasta dēvatā brāhmaṇa harihara gurucaraṇa sannidhau asmin vartamāna vyāvahārika cāndramānēna śrī', w:true},
+    {t:SAM_TE[v]+' నామ సంవత్సరే', d:SAM_DEV[v]+' नाम संवत्सरे', i:SAM_IAST[v]+' nāma saṃvatsarē', dyn:true},
+    {t:AYANA[p.ay].te, d:AYANA[p.ay].dev, i:AYANA[p.ay].ia, dyn:true},
+    {t:RITU[p.ri%6].te, d:RITU[p.ri%6].dev, i:RITU[p.ri%6].ia, dyn:true},
+    {t:adhTe+M_SK_TE[ma], d:adhDev+M_SK_DEV[ma], i:adhIa+M_SK_IA[ma], dyn:true},
+    {t:pk?'శుక్ల పక్షే':'కృష్ణ పక్షే', d:pk?'शुक्ल पक्षे':'कृष्ण पक्षे', i:pk?'śukla pakṣē':'kṛṣṇa pakṣē', dyn:true},
+    {t:T_SK_TE[ti], d:T_SK_DEV[ti], i:T_SK_IA[ti], dyn:true},
+    {t:V_SK_TE[wd_], d:V_SK_DEV[wd_], i:V_SK_IA[wd_], dyn:true},
+    {t:N_SK_TE[na], d:N_SK_DEV[na], i:N_SK_IA[na], dyn:true},
+    {t:'శుభ యోగే శుభ కరణే ఏవం గుణ విశేషణ విశిష్టాయాం శుభ తిథౌ శ్రీ పరమేశ్వర ముద్దిశ్య శ్రీ పరమేశ్వర ప్రీత్యర్థం',
+     d:'शुभ योगे शुभ करणे एवं गुण विशेषण विशिष्टायां शुभ तिथौ श्री परमेश्वर मुद्दिश्य श्री परमेश्वर प्रीत्यर्थं',
+     i:'śubha yōgē śubha karaṇē ēvaṃ guṇa viśēṣaṇa viśiṣṭāyāṃ śubha tithau śrī paramēśvara muddiśya śrī paramēśvara prītyarthaṃ', w:true},
+    {t:svow.te, d:svow.dev, i:svow.ia, dyn:true}
   ];
 
-  const te=words.map(x=>x.te).join(' ')+' ॥';
-  const dev=words.map(x=>x.dev).join(' ')+' ॥';
-  const ia=words.map(x=>x.ia).join(' ')+' ॥';
-
-  const elTe=document.getElementById('skTe');
-  const elDev=document.getElementById('skDev');
-  const elIa=document.getElementById('skIa');
-  if(elTe)elTe.innerHTML=te;
-  if(elDev)elDev.innerHTML=dev;
-  if(elIa)elIa.innerHTML=ia;
+  let hTe='',hDev='',hIa='';
+  wds.forEach(x=>{
+    if(x.w){hTe+=wrap(x.t)+' '; hDev+=wrap(x.d)+' '; hIa+=wrap(x.i)+' ';}
+    else if(x.p){hTe+=wp(x.t)+' '; hDev+=wp(x.d)+' '; hIa+=wp(x.i)+' ';}
+    else if(x.dyn){hTe+=wd(x.t)+' '; hDev+=wd(x.d)+' '; hIa+=wd(x.i)+' ';}
+  });
+  
+  document.getElementById('skTe').innerHTML=hTe+' ॥';
+  document.getElementById('skDev').innerHTML=hDev+' ॥';
+  document.getElementById('skIa').innerHTML=hIa+' ॥';
 }
 
-// Helper: build 3-col mantra block from word-rows array
-// rows = [{te,dev,ia}, ...]
-function m3(rows){
-  const te=rows.map(r=>`<span class="w">${r.te}</span>`).join(' ');
-  const dev=rows.map(r=>`<span class="w">${r.dev}</span>`).join(' ');
-  const ia=rows.map(r=>`<span class="w">${r.ia}</span>`).join(' ');
-  return`<div class="m3">
-    <div class="mc1"><div class="cl">తెలుగు</div><div class="mte">${te}</div></div>
-    <div class="mc2"><div class="cl">देवनागरी</div><div class="mdev">${dev}</div></div>
-    <div class="mc3"><div class="cl">IAST</div><div class="mia">${ia}</div></div>
-  </div>`;
-}
-
-// ============================================================
-// STEPS DATA — exact words from words.txt, word by word
-// ============================================================
 const STEPS=[
-{id:'pavitra',n:1,te:'పవిత్ర మంత్రం',en:'Pavitra Mantra',
- instr:{te:'శిరస్సుపై నీళ్లు జల్లుకుంటూ మంత్రం చెప్పాలి',en:'Sprinkle water on head while reciting'},
- blocks:[
-  {note:null,rows:[{te:'ఓం అపవిత్రః',dev:'ॐ अपवित्रः',ia:'Om apavitraḥ'},{te:'పవిత్రోవా',dev:'पवित्रोवा',ia:'pavitrōvā'},{te:'సర్వావస్థాం',dev:'सर्वावस्थां',ia:'sarvāvasthāṃ'},{te:'గతోపివా',dev:'गतोपिवा',ia:'gatōpivā'},{te:'యస్మరేత్',dev:'यस्मरेत्',ia:'yasmārēt'},{te:'పుండరీకాక్షం',dev:'पुण्डरीकाक्षं',ia:'puṇḍarīkākṣaṃ'},{te:'సబాహ్యా',dev:'सबाह्या',ia:'sabāhyā'},{te:'అభ్యంతరశ్శుచిః',dev:'अभ्यन्तरश्శుचिः',ia:'abhyantaraśśuciḥ'}]},
-  {note:'(3 times)',rows:[{te:'పుండరీకాక్ష పుండరీకాక్ష పుండరీకాక్ష',dev:'पुण्डरीकाक्ष पुण्डरीकाक्ष पुण्डरीकाक्ष',ia:'puṇḍarīkākṣa puṇḍarīkākṣa puṇḍarīkākṣa'}]},
- ]},
-{id:'achamanam',n:2,te:'ఆచమనం — చతుర్వింశతి నామాలు',en:'Achamanam & 24 Keshavadi Namas',
+{id:'guru',n:1,te:'గురు నమస్కారం',en:'Guru Namaskaram',
+ blocks:[{rows:[{te:'ఓం మహాగణాధిపతయే నమః',dev:'ॐ महागणाधिपतये नमः',ia:'ōm mahāgaṇādhipatayē namaḥ'},{te:'శ్రీ గురుభ్యో నమః',dev:'श्री गुरुभ्यो नमः',ia:'śrī gurubhyō namaḥ'},{te:'హరిః ఓం',dev:'हरिः ॐ',ia:'hariḥ Om'}]}]},
+{id:'shuchi',n:2,te:'శుచిః',en:'Pavitra Mantra',
+ instr:{te:'ఉద్ధరిణి లో నీళ్లు తీసుకొని కుడి చేతి మధ్యవేలు తో మీద జల్లుకుంటూ మంత్రం చెప్పాలి',en:'Sprinkle water on head while reciting'},
+ blocks:[{rows:[{te:'ఓం అపవిత్రః పవిత్రోవా సర్వావస్థాం గతోపివా యస్మరేత్ పుండరీకాక్షం సబాహ్యా అభ్యంతరశ్శుచిః',dev:'ॐ अपवित्रः पवित्रोवा सर्वावस्थां गतोपिवा यस्मरेत् पुण्डरीकाक्षं सबाह्या अभ्यन्तरश्शुचिः',ia:'Om apavitraḥ pavitrōvā sarvāvasthāṃ gatōpivā yasmārēt puṇḍarīkākṣaṃ sabāhyā abhyantaraśśuciḥ'}]},
+ {note:'(3 times)',rows:[{te:'పుండరీకాక్ష పుండరీకాక్ష పుండరీకాక్ష',dev:'पुण्डरीकाक्ष पुण्डरीकाक्ष पुण्डरीकाक्ष',ia:'puṇḍarīkākṣa puṇḍarīkākṣa puṇḍarīkākṣa'}]}]},
+{id:'achamana',n:3,te:'పురాణ ఆచమనం',en:'Achamanam & 24 Namas',
  instr:{te:'మొదటి 3కు ఆచమనం (నీళ్లు తాగడం). 4వ నామానికి చేయి శుభ్రం చేసి నమస్కారముద్ర',en:'Sip water for first 3; wash hands at 4th; fold in Namaskar for rest'},
+ blocks:[{note:'Sip water',rows:[{te:'ఓం కేశవాయ స్వాహా',dev:'ॐ केशवाय स्वाहा',ia:'Om kēśavāya svāhā'},{te:'ఓం నారాయణాయ స్వాహా',dev:'ॐ नारायणाय स्वाहा',ia:'Om nārāyaṇāya svāhā'},{te:'ఓం మాధవాయ స్వాహా',dev:'ॐ माधवाय स्वाहा',ia:'Om mādhavāya svāhā'}]},
+ {note:'Wash hands & namaskar',rows:[{te:'ఓం గోవిందాయ నమః',dev:'ॐ गोविन्दाय नमः',ia:'Om gōvindāya namaḥ'},{te:'ఓం విష్ణవే నమః',dev:'ॐ विष्णवे नमः',ia:'Om viṣṇavē namaḥ'},{te:'ఓం మధుసూదనాయ నమః',dev:'ॐ मधुसूदनाय नमः',ia:'Om madhusūdanāya namaḥ'},{te:'ఓం త్రివిక్రమాయ నమః',dev:'ॐ त्रिविक्रमाय नमः',ia:'Om trivikramāya namaḥ'},{te:'ఓం వామనాయ నమః',dev:'ॐ वामनाय नमः',ia:'Om vāmanāya namaḥ'},{te:'ఓం శ్రీధరాయ నమః',dev:'ॐ श्रीधराय नमः',ia:'Om śrīdharāya namaḥ'},{te:'ఓం హృషీకేశాయ నమః',dev:'ॐ हृषीकेशाय नमः',ia:'Om hṛṣīkēśāya namaḥ'},{te:'ఓం పద్మనాభాయ నమః',dev:'ॐ पद्मनाभाय नमः',ia:'Om padmanābhāya namaḥ'},{te:'ఓం దామోదరాయ నమః',dev:'ॐ दामोदराय नमः',ia:'Om dāmōdarāya namaḥ'},{te:'ఓం సంకర్షణాయ నమః',dev:'ॐ संकर्षणाय नमः',ia:'Om saṅkarṣaṇāya namaḥ'},{te:'ఓం వాసుదేవాయ నమః',dev:'ॐ वासुदेवाय नमः',ia:'Om vāsudēvāya namaḥ'},{te:'ఓం ప్రద్యుమ్నాయ నమః',dev:'ॐ प्रद्युम्नाय नमः',ia:'Om pradyumnāya namaḥ'},{te:'ఓం అనిరుద్ధాయ నమః',dev:'ॐ अनिरुद्धाय नमः',ia:'Om aniruddhāya namaḥ'},{te:'ఓం పురుషోత్తమాయ నమః',dev:'ॐ पुरुषोत्तमाय नमः',ia:'Om puruṣōttamāya namaḥ'},{te:'ఓం అధోక్షజాయ నమః',dev:'ॐ अधोक्षजाय नमः',ia:'Om adhōkṣajāya namaḥ'},{te:'ఓం నారసింహాయ నమః',dev:'ॐ नारसिंहाय नमः',ia:'Om nārasiṁhāya namaḥ'},{te:'ఓం అచ్యుతాయ నమః',dev:'ॐ अच्युताय नमः',ia:'Om acyutāya namaḥ'},{te:'ఓం జనార్దనాయ నమః',dev:'ॐ जनार्दनाय नमः',ia:'Om janārdanāya namaḥ'},{te:'ఓం ఉపేంద్రాయ నమః',dev:'ॐ उपेन्द्राय नमः',ia:'Om upēndrāya namaḥ'},{te:'ఓం హరయే నమః',dev:'ॐ हरये नमः',ia:'Om harayē namaḥ'},{te:'ఓం శ్రీకృష్ణాయ నమః',dev:'ॐ श्रीकृष्णाय नमः',ia:'Om śrīkṛṣṇāya namaḥ'}]},
+ {note:'స్మృత్యాచమనం + అంగన్యాసం',audio:'srutyachamanam.mp3',rows:[{te:'త్రిరాచామేత్',dev:'त्रिराचामेत्',ia:'trirācāmēt'},{te:'ద్విః పరిమృజ్య',dev:'द्विः परिमृज्य',ia:'dviḥ parimṛjya'},{te:'సకృదుపస్పృశ్య',dev:'सकृदुपस्पृश्य',ia:'sakṛdupaspr̥śya'},{te:'యత్ సవ్యం పాణిం పాదౌ',dev:'यत् सव्यं पाणिं पादौ',ia:'yat savyaṁ pāṇiṁ pādau'},{te:'ప్రోక్షతి శిరః',dev:'प्रोक्षति शिरः',ia:'prōkṣati śiraḥ'},{te:'చక్షుషీ నాసికే శ్రోత్రే',dev:'चक्षुषी नासिके श्रोत्रे',ia:'cakṣuṣī nāsikē śrōtrē'}]}]},
+{id:'bhuta',n:4,te:'భూతోచ్ఛాటనము',en:'Bhuta Uchchatana',
+ instr:{te:'అక్షింతలు చేతిలో ఉండగా మంత్రం చెప్పి వెనక్కి విసరాలి',en:'Throw akshatas backwards after reciting'},
+ blocks:[{rows:[{te:'ఉత్తిష్ఠంతు భూతపిశాచాః ఏతే భూమి భారకాః ఏతేషాం అవిరోధేన బ్రహ్మకర్మ సమారభే',dev:'उत्तिष्ठन्तु भूतपिशाचाः एते भूमि भारकाः एतेषां अविरोधेन ब्रह्मकर्म समारभे',ia:'uttiṣṭhantu bhūtapiśācāḥ ētē bhūmi bhārakāḥ ētēṣāṁ avirōdhēna brahmakarmā samārabhē'}]}]},
+{id:'pranayama',n:5,te:'ప్రాణాయామము',en:'Pranayamam',
+ instr:{te:'కుడి చేతి బ్రోతనువేలు కుడి రంధ్రము మీద, చితికినవేలు మరియు ఉంగరపు వేలు ఎడమ రంధ్రము మీద ఉంచి',en:'Hold nose: right thumb on right nostril, ring/little on left'},
+ blocks:[{rows:[{te:'ఓం భూః ఓం భువః ఓగ్‍ం సువః ఓం మహః ఓం జనః ఓం తపః ఓగ్‍ం సత్యం',dev:'ॐ भूः ॐ भुवः ओगं सुवः ॐ महः ॐ जनः ॐ तपः ओगं सत्यं',ia:'Om bhūḥ Om bhuvaḥ oguṁ suvaḥ Om mahaḥ Om janaḥ Om tapaḥ oguṁ satyaṁ'},{te:'ఓం తత్సవితుర్వరేణ్యం భర్గో దేవస్య ధీమహి ధియో యో నః ప్రచోదయాత్',dev:'ॐ तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि धियो यो नः प्रचोदयात्',ia:'Om tatsaviturvarēṇyaṁ bhargō dēvasya dhīmahi dhiyō yō naḥ pracōdayāt'},{te:'ఓమాపో జ్యోతీరసో అమృతం బ్రహ్మ భూర్భువస్సువరోమ్',dev:'ओमापो ज्योतीरसो अमृतं ब्रह्म भूर्भुवस्सुवरोम्',ia:'Omāpō jyōtīrasō amṛtaṁ brahmā bhūrbhuvassuvarōm'}]}]},
+{id:'sankalpa',n:6,te:'సంకల్పం',en:'Sankalpam',special:'sankalpa',
+ instr:{te:'చేతులు మోకాళ్లపై ఉంచుకొని మంత్రం చెప్పాలి',en:'Rest right palm over left palm on right lap.'}},
+{id:'marjana',n:7,te:'మార్జనము (ఆపోహిష్ఠా)',en:'Marjanam',
+ instr:{te:'ఉద్ధరిణి లో నీళ్లు తీసుకొని కుడి చేతి మధ్యవేలు తో మీద జల్లుకుంటూ మంత్రం చెప్పాలి',en:'Take water in udharini, sprinkle on head with right middle finger'},
+ blocks:[{audio:'apo_hista_marjana_mantram.mp3',rows:[{te:'ఆపోహిష్ఠా మయోభువః తాన ఊర్జే దధాతన మహేరణాయ చక్షసే',dev:'आपोहिष्ठा मयोभुवः तान ऊर्जे दधातन महेरणाय चक्षसे',ia:'āpōhiṣṭhā māyōbhuvaḥ tāna ūrjē dadhātana mahēraṇāya cakṣasē'},{te:'యోవశ్శివతమో రసః తస్య భాజయతే హ నః ఉశతీరివ మాతరః',dev:'योवश्शिवतमो रसः तस्य भाजयते ह नः उशतीरिव मातरः',ia:'yōvaśśivatamō rasaḥ tasya bhājayatē ha naḥ uśatīriva mātaraḥ'},{te:'తస్మా అరంగ మామవః యస్యక్షయాయ జిన్వథ ఆపో జనయథా చ నః',dev:'तस्मा अरङ्ग मामवः यस्यक्षयाय जिन्वथ आपो जनयथा च नः',ia:'tasmā araṅga māmavaha yasya kṣayāya jinvatha āpō janayathā ca naḥ'}]}]},
+{id:'mac',n:8,te:'మంత్రాచమనం',en:'Mantra Achamanam',special:'mac',
+ instr:{te:'కుడి చేతిలో నీళ్లు తీసుకొని స్వాహా వద్ద తాగాలి. మూడు సంధ్యలకు మూడు వేర్వేరు మంత్రాలు',en:'Hold water in right hand, sip at Svāhā. Three different mantras.'}},
+{id:'punarmarj',n:9,te:'పునః మార్జనము',en:'Punah Marjanam',
+ instr:{te:'స్మృత్యాచమనం తర్వాత ఈ మూడు మంత్రాలతో శిరస్సుపై నీళ్లు జల్లుకోవాలి',en:'Sprinkle with these three mantras'},
  blocks:[
-  {note:'Sip water (ఆచమనం)',rows:[{te:'ఓం కేశవాయ స్వాహా',dev:'ॐ केशवाय स्वाहा',ia:'Om kēśavāya svāhā'},{te:'ఓం నారాయణాయ స్వాహా',dev:'ॐ नारायणाय स्वाहा',ia:'Om nārāyaṇāya svāhā'},{te:'ఓం మాధవాయ స్వాహా',dev:'ॐ माधवाय स्वाहा',ia:'Om mādhavāya svāhā'}]},
-  {note:'Wash hands → Namaskar',rows:[{te:'ఓం గోవిందాయ నమః',dev:'ॐ गोविन्दाय नमः',ia:'Om gōvindāya namaḥ'},{te:'ఓం విష్ణవే నమః',dev:'ॐ विष्णवे नमः',ia:'Om viṣṇavē namaḥ'},{te:'ఓం మధుసూదనాయ నమః',dev:'ॐ मधुसूदनाय नमः',ia:'Om madhusūdanāya namaḥ'},{te:'ఓం త్రివిక్రమాయ నమః',dev:'ॐ त्रिविक्रमाय नमः',ia:'Om trivikramāya namaḥ'},{te:'ఓం వామనాయ నమః',dev:'ॐ वामनाय नमः',ia:'Om vāmanāya namaḥ'},{te:'ఓం శ్రీధరాయ నమః',dev:'ॐ श्रीधराय नमः',ia:'Om śrīdharāya namaḥ'},{te:'ఓం హృషీకేశాయ నమః',dev:'ॐ हृषीकेशाय नमः',ia:'Om hṛṣīkēśāya namaḥ'},{te:'ఓం పద్మనాభాయ నమః',dev:'ॐ पद्मनाभाय नमः',ia:'Om padmanābhāya namaḥ'},{te:'ఓం దామోదరాయ నమః',dev:'ॐ दामोदराय नमः',ia:'Om dāmōdarāya namaḥ'},{te:'ఓం సంకర్షణాయ నమః',dev:'ॐ संकर्षणाय नमः',ia:'Om saṃkarṣaṇāya namaḥ'},{te:'ఓం వాసుదేవాయ నమః',dev:'ॐ वासुदेवाय नमः',ia:'Om vāsudēvāya namaḥ'},{te:'ఓం ప్రద్యుమ్నాయ నమః',dev:'ॐ प्रद्युम्नाय नमः',ia:'Om pradyumnāya namaḥ'},{te:'ఓం అనిరుద్ధాయ నమః',dev:'ॐ अनिरुद्धाय नमः',ia:'Om aniruddhāya namaḥ'},{te:'ఓం పురుషోత్తమాయ నమః',dev:'ॐ पुरुषोत्तमाय नमः',ia:'Om puruṣōttamāya namaḥ'},{te:'ఓం అధోక్షజాయ నమః',dev:'ॐ अधोक्षजाय नमः',ia:'Om adhōkṣajāya namaḥ'},{te:'ఓం నారసింహాయ నమః',dev:'ॐ नारसिंहाय नमः',ia:'Om nārasiṃhāya namaḥ'},{te:'ఓం అచ్యుతాయ నమః',dev:'ॐ अच्युताय नमः',ia:'Om acyutāya namaḥ'},{te:'ఓం జనార్దనాయ నమః',dev:'ॐ जनार्दनाय नमः',ia:'Om janārdanāya namaḥ'},{te:'ఓం ఉపేంద్రాయ నమః',dev:'ॐ उपेन्द्राय नमः',ia:'Om upēndrāya namaḥ'},{te:'ఓం హరయే నమః',dev:'ॐ हरये नमः',ia:'Om harayē namaḥ'},{te:'ఓం శ్రీ కృష్ణాయ నమః',dev:'ॐ श्री कृष्णाय नमः',ia:'Om śrī kṛṣṇāya namaḥ'}]},
+  {note:'దధిక్రావుణ్ణో',audio:'dadhikravanno_punar_marjananam.mp3',rows:[{te:'దధిక్రావుణ్ణో అకారిషం జిష్ణోరశ్వస్య వాజినః సురభినో ముఖాకరత్ ప్రణ ఆయూగ్‍ంషి తారిషత్',dev:'दधिक्रावुण्णो अकारिषं जिष्णोरश्वस्य वाजिनः सुरभिनो मुखाकरत् प्रण आयूगूंषि तारिषत्',ia:'dadhikrāvunno akāriṣaṁ jiṣṇōraśvasya vājinah surabhinō mukhākarat praṇa āyūguṁṣi tāriṣat'}]},
+  {note:'ఆపోహిష్ఠా',rows:[{te:'ఆపోహిష్ఠా మయోభువః తాన ఊర్జే దధాతన మహేరణాయ చక్షసే యోవశ్శివతమో రసః తస్య భాజయతే హ నః ఉశతీరివ మాతరః తస్మా అరంగ మామవః యస్యక్షయాయ జిన్వథ ఆపో జనయథా చ నః',dev:'आपोहिष्ठा मयोभुवः तान ऊर्जे दधातन महेरणाय चक्षसे योवश्शिवतमो रसः तस्य भाजयते ह नः उशतीरिव मातरः तस्मा अरङ्ग मामवः यस्यक्षयाय जिन्वथ आपो जनयथा च नः',ia:'āpōhiṣṭhā māyōbhuvaḥ tāna ūrjē dadhātana mahēraṇāya cakṣasē yōvaśśivatamō rasaḥ tasya bhājayatē ha naḥ uśatīriva mātaraḥ tasmā araṅga māmavaha yasya kṣayāya jinvatha āpō janayathā ca naḥ'}]},
+  {note:'హిరణ్యవర్ణాః',audio:'hiranya_varnah_mantram.mp3',rows:[{te:'హిరణ్యవర్ణాః శుచయః పావకాః యాసు జాతః కశ్యపో యాస్వింద్రః అగ్నిం యా గర్భం దధిరే విరూపాః తాన ఆపః శగ్‍ంస్యోనా భవంతు',dev:'हिरण्यवर्णाः शुचयः पावकाः यासु जातः कश्यपो यास्विन्द्रः अग्निं या गर्भं दधिरे विरूपाः तान आपः शगुंस्योना भवन्तु',ia:'hiraṇyavarṇāḥ śucayaḥ pāvakāḥ yāsu jātaḥ kaśyapō yāsvindraḥ agniṁ yā garbhaṁ dadhirē virūpāḥ tāna āpaḥ śaguṁsyōnā bhavantu'},{te:'యాసాగ్‍ం రాజా వరుణో యాతి మధ్యే సత్యానృతే అవపశ్యన్ జనానాం మధుశ్చుతః శుచయో యాః పావకాః తాన ఆపః శగ్‍ంస్యోనా భవంతు',dev:'यासागुं राजा वरुणो याति मध्ये सत्यानृते अवपश्यन् जनानां मधुश्चुतः शुचयो याः पावकाः तान आपः शगुंस्योना भवन्तु',ia:'yāsāguṁ rājā varuṇō yāti madhyē satyānṛtē avapaśyan janānāṁ madhuścutaḥ śucayō yāḥ pāvakāḥ tāna āpaḥ śaguṁsyōnā bhavantu'},{te:'యాసాం దేవా దివి కృణ్వన్తి భక్షం అన్తరిక్షే బహుధా భవన్తి యాః పృథివీం పయసోన్దన్తి శుక్రాస్తా న ఆపః శగ్మా స్యోనా భవన్తు',dev:'यासां देवा दिवि कृण्वन्ति भक्षं अन्तरिक्षे बहुधा भवन्ति याः पृथिवीं पयसोन्दन्ति शुक्रास्ता न आपः शग्मा स्योना भवन्तु',ia:'yāsāṃ devā divi kṛṇvanti bhakṣaṃ antarikṣe bahudhā bhavanti yāḥ pṛthivīṃ payasondanti śukrāstā na āpaḥ śagmā syonā bhavantu'},{te:'శివేన మా చక్షుషా పశ్యతాపః శివయా తనువో పస్పృశత త్వచం మే సర్వాగుం అగ్నీగుం రప్సుషదః హువే వో మయి వర్చో బలమోజో నిధత్త',dev:'शिवेन मा चक्षुषा पश्यतापः शिवया तनुवोप स्पृशत त्वचं मे सर्वागुं अग्नीगुं रप्सुषदाः हुवे वो मयि वर्चो बलमोजो निधत्त',ia:'śivena mā cakṣuṣā paśyatāpaḥ śivayā tanuvopa spṛśata tvacaṃ me sarvāguṃ agnīguṃ rapsuṣadaḥ huve vo mayi varco balamojo nidhatta'}]}
  ]},
-{id:'bhuta',n:3,te:'భూతోచ్ఛాటనం',en:'Bhuta Uchchatana',
- instr:{te:'నమస్కారముద్రలో చెప్పాలి',en:'Fold hands in Namaskar'},
- blocks:[{note:null,rows:[{te:'ఉత్తిష్ఠంతు',dev:'उत्तिष्ठन्तु',ia:'uttiṣṭhantu'},{te:'భూతపిశాచాః',dev:'भूतपिशाचाः',ia:'bhūtapiśācāḥ'},{te:'ఏతే భూమి',dev:'एते भूमि',ia:'ētē bhūmi'},{te:'భారకాః',dev:'भारकाः',ia:'bhārakāḥ'},{te:'ఏతేషాం',dev:'एतेषां',ia:'ētēṣāṃ'},{te:'అవిరోధేన',dev:'अविरोधेन',ia:'avirōdhēna'},{te:'బ్రహ్మకర్మ',dev:'ब्रह्मकर्म',ia:'brahmakarmā'},{te:'సమారభే',dev:'समारभे',ia:'samārabhē'}]}]},
-{id:'pranayama',n:4,te:'ప్రాణాయామం',en:'Pranayama',
- instr:{te:'కుడి చేత్తో ముక్కు పట్టుకొని (బొటనవేలు కుడి నాసిక, ఉంగరపు+చిటికె వేళ్లు ఎడమ నాసిక)',en:'Hold nose with right hand: thumb on right nostril, ring+little fingers on left'},
- blocks:[{note:null,rows:[{te:'ఓం భూః',dev:'ॐ भूः',ia:'Om bhūḥ'},{te:'ఓం భువః',dev:'ॐ भुवः',ia:'Om bhuvaḥ'},{te:'ఓగ్‍ం సువః',dev:'ओगं सुवः',ia:'oguṃ suvaḥ'},{te:'ఓం మహః',dev:'ॐ महः',ia:'Om mahaḥ'},{te:'ఓం జనః',dev:'ॐ जनः',ia:'Om janaḥ'},{te:'ఓం తపః',dev:'ॐ तपः',ia:'Om tapaḥ'},{te:'ఓగ్‍ం సత్యం',dev:'ओगं सत्यं',ia:'oguṃ satyaṃ'},{te:'ఓం తత్సవితుర్వరేణ్యం',dev:'ॐ तत्सवितुर्वरेण्यं',ia:'Om tatsaviturvarēṇyaṃ'},{te:'భర్గో దేవస్య ధీమహి',dev:'भर्गो देवस्य धीमहि',ia:'bhargō dēvasya dhīmahi'},{te:'ధియో యో నః ప్రచోదయాత్',dev:'धियो यो नः प्रचोदयात्',ia:'dhiyō yō naḥ pracōdayāt'},{te:'ఓమాపో',dev:'ओमापो',ia:'Omāpō'},{te:'జ్యోతీరసో',dev:'ज्योतीरसो',ia:'jyōtīrasō'},{te:'అమృతం బ్రహ్మ',dev:'अमृतं ब्रह्म',ia:'amṛtaṃ brahmā'},{te:'భూర్భువస్సువరోమ్',dev:'भूर्भुवस्सुवरोम्',ia:'bhūrbhuvassuvarōm'}]}]},
-{id:'sankalpa',n:5,te:'సంకల్పం',en:'Sankalpam',special:'sankalpa',
- instr:{te:'చేతులు మోకాళ్లపై ఉంచుకొని మంత్రం చెప్పాలి. స్థలం బట్టి తీర్థం, దిక్కు, నదులు auto-compute అవుతాయి',en:'Rest hands on knees. Tirtha, direction and rivers auto-computed from your location.'}},
-{id:'marjana',n:6,te:'మార్జనం (ఆపోహిష్ఠా)',en:'Marjanam',
- instr:{te:'ఉద్ధరిణిలో నీళ్లు తీసుకొని కుడి మధ్యవేలుతో శిరస్సుపై జల్లుకోవాలి',en:'Take water in udharini, sprinkle on head with right middle finger'},
- blocks:[{note:null,rows:[{te:'ఆపోహిష్ఠా',dev:'आपोहिष्ठा',ia:'āpōhiṣṭhā'},{te:'మయోభువః',dev:'मयोभुवः',ia:'māyōbhuvaḥ'},{te:'తాన ఊర్జే',dev:'तान ऊर्जे',ia:'tāna ūrjē'},{te:'దధాతన',dev:'दधातन',ia:'dadhātana'},{te:'మహేరణాయ',dev:'महेरणाय',ia:'mahēraṇāya'},{te:'చక్షసే',dev:'चक्षसे',ia:'cakṣasē'},{te:'యోవశ్శివతమో రసః',dev:'योवश्शिवतमो रसः',ia:'yōvaśśivatamō rasaḥ'},{te:'తస్య భాజయతే హ నః',dev:'तस्य भाजयते ह नः',ia:'tasya bhājayatē ha naḥ'},{te:'ఉశతీరివ',dev:'उशतीरिव',ia:'uśatīriva'},{te:'మాతరః',dev:'मातरः',ia:'mātaraḥ'},{te:'తస్మా అరంగ',dev:'तस्मा अरङ्ग',ia:'tasmā araṅga'},{te:'మామవః',dev:'मामवः',ia:'māmavaha'},{te:'యస్యక్షయాయ',dev:'यस्यक्षयाय',ia:'yasya kṣayāya'},{te:'జిన్వథ',dev:'जिन्वथ',ia:'jinvatha'},{te:'ఆపో',dev:'आपो',ia:'āpō'},{te:'జనయథా చ నః',dev:'जनयथा च नः',ia:'janayathā ca naḥ'}]}]},
-{id:'acham2',n:7,te:'స్మృత్యాచమనం + అంగన్యాసం',en:'Smriti Achamanam & Anganyasa',
- instr:{te:'(1) త్రిరాచామేత్ — 3 సార్లు నీళ్లు తాగాలి (2) ద్విఃపరిమృజ్య — పెదవులు 2సార్లు తుడవాలి (3) సకృదుపస్పృశ్య — పెదవులు తాకాలి (4) ఎడమ అరచేయి, పాదాలు, శిరస్సు (5) కళ్ళు, ముక్కు, చెవులు',en:'Sip 3×; wipe lips 2×; touch lips; sprinkle left palm, feet, head; touch eyes, nostrils, ears'},
- blocks:[{note:null,rows:[{te:'త్రిరాచామేత్',dev:'त्रिराचामेत्',ia:'trirācāmēt'},{te:'ద్విః పరిమృజ్య',dev:'द्विः परिमृज्य',ia:'dviḥ parimṛjya'},{te:'సకృదుపస్పృశ్య',dev:'सकृदुपस्पृश्य',ia:'sakṛdupasprṛśya'},{te:'యత్ సవ్యం పాణిం',dev:'यत् सव्यं पाणिं',ia:'yat savyaṃ pāṇiṃ'},{te:'పాదౌ',dev:'पादौ',ia:'pādau'},{te:'ప్రోక్షతి శిరః',dev:'प्रोक्षति शिरः',ia:'prōkṣati śiraḥ'},{te:'చక్షుషీ',dev:'चक्षुषी',ia:'cakṣuṣī'},{te:'నాసికే',dev:'नासिके',ia:'nāsikē'},{te:'శ్రోత్రే',dev:'श्रोत्रे',ia:'śrōtrē'}]}]},
-{id:'papavim',n:8,te:'పాపవిమోచన మంత్రం',en:'Papa Vimochana',
- instr:{te:'చేతిలో నీళ్లు తీసుకొని వాసన చూసి పాంచపాత్రలో వదిలేయాలి',en:'Take water, smell it, release into vessel'},
- blocks:[{note:null,rows:[{te:'ద్రుపదా దివ ముంచతు',dev:'द्रुपदा दिव मुञ्चतु',ia:'drupada diva muñcatu'},{te:'ద్రుపదా దివేన్ముముచానః',dev:'द्रुपदा दिवेन्मुमुचानः',ia:'drupada divēn mumucānaḥ'},{te:'స్విన్న స్స్నాత్వీ మలాదివః',dev:'स्विन्न स्स्नात्वी मलादिवः',ia:'svinna ssnātvī malādivāḥ'},{te:'పూతం పవిత్రేణేవాజ్యం',dev:'पूतं पवित्रेणेवाज्यम्',ia:'pūtam pavitrēṇēvājyaṃ'},{te:'ఆపశ్శుందంతు మైనసః',dev:'आपश्शुन्दन्तु मैनसः',ia:'āpaśśundantu maiṃnasaḥ'}]}]},
-{id:'mac',n:9,te:'మంత్రాచమనం',en:'Mantra Achamanam',special:'mac',
- instr:{te:'కుడి చేతిలో నీళ్లు తీసుకొని స్వాహా వద్ద తాగాలి. మూడు సంధ్యలకు మూడు వేర్వేరు మంత్రాలు',en:'Hold water in right hand, sip at Svāhā. Three different mantras for three sandhyas.'}},
-{id:'punarmarj',n:10,te:'పునః మార్జనం',en:'Punah Marjanam',
- instr:{te:'స్మృత్యాచమనం తర్వాత ఈ మూడు మంత్రాలతో శిరస్సుపై నీళ్లు జల్లుకోవాలి',en:'After Smriti Achamanam, sprinkle with these three mantras'},
- blocks:[
-  {note:'దధిక్రావుణ్ణో',rows:[{te:'దధిక్రావుణ్ణో',dev:'दधिक्रावुण्णो',ia:'dadhikrāvunno'},{te:'అకారిషం',dev:'अकारिषं',ia:'akāriṣaṃ'},{te:'జిష్ణోరశ్వస్య',dev:'जिष्णोरश्वस्य',ia:'jiṣṇōraśvasya'},{te:'వాజినః',dev:'वाजिनः',ia:'vājinah'},{te:'సురభినో',dev:'सुरभिनो',ia:'surabhinō'},{te:'ముఖాకరత్',dev:'मुखाकरत्',ia:'mukhākarat'},{te:'ప్రణ ఆయూగ్‍ంషి',dev:'प्रण आयूगुंषि',ia:'praṇa āyūguṃṣi'},{te:'తారిషత్',dev:'तारिषत्',ia:'tāriṣat'}]},
-  {note:'ఆపోహిష్ఠా (full repeat)',rows:[{te:'ఆపోహిష్ఠా … జనయథా చ నః',dev:'आपोहिष्ठा … जनयथा च नः',ia:'āpōhiṣṭhā … janayathā ca naḥ'}]},
-  {note:'హిరణ్యవర్ణాః',rows:[{te:'హిరణ్యవర్ణాః',dev:'हिरण्यवर्णाः',ia:'hiraṇyavarṇāḥ'},{te:'శుచయః',dev:'शुचयः',ia:'śucayaḥ'},{te:'పావకాః',dev:'पावकाः',ia:'pāvakāḥ'},{te:'యాసు జాతః',dev:'यासु जातः',ia:'yāsu jātaḥ'},{te:'కశ్యపో',dev:'कश्यपो',ia:'kaśyapō'},{te:'యాస్వింద్రః',dev:'यास्विन्द्रः',ia:'yāsvindraḥ'},{te:'అగ్నిం యా',dev:'अग्निं या',ia:'agniṃ yā'},{te:'గర్భం',dev:'गर्भं',ia:'garbhaṃ'},{te:'దధిరే',dev:'दधिरे',ia:'dadhirē'},{te:'విరూపాః',dev:'विरूपाः',ia:'virūpāḥ'},{te:'తాన ఆపః',dev:'तान आपः',ia:'tāna āpaḥ'},{te:'శగ్‍ంస్యోనా',dev:'शगुंस्योना',ia:'śaguṃsyōnā'},{te:'భవంతు',dev:'भवन्तु',ia:'bhavantu'},{te:'యాసాగ్‍ం రాజా',dev:'यासागुं राजा',ia:'yāsāguṃ rājā'},{te:'వరుణో యాతి',dev:'वरुणो याति',ia:'varuṇō yāti'},{te:'మధ్యే సత్యానృతే',dev:'मध्ये सत्यानृते',ia:'madhyē satyānṛtē'},{te:'అవపశ్యన్',dev:'अवपश्यन्',ia:'avapaśyan'},{te:'జనానాం',dev:'जनानां',ia:'janānāṃ'},{te:'మధుశ్చుతః',dev:'मधुश्चुतः',ia:'madhuścutaḥ'},{te:'శుచయో యాః',dev:'शुचयो याः',ia:'śucayō yāḥ'},{te:'పావకాః',dev:'पावकाः',ia:'pāvakāḥ'},{te:'తాన ఆపః',dev:'तान आपः',ia:'tāna āpaḥ'},{te:'శగ్‍ంస్యోనా',dev:'शगुंस्योना',ia:'śaguṃsyōnā'},{te:'భవంతు',dev:'भवन्तु',ia:'bhavantu'},{te:'యాసాం దేవా',dev:'यासां देवा',ia:'yāsāṃ dēvā'},{te:'దివి కృణ్వన్తి',dev:'दिवि कृण्वन्ति',ia:'divi kṛṇvanti'},{te:'భక్షం',dev:'भक्षं',ia:'bhakṣaṃ'},{te:'అన్తరిక్షే',dev:'अन्तरिक्षे',ia:'antarikṣe'},{te:'బహుధా',dev:'बहुधा',ia:'bahudhā'},{te:'భవన్తి',dev:'भवन्ति',ia:'bhavanti'},{te:'యాః పృథివీం',dev:'याः पृथिवीं',ia:'yāḥ pṛthivīṃ'},{te:'పయసోన్దన్తి',dev:'पयसोन्दन्ति',ia:'payasondanti'},{te:'శుక్రాస్తా న ఆపః',dev:'शुक्रास्ता न आपः',ia:'śukrāstā na āpaḥ'},{te:'శగ్మా స్యోనా',dev:'शग्मा स्योना',ia:'śagmā syonā'},{te:'భవన్తు',dev:'भवन्तु',ia:'bhavantu'},{te:'శివేన మా',dev:'शिवेन मा',ia:'śivena mā'},{te:'చక్షుషా',dev:'चक्षुषा',ia:'cakṣuṣā'},{te:'పశ్య',dev:'पश्य',ia:'paśya'},{te:'శివయా',dev:'शिवया',ia:'śivayā'},{te:'తనువో',dev:'तनुवो',ia:'tanuvo'},{te:'పస్పృశ',dev:'पस्पृश',ia:'paspr̥śa'},{te:'త్వచమ్మే',dev:'त्वचम्मे',ia:'tvacamme'},{te:'సర్వాగ్‍ం అగ్నీగ్‍ం',dev:'सर्वागुं अग्नीगुं',ia:'sarvāguṃ agnīguṃ'},{te:'రప్సుషదో హువే వో',dev:'रप्सुषदो हुवे वो',ia:'rapsuṣadō huve vō'},{te:'మయి వర్చో',dev:'मयि वर्चो',ia:'mayi varcō'},{te:'బలమోజో నిధత్త',dev:'बलमोजो निधत्त',ia:'balaṃ ōjō nidhatata'}]},
- ]},
-{id:'arghya',n:11,te:'అర్ఘ్యప్రదానం (3+1)',en:'Arghya Pradana',special:'arghya'},
+{id:'papavim',n:10,te:'పాపవిమోచన మంత్రం',en:'Papa Vimochana',
+ instr:{te:'ఈ మంత్రం చెప్పేటప్పుడు చేతిలోకి నీళ్లు తీసుకొని వాసన చూసి పాంచరాత్ర లోకి వదిలెయ్యాలి',en:'Take water, smell it, release into vessel'},
+ blocks:[{audio:'drupadadiva_munchatu.mp3',rows:[{te:'ద్రుపదాదివ ముఞ్చతు ద్రుపదా దివేన్ముముచానః స్విన్న స్నాత్వీ మలాదివ పూతం పవిత్రేణ ఇవాజ్యం ఆపః శున్ధన్తు మైనసః',dev:'द्रुपदादिव मुञ्चतु द्रुपदा दिवेन्मुमुचानः स्विन्न स्नात्वी मलादिव पूतं पवित्रेण इवाज्यं आपः शुन्धन्तु मैनसः',ia:'drupadādiva muñcatu drupadā divenmumucānaḥ svinna snātvī malādiva pūtaṃ pavitreṇa ivājyaṃ āpaḥ śundhantu mainasaḥ'}]}]},
+{id:'arghya',n:11,te:'అర్ఘ్యప్రదానము (3+1)',en:'Arghya Pradana',special:'arghya'},
 {id:'pradakshina',n:12,te:'ప్రదక్షిణ',en:'Pradakshina',
  instr:{te:'సూర్యుని దర్శించుకొంటూ నమస్కారముద్రలో ఉండాలి',en:'Face the sun direction in Namaskara mudra'},
- blocks:[{note:null,rows:[{te:'ఓం ఉద్యంతమస్తం యంతమాదిత్యమభిధ్యాయన్',dev:'ॐ उद्यन्तमस्तं यन्तमादित्यमभिध्यायन्',ia:'Om udyantaṃ… āditya abhidhyāyan'},{te:'కుర్వన్బ్రాహ్మణో విద్వాన్',dev:'कुर्वन्ब्राह्मणो विद्वान्',ia:'kurvanbrāhmaṇō vidvān'},{te:'సకలంభద్రమశ్నుతే',dev:'सकलंभद्रमश्नुते',ia:'sakalaṃbhadramaśnute'},{te:'అసావాదిత్యో బ్రహ్మేతి',dev:'असावादित्यो ब्रह्मेति',ia:'asāvādityo brahmēti'},{te:'బ్రహ్మైవ సన్',dev:'ब्रह्मैव सन्',ia:'brahmaiva san'},{te:'బ్రహ్మాప్యేతి',dev:'ब्रह्माप्येति',ia:'brahmāpyēti'},{te:'య ఏవం వేద',dev:'य एवं वेद',ia:'ya evaṃ veda'},{te:'అసావాదిత్యో బ్రహ్మా',dev:'असावादित्यो ब्रह्मा',ia:'asāvādityo brahmā'}]}]},
-{id:'suryoUp',n:13,te:'సూర్యోపస్థానం',en:'Surya Upasthana',special:'su'},
-{id:'tarpana',n:14,te:'తర్పణములు',en:'Tarpanas',special:'tp',
+ blocks:[{rows:[{te:'ఓం ఉద్యంతమస్తం యంతమాదిత్యమభిధ్యాయన్ కుర్వన్బ్రాహ్మణో విద్వాన్ సకలంభద్రమశ్నుతే అసావాదిత్యో బ్రహ్మేతి బ్రహ్మైవ సన్ బ్రహ్మాప్యేతి య ఏవం వేద అసావాదిత్యో బ్రహ్మా',dev:'ॐ उद्यन्तमस्तं यन्तमादित्यमभिध्यायन् कुर्वन्ब्राह्मणो विद्वान् सकलंभद्रमश्नुते असावादित्यो ब्रह्मेति ब्रह्मैव सन् ब्रह्माप्येति य एवं वेद असावादित्यो ब्रह्मा',ia:'Om udyantaṃ astaṃ yantaṃ ādityaṃ abhidhyāyan kurvan brāhmaṇo vidvān sakalaṃ bhadramaśnute asāvādityo brahmeti brahmaiva san brahmāpyeti ya evaṃ veda asāvādityo brahmā'}]}]},
+{id:'tarpana',n:13,te:'తర్పణములు',en:'Tarpanas',special:'tp',
  instr:{te:'వేళ్ళ కొనల నుండి నీళ్లు వదుల్తూ మంత్రాలు చెప్పాలి',en:'Let water flow from fingertips'}},
-{id:'gayAvah',n:15,te:'గాయత్రీ ఆవాహనం',en:'Gayatri Avahana',
+{id:'gayAvah',n:14,te:'గాయత్రీ ఆవాహనం',en:'Gayatri Avahana',
  instr:{te:'స్మృత్యాచమనం తర్వాత నమస్కారముద్రలో చెప్పాలి',en:'After Smriti Achamanam, recite in Anjali mudra'},
  blocks:[
-  {note:'ఓమిత్యేకాక్షరం',rows:[{te:'ఓమిత్యేకాక్షరం బ్రహ్మా',dev:'ओमित्येकाक्षरं ब्रह्मा',ia:'omityekākṣaraṃ brahmā'},{te:'అగ్నిర్దేవతా',dev:'अग्निर्देवता',ia:'agnir devatā'},{te:'బ్రహ్మేత్యార్షం',dev:'ब्रह्मेत्यार्षं',ia:'brahma ityārṣaṃ'},{te:'గాయత్రం',dev:'गायत्रं',ia:'gāyatraṃ'},{te:'ఛన్దః',dev:'छन्दः',ia:'chandaḥ'},{te:'పరమాత్మం',dev:'परमात्मं',ia:'paramātmaṃ'},{te:'స్వరూపం',dev:'स्वरूपं',ia:'svarūpaṃ'},{te:'సాయుజ్యం',dev:'सायुज्यं',ia:'sāyujyaṃ'},{te:'వినియోగం',dev:'विनियोगं',ia:'viniyogaṃ'}]},
-  {note:'ఆయాతు వరదా దేవీ',rows:[{te:'ఆయాతు',dev:'आयातु',ia:'āyātu'},{te:'వరదా దేవీ',dev:'वरदा देवी',ia:'varadā devī'},{te:'అక్షరం',dev:'अक्षरं',ia:'akṣaraṃ'},{te:'బ్రహ్మా సమ్మితం',dev:'ब्रह्मा सम्मितं',ia:'brahmā sammitaṃ'},{te:'గాయత్రీం',dev:'गायत्रीं',ia:'gāyatrīṃ'},{te:'ఛన్దసాం',dev:'छन्दसां',ia:'chandasāṃ'},{te:'మాటేదం',dev:'मातेदं',ia:'mātedaṃ'},{te:'బ్రహ్మ జుషస్వ మే',dev:'ब्रह्म जुषस्व मे',ia:'brahma juṣasva me'},{te:'యదహ్నాత్',dev:'यदह्नात्',ia:'yadahnāt'},{te:'కురుతే పాపం',dev:'कुरुते पापं',ia:'kurute pāpaṃ'},{te:'తదహ్నాత్',dev:'तदह्नात्',ia:'tadahnāt'},{te:'ప్రతిముచ్యతే',dev:'प्रतिमुच्यते',ia:'pratimucyate'},{te:'యద్రాత్రియాత్',dev:'यद्रात्रियात्',ia:'yadrātriyāt'},{te:'కురుతే పాపం',dev:'कुरुते पापं',ia:'kurute pāpaṃ'},{te:'తద్రాత్రియాత్',dev:'तद्रात्रियात्',ia:'tadrātriyāt'},{te:'ప్రతిముచ్యతే',dev:'प्रतिमुच्यते',ia:'pratimucyate'},{te:'సర్వ వర్ణే',dev:'सर्व वर्णे',ia:'sarva varṇe'},{te:'మహాదేవి',dev:'महादेवि',ia:'mahādevi'},{te:'సంధ్యా విద్యే',dev:'सन्ध्या विद्ये',ia:'sandhyā vidye'},{te:'సరస్వతి',dev:'सरस्वति',ia:'sarasvati'}]},
-  {note:'ఓజోసి … శ్రియమావాహయామి',rows:[{te:'ఓజోసి',dev:'ओजोसि',ia:'ojosi'},{te:'సహోసి',dev:'सहोसि',ia:'sahosi'},{te:'బలమసి',dev:'बलमसि',ia:'balamasi'},{te:'భ్రాజోసి',dev:'भ्राजोसि',ia:'bhrājosi'},{te:'దేవానాం',dev:'देवानां',ia:'devānāṃ'},{te:'ధామ నామాసి',dev:'धाम नामासि',ia:'dhāma nāmāsi'},{te:'విశ్వమసి',dev:'विश्वमसि',ia:'viśvamasi'},{te:'విశ్వాయుః',dev:'विश्वायुः',ia:'viśvāyuḥ'},{te:'సర్వమసి',dev:'सर्वमसि',ia:'sarvamasi'},{te:'సర్వాయుః',dev:'सर्वायुः',ia:'sarvāyuḥ'},{te:'అభిభూరోమ్',dev:'अभिभूरों',ia:'abhibhūrōm'},{te:'గాయత్రీ మావాహయామి',dev:'गायत्री मावाहयामि',ia:'gāyatrī māvāhayāmi'},{te:'సావిత్రీ మావాహయామి',dev:'सावित्री मावाहयामि',ia:'sāvitrī māvāhayāmi'},{te:'సరస్వతీ మావాహయామి',dev:'सरस्वती मावाहयामि',ia:'sarasvatī māvāhayāmi'},{te:'ఛందర్షీ నావాహయామి',dev:'छन्दर्षी नावाहयामि',ia:'chandarṣī nāvāhayāmi'},{te:'శ్రియ మావాహయామి',dev:'श्रिय मावाहयामि',ia:'śriya māvāhayāmi'}]},
- ]},
-{id:'dhyana',n:16,te:'గాయత్రీ ధ్యానం + న్యాసం',en:'Gayatri Dhyanam & Nyasa',
+  {audio:'gayatri_avahana.mp3',rows:[{te:'ఓమిత్యేకాక్షరం బ్రహ్మా అగ్నిర్దేవతా బ్రహ్మేత్యార్షం గాయత్రం ఛన్దః పరమాత్మం స్వరూపం సాయుజ్యం వినియోగం',dev:'ओमित्येकाक्षरं ब्रह्मा अग्निर्देवता ब्रह्मेत्यार्षं गायत्रं छन्दः परमात्मं स्वरूपं सायुज्यं विनियोगं',ia:'omityekākṣaraṃ brahmā agnir devatā brahma ityārṣaṃ gāyatraṃ chandaḥ paramātmaṃ svarūpaṃ sāyujyaṃ viniyogaṃ'},{te:'ఆయాతు వరదా దేవీ అక్షరం బ్రహ్మా సమ్మితం గాయత్రీం ఛన్దసాం మాటేదం బ్రహ్మ జుషస్వ మే',dev:'आयातु वरदा देवी अक्षरं ब्रह्मा सम्मितं गायत्रीं छन्दसां मातेदं ब्रह्म जुषस्व मे',ia:'āyātu varadā devī akṣaraṃ brahmā sammitaṃ gāyatrīṃ chandasāṃ mātedaṃ brahma juṣasva me'},{te:'యదహ్నాత్ కురుతే పాపం తదహ్నాత్ ప్రతిముచ్యతే యద్రాత్రియాత్ కురుతే పాపం తద్రాత్రియాత్ ప్రతిముచ్యతే సర్వ వర్ణే మహాదేవి సంధ్యా విద్యే సరస్వతి',dev:'यदह्नात् कुरुते पापं तदह्नात् प्रतिमुच्यते यद्रात्रियात् कुरुते पापं तद्रात्रियात् प्रतिमुच్యते सर्व वर्णे महादेवि सन्ध्या विद्ये सरस्वति',ia:'yadahnāt kurute pāpaṃ tadahnāt pratimucyate yadrātriyāt kurute pāpaṃ tadrātriyāt pratimucyate sarva varṇe mahādevi sandhyā vidye sarasvati'},{te:'ఓజోసి సహోసి బలమసి భ్రాజోసి దేవానాం ధామ నామాసి విశ్వమసి విశ్వాయుః సర్వమసి సర్వాయుః',dev:'ओजोसि सहोसि बलमसि भ्राजोसि देवानां धाम नामासि विश्वमसि विश्वायुः सर्वमसि सर्वायुः',ia:'ojosi sahosi balamasi bhrājosi devānāṃ dhāma nāmāsi viśvamasi viśvāyuḥ sarvamasi sarvāyuḥ'},{te:'అభిభూరోమ్ గాయత్రీ మావాహయామి సావిత్రీ మావాహయామి సరస్వతీ మావాహయామి ఛందర్షీ నావాహయామి శ్రియ మావాహయామి',dev:'अभिभूरों गायत्री मावाहयामि सावित्री मावाहयामि सरस्वती मावाहयामि छन्दर्षी नावाहयामि श्रिय मावाहयामि',ia:'abhibhūrōm gāyatrī māvāhayāmi sāvitrī māvāhayāmi sarasvatī māvāhayāmi chandarṣī nāvāhayāmi śriya māvāhayāmi'},{te:'గాయత్ర్యా గాయత్రీ ఛందో విశ్వామిత్ర ఋషిః సవితా దేవతా అగ్నిర్ముఖం బ్రహ్మా శిరః విష్ణుర్హృదయగుం రుద్రశ్శిఖా పృథివీ యోనిః',dev:'गायत्र्या गायत्री छन्दो विश्वामित्र ऋषिः सविता देवता अग्निर्मुखं ब्रह्मा शिरः विष्णुर्हृदयगुं रुद्रश्शिखा पृथिवी योनिः',ia:'gāyatryā gāyatrī chandō viśvāmitra ṛṣiḥ savitā dēvatā agnirmukham brahmā śiraḥ viṣṇurhṛdayaguṁ rudraśśikhā pṛthivī yōniḥ'},{te:'ప్రాణాపాన వ్యానోదాన సమానా సప్రాణా శ్వేతవర్ణా సాంఖ్యాయన సగోత్రా గాయత్రీ చతుర్విగుంశత్యక్షరా త్రిపదాషట్కుక్షిః పంచశీర్ష ఉపనయనే వినియోగ ఓం భూర్',dev:'प्राणापान व्यानोदान समाना सप्राणा श्वेतवर्णा सांख्यायन सगोत्रा गायत्री चतुर्विगुंशत्यक्षरा त्रिपदाषट्कुक्षिः पञ्चशीर्ष उपनयने विनियोग ॐ भूर्',ia:'prāṇāpāna vyānōdāna samānā saprāṇā śvētavarṇā sāṁkhyāyana sagōtrā gāyatrī caturviguṁśatyakṣarā tripadāṣaṭkukṣiḥ pañcaśīrṣa upanayanē viniyōga ōm bhūr'}]}]},
+{id:'japa',n:15,te:'మంత్ర జపం',en:'Mantra Japam',
+ instr:{te:'చేతులు తొడపై ఉంచి 108 సార్లు జపించాలి',en:'Hands on lap, recite 108 times'},
  blocks:[
-  {note:'ధ్యానం',rows:[{te:'ధ్యానం',dev:'ध्यानं',ia:'dhyānam'},{te:'ముక్తావిద్రుమ',dev:'मुक्ताविद्रुम',ia:'muktāvidruma'},{te:'హేమనీల',dev:'हेमनील',ia:'hēmanīla'},{te:'ధవళచ్ఛాయైః',dev:'धवळच्छायैः',ia:'dhavaḷacchāyaiḥ'},{te:'ముఖైః',dev:'मुखैः',ia:'mukhaiḥ'},{te:'త్రీక్షణైః',dev:'त्रीक्षणैः',ia:'trīkṣaṇaiḥ'},{te:'యుక్తామిందు',dev:'युक्तामिन्दु',ia:'yuktāmindu'},{te:'నిబద్ధ రత్న మకుటాం',dev:'निबद्ध रत्न मकुटां',ia:'nibaddha ratna makuṭāṃ'},{te:'తత్త్వార్థ',dev:'तत्त्वार्थ',ia:'tattvārtha'},{te:'వర్ణాత్మికాం',dev:'वर्णात्मिकां',ia:'वर्णात्मिकां',ia:'varṇātmikāṃ'},{te:'గాయత్రీం',dev:'गायत्रीं',ia:'gāyatrīṃ'},{te:'వరదాభయాం',dev:'वरदाभयां',ia:'varadābhayāṃ'},{te:'అంకుశ కశాః',dev:'अङ्कुश कशाः',ia:'aṅkuśa kaśāḥ'},{te:'శుభ్రం',dev:'शुभ्रं',ia:'śubhraṃ'},{te:'కపాలం',dev:'कपालं',ia:'kapālaṃ'},{te:'గదాం',dev:'गदां',ia:'gadāṃ'},{te:'శంఖం',dev:'शङ्खं',ia:'śaṅkhaṃ'},{te:'చక్రం',dev:'चक्रं',ia:'cakraṃ'},{te:'అథారవింద',dev:'अथारविन्द',ia:'athāravinda'},{te:'యుగళం',dev:'युगळं',ia:'yugaḷaṃ'},{te:'హస్తైః',dev:'हस्तैः',ia:'hastaiḥ'},{te:'వహంతీం',dev:'वहन्तीं',ia:'vahantīṃ'},{te:'భజే',dev:'भजे',ia:'bhajē'}]},
-  {note:'న్యాసం',rows:[{te:'గాయత్ర్యా',dev:'गायत्र्या',ia:'gāyatryā'},{te:'గాయత్రీ ఛందో',dev:'गायत्री छन्दो',ia:'gāyatrī chandō'},{te:'విశ్వామిత్ర ఋషిః',dev:'विश्वामित्र ऋषिः',ia:'viśvāmitra ṛṣiḥ'},{te:'సవితా దేవతా',dev:'सविता देवता',ia:'savitā dēvatā'},{te:'అగ్నిర్ముఖం',dev:'अग्निर्मुखं',ia:'agnirmukham'},{te:'బ్రహ్మా శిరః',dev:'ब्रह्मा शिरः',ia:'brahmā śiraḥ'},{te:'విష్ణుర్హృదయగుం',dev:'विष्णुर्हृदयगुं',ia:'viṣṇurhṛdayaguṃ'},{te:'రుద్రశ్శిఖా',dev:'रुद्रश्शिखा',ia:'rudraśśikhā'},{te:'పృథివీ యోనిః',dev:'पृथिवी योनिः',ia:'pṛthivī yōniḥ'},{te:'ప్రాణాపాన',dev:'प्राणापान',ia:'prāṇāpāna'},{te:'వ్యానోదాన',dev:'व्यानोदान',ia:'vyānōdāna'},{te:'సమానా',dev:'समाना',ia:'samānā'},{te:'సప్రాణా',dev:'सप्राणा',ia:'saprāṇā'},{te:'శ్వేతవర్ణా',dev:'श्वेतवर्णा',ia:'śvētavarṇā'},{te:'సాంఖ్యాయన సగోత్రా',dev:'सांख्यायन सगोत्रा',ia:'sāṃkhyāyana sagōtrā'},{te:'గాయత్రీ',dev:'गायत्री',ia:'gāyatrī'},{te:'చతుర్విగుంశత్యక్షరా',dev:'चतुर्विगुंशत्यक्षरा',ia:'caturviguṃśatyakṣarā'},{te:'త్రిపదాషట్కుక్షిః',dev:'त्रिपदाषट्कुक्षिः',ia:'tripadāṣaṭkukṣiḥ'},{te:'పంచశీర్ష',dev:'पञ्चशीर्ष',ia:'pañcaśīrṣa'},{te:'ఉపనయనే',dev:'उपनयने',ia:'upanayanē'},{te:'వినియోగ ఓం భూర్',dev:'विनियोग ॐ भूर्',ia:'viniyōga ōm bhūr'}]},
+  {note:'జపసంకల్పః',rows:[{te:'మమ ఉపాత్త దురితక్షయద్వారా శ్రీ పరమేశ్వరముద్దిశ్య శ్రీ పరమేశ్వర ప్రీత్యర్థం ప్రాతస్సంధ్యాంగ యథాశక్తి గాయత్రీ మహామంత్ర జపం కరిష్యే',dev:'मम उपात्त दुरितक्षयद्वारा श्री परमेश्वरमुद्दिश्य श्री परमेश्वर प्रीत्यर्थं प्रातस्सन्ध्याङ्ग यथाशक्ति गायत्री महामन्त्र जपं करिष्ये',ia:'mama upātta duritakṣayadvārā śrī paramēśvaramuddiśya śrī paramēśvara prītyarthaṁ prātassandhyāṅga yathāśakti gāyatrī mahāmantra japaṁ kariṣyē'}]},
+  {note:'కరన్యాసః',rows:[{te:'ఓం తత్సవితుః బ్రహ్మాత్మనే అంగుష్టాభ్యాం నమః',dev:'ॐ तत्सवितुः ब्रह्मात्मने अङ्गुष्ठाभ्यां नमः',ia:'ōm tatsavituḥ brahmātmanē aṅguṣṭhābhyāṁ namaḥ'},{te:'వరేణ్యం విష్ణ్వాత్మనే తర్జనీభ్యాం నమః',dev:'वरेण्यं विष्ण्वात्मने तर्जनीभ्यां नमः',ia:'varēṇyam viṣṇvātmanē tarjanībhyāṁ namaḥ'},{te:'భర్గో దేవస్య రుద్రాత్మనే మధ్యమాభ్యాం నమః',dev:'भर्गो देवस्य रुद्रात्मने मध्यमाभ्यां नमः',ia:'bhargō dēvasya rudrātmanē madhyamābhyāṁ namaḥ'},{te:'ధీమహి సత్యాత్మనే అనామికాభ్యాం నమః',dev:'धीमहि सत्यात्मने अनामिकाभ्यां नमः',ia:'dhīmahi satyātmanē anāmikābhyāṁ namaḥ'},{te:'ధియో యో నః జ్ఞానాత్మనే కనిష్ఠికాభ్యాం నమః',dev:'धियो यो नः ज्ञानात्मने कनिष्ठिकाभ्यां नमः',ia:'dhiyō yō naḥ jñānātmanē kaniṣṭhikābhyāṁ namaḥ'},{te:'ప్రచోదయాత్ సర్వాత్మనే కరతల కర పృష్ఠాభ్యాం నమః',dev:'प्रचोदयात् सर्वात्मने करतल कर पृष्ठाभ्यां नमः',ia:'pracōdayāt sarvātmanē karatala kara pṛṣṭhābhyāṁ namaḥ'}]},
+  {note:'అంగన్యాసః',rows:[{te:'తత్సవితుః బ్రహ్మాత్మనే హృదయాయ నమః వరేణ్యం విష్ణ్వాత్మనే శిరసే స్వాహా భర్గో దేవస్య రుద్రాత్మనే శిఖాయై వషట్',dev:'तत्सवितुः ब्रह्मात्मने हृदयाय नमः वरेण्यं विष्ण्वात्मने शिरसे स्वाहा भर्गो देवस्य रुद्रात्मने शिखायै वषट्',ia:'tatsavituḥ brahmātmanē hṛdayāya namaḥ varēṇyam viṣṇvātmanē śirasē svāhā bhargō dēvasya rudrātmanē śikhāyai vaṣaṭ'},{te:'ధీమహి సత్యాత్మనే కవచాయ హుం ధియో యో నః జ్ఞానాత్మనే నేత్రత్రయాయ వౌషట్ ప్రచోదయాత్ సర్వాత్మనే అస్త్రాయ ఫట్',dev:'धीमहि सत्यात्मने कवचाय हुं धियो यो नः ज्ञानात्मने नेत्रत्रयाय वौषट् प्रचोदयात् सर्वात्मने अस्त्राय फट्',ia:'dhīmahi satyātmanē kavacāya hum dhiyō yō naḥ jñānātmanē nētratrayāya vauṣaṭ pracōdayāt sarvātmanē astrāya phaṭ'},{te:'భూర్భువస్సువరోమితి దిగ్బంధః',dev:'भूर्भुवस्सुवरोमिति दिग्बन्धः',ia:'bhūrbhuvassuvarōmiti digbandhaḥ'}]},
+  {note:'ధ్యానం',rows:[{te:'ధ్యానం ముక్తావిద్రుమ హేమనీల ధవళచ్ఛాయైః ముఖైః త్రీక్షణైః యుక్తామిందు నిబద్ధ రత్న మకుటాం తత్త్వార్థ వర్ణాత్మికాం',dev:'ध्यानं मुक्ताविद्रुम हेमनील धवळच्छायैः मुखैः त्रीक्षणैः युक्तामिन्दु निबद्ध रत्न मकुटां तत्त्वार्थ वर्णात्मिकां',ia:'dhyānam muktāvidruma hēmanīla dhavaḷacchāyaiḥ mukhaiḥ trīkṣaṇaiḥ yuktāmindu nibaddha ratna makuṭāṁ tattvārtha varṇātmikāṁ'},{te:'గాయత్రీం వరదాభయాం అంకుశ కశాః శుభ్రం కపాలం గదాం శంఖం చక్రం అథారవింద యుగళం హస్తైః వహంతీం భజే',dev:'गायत्रीं वरदाभयां अङ्कुश कशाः शुभ्रं कपालं गदां शङ्खं चक्रं अथारविन्द युगळं हस्तैः वहन्तीं भजे',ia:'gāyatrīṁ varadābhayāṁ aṅkuśa kaśāḥ śubhraṁ kapālaṁ gadāṁ śaṅkhaṁ cakraṁ athāravinda yugaḷaṁ hastaiḥ vahantīṁ bhajē'}]},
+  {note:'చతుర్వింశతి ముద్రాలు (24 Mudras)',rows:[{te:'సుముఖం సంపుటంచైవ వితతం విస్తృతం తథా ద్విముఖం త్రిముఖంచైవ చతుః పంచముఖం తథా షణ్ముఖోధో ముఖంచైవ వ్యాపికా మంజలికం తథా',dev:'सुमुखं संपुटञ्चैव विततं विस्तृतं तथा द्विमुखं त्रिमुखञ्चैव चतुः पञ्चमुखं तथा षण्मुखोधो मुखञ्चैव व्यापिका मञ्जलिकं तथा',ia:'sumukham sampuṭañcaiva vitatam vistṛtaṁ tathā dvimukham trimukhañcaiva catuḥ pañcamukhaṁ tathā ṣaṇmukhōdhō mukhañcaiva vyāpikā mañjalikaṁ tathā'},{te:'శకటం యమపాశంచ గ్రథితం సమ్ముఖోన్ముఖం ప్రలంబం ముష్టికంచైవ మత్స్యః కూర్మ వరాహకం సింహాక్రాంతం మహాక్రాంతం ముద్గరం పల్లవం తథా',dev:'शकटं यमपाशञ्च ग्रथितं सम्मुखोन्मुखं प्रलम्बं मुष्टिकञ्चैव मत्स्यः कूर्म वराहकं सिंहाक्रान्तं महाक्रान्तं मुद्गरं पल्लवं तथा',ia:'śakaṭaṁ yamapāśañca grathitaṁ sammukhōnmukhaṁ pralambaṁ muṣṭikañcaiva matsyaḥ kūrma varāhakaṁ siṁhākrāntaṁ mahākrāntaṁ mudgaraṁ pallavaṁ tathā'},{te:'ఏతే ముద్రాః చతుర్వింశాః గాయత్ర్యాః సుప్రతిష్ఠితాః',dev:'एते मुद्राः चतुर्विंशाः गायत्र्याः सुप्रतिष्ठिताः',ia:'ētē mudrāḥ caturviṁśāḥ gāyatryāḥ supratiṣṭhitāḥ'}]},
+  {note:'గాయత్రీ మహామంత్రం',rows:[{te:'ఓం భూర్ భువస్ సువః తత్స వితుర్వరే ణ్యమ్ భర్గో దేవస్య ధీ మహి ధియో యో నః ప్రచో దయాత్',dev:'ॐ भूर् भुवस् सुवः तत्स वितुर्वरे ण्यम् भर्गो देवस्य धी महि धियो यो नः प्रचो दयात्',ia:'Om bhoor bhuvas suvaha Tatsa viturvare nnyam Bhargo devasya dhee mahi Dhiyo yo naha pracho dayaat'}]}
  ]},
-{id:'mudras',n:17,te:'చతుర్వింశతి ముద్రాలు',en:'24 Gayatri Mudras',
- blocks:[{note:null,rows:[{te:'సుముఖం',dev:'सुमुखं',ia:'sumukham'},{te:'సంపుటంచైవ',dev:'संपुटञ्चैव',ia:'sampuṭañcaiva'},{te:'వితతం',dev:'विततं',ia:'vitatam'},{te:'విస్తృతం తథా',dev:'विस्तृतं तथा',ia:'vistṛtaṃ tathā'},{te:'ద్విముఖం',dev:'द्विमुखं',ia:'dvimukham'},{te:'త్రిముఖంచైవ',dev:'त्रिमुखञ्चैव',ia:'trimukhañcaiva'},{te:'చతుః',dev:'चतुः',ia:'catuḥ'},{te:'పంచముఖం తథా',dev:'पञ्चमुखं तथा',ia:'pañcamukhaṃ tathā'},{te:'షణ్ముఖోధో',dev:'षण्मुखोधो',ia:'ṣaṇmukhōdhō'},{te:'ముఖంచైవ',dev:'मुखञ्चैव',ia:'mukhañcaiva'},{te:'వ్యాపికా మంజలికం తథా',dev:'व्यापिका मञ्जलिकं तथा',ia:'vyāpikā mañjalikaṃ tathā'},{te:'శకటం',dev:'शकटं',ia:'śakaṭaṃ'},{te:'యమపాశంచ',dev:'यमपाशञ्च',ia:'yamapāśañca'},{te:'గ్రథితం',dev:'ग्रथितं',ia:'grathitaṃ'},{te:'సమ్ముఖోన్ముఖం',dev:'सम्मुखोन्मुखं',ia:'sammukhōnmukhaṃ'},{te:'ప్రలంబం',dev:'प्रलम्बं',ia:'pralaṃbaṃ'},{te:'ముష్టికంచైవ',dev:'मुष्टिकञ्चैव',ia:'muṣṭikañcaiva'},{te:'మత్స్యః',dev:'मत्स्यः',ia:'matsyaḥ'},{te:'కూర్మ వరాహకం',dev:'कूर्म वराहकं',ia:'kūrma varāhakaṃ'},{te:'సింహాక్రాంతం',dev:'सिंहाक्रान्तं',ia:'siṃhākrāntaṃ'},{te:'మహాక్రాంతం',dev:'महाक्रान्तं',ia:'mahākrāntaṃ'},{te:'ముద్గరం',dev:'मुद्गरं',ia:'mudgaraṃ'},{te:'పల్లవం తథా',dev:'पल्लवं तथा',ia:'pallavaṃ tathā'},{te:'ఏతే ముద్రాః',dev:'एते मुद्राः',ia:'ētē mudrāḥ'},{te:'చతుర్వింశాః',dev:'चतुर्विंशाः',ia:'caturviṃśāḥ'},{te:'గాయత్ర్యాః',dev:'गायत्र्याः',ia:'gāyatryāḥ'},{te:'సుప్రతిష్ఠితాః',dev:'सुप्रतिष्ठिताः',ia:'supratiṣṭhitāḥ'}]}]},
-{id:'japa',n:18,te:'గాయత్రీ జపం',en:'Gayatri Japa',
- instr:{te:'చేతులు తొడపై ఉంచి 108 సార్లు జపించాలి',en:'Hands on lap, recite 108 times on finger joints'},
- blocks:[{note:'గాయత్రీ మహామంత్రం (exactly as in words.txt)',rows:[{te:'ఓం భూర్ భువస్ సువః',dev:'ॐ भूर् भुवस् सुवः',ia:'Om bhoor bhuvas suvaha'},{te:'తత్స వితుర్వరే ణ్యమ్',dev:'तत्स वितुर्वरे ण्यम्',ia:'Tatsa viturvare nnyam'},{te:'భర్గో దేవస్య ధీ మహి',dev:'भर्गो देवस्य धी మహి',ia:'Bhargo devasya dhee mahi'},{te:'ధియో యో నః ప్రచో దయాత్',dev:'धियो यो नः प्रचो दयात्',ia:'Dhiyo yo naha pracho dayaat'}]}]},
-{id:'japaAva',n:19,te:'జపావసానం + బ్రహ్మార్పణం',en:'Japa Avasana',
- blocks:[{note:null,rows:[{te:'తత్సత్',dev:'तत्सत्',ia:'Tatsat'},{te:'బ్రహ్మార్పణం',dev:'ब्रह्मार्पणं',ia:'Brahmarpanam'},{te:'అస్తు',dev:'अस्तु',ia:'Astu'}]}]},
-{id:'surya_pr',n:20,te:'సూర్య ప్రార్థన',en:'Surya Prarthana',
- blocks:[{note:null,rows:[{te:'యో దేవః',dev:'यो देवः',ia:'yō dēvaḥ'},{te:'సవితాస్మాకం',dev:'सवितास्माकं',ia:'savitāsmākam'},{te:'ధియో ధర్మాది',dev:'धियो धर्मादि',ia:'dhiyō dharmādi'},{te:'గోచరాః',dev:'गोचराः',ia:'gōcarāḥ'},{te:'ప్రేరయేత్',dev:'प्रेरयेत्',ia:'prērayēt'},{te:'తస్య యద్భర్గః',dev:'तस्य यद्भर्गः',ia:'tasya yadbhargaḥ'},{te:'తద్వరేణ్యం',dev:'तद्वरेण्यं',ia:'tadvarēṇyam'},{te:'ఉపాస్మహే',dev:'उपास्महे',ia:'upāsmahē'}]}]},
-{id:'guru_pr',n:21,te:'గురు ప్రార్థన',en:'Guru Prarthana',
- blocks:[{note:null,rows:[{te:'గురుర్బ్రహ్మా',dev:'गुरुर्ब्रह्मा',ia:'gururbrahmā'},{te:'గురుర్విష్ణుః',dev:'गुरुर्विष्णुः',ia:'gururviṣṇuḥ'},{te:'గురుర్దేవో',dev:'गुरुर्देवो',ia:'gururdēvō'},{te:'మహేశ్వరః',dev:'महेश्वरः',ia:'mahēśvaraḥ'},{te:'గురుస్సాక్షాత్',dev:'गुरुस्साक्षात्',ia:'gurussākṣāt'},{te:'పరబ్రహ్మ',dev:'परब्रह्मा',ia:'parabrahmā'},{te:'తస్మై శ్రీ',dev:'तस्मै श्री',ia:'tasmai śrī'},{te:'గురవే నమః',dev:'गुरवे नमः',ia:'guravē namaḥ'}]}]},
-{id:'devata',n:22,te:'దేవతా నమస్కారాలు',en:'Devata Namaskaras',
- blocks:[{note:null,rows:[{te:'సంధ్యా దేవి నమో నమః',dev:'सन्ध्या देवि नमो नमः',ia:'sandhyā dēvi namō namaḥ'},{te:'ఆ బ్రహ్మ లోకాత్',dev:'आ ब्रह्म लोकात्',ia:'ā brahma lōkāt'},{te:'ఆశేషాత్',dev:'आशेषात्',ia:'āśēṣāt'},{te:'ఆలోకాలోక పర్వతాత్',dev:'आलोकालोक पर्वतात्',ia:'ālōkālōka parvatāt'},{te:'యే సంతి బ్రాహ్మణా దేవాః',dev:'ये सन्ति ब्राह्मणा देवाः',ia:'yē santi brāhmaṇā dēvāḥ'},{te:'తేభ్యో నిత్యం నమో నమః',dev:'तेभ्यो नित्यं नमो नमः',ia:'tēbhyō nityaṃ namō namaḥ'}]}]},
+{id:'japaAva',n:16,te:'మంత్ర జపావసానం',en:'Japa Avasana',
+ instr:{te:'పునః సంకల్పం, న్యాసములు, ధ్యానం, అష్ట ముద్రలు చేసి జపం సమర్పించాలి',en:'Repeat sankalpa, nyasa, dhyana, show 8 mudras and offer japam'},
+ blocks:[{rows:[{te:'యో దేవః సవితాస్మాకం ధియో ధర్మాది గోచరాః ప్రేరయేత్ తస్య యద్భర్గః తద్వరేణ్యం ఉపాస్మహే',dev:'यो देवः सवितास्माकं धियो धर्मादि गोचराः प्रेरयेत् तस्य यद्भर्गः तद्वरेण्यं उपास्महे',ia:'yō dēvaḥ savitāsmākam dhiyō dharmādi gōcarāḥ prērayēt tasya yadbhargaḥ tadvarēṇyam upāsmahē'},{te:'సురభిర్జ్ఞాన చక్రే చ యోనిః కూర్మోఽథ పంకజమ్ లింగం నిర్యాణ ముద్రా చేత్యష్ట ముద్రాః ప్రకీర్తితాః',dev:'सुरभिर्ज्ञान चक्रे च योनिः कूर्मोऽथ पङ्कजम् लिङ्गं निर्याण मुद्रा चेत्यष्ट मुद्राः प्रकीर्तिताः',ia:'surabhirjñāna cakrē ca yōniḥ kūrmō\'tha paṅkajam liṅgaṁ niryāṇa mudrā cētyaṣṭa mudrāḥ prakīrtitāḥ'},{te:'ఓం తత్సత్ బ్రహ్మార్పణం అస్తు',dev:'ॐ तत्सत् ब्रह्मार्पणं अस्तु',ia:'Om Tatsat Brahmarpanam Astu'}]}]},
+{id:'suryoUp',n:17,te:'సూర్యోపస్థానం',en:'Surya Upasthana',special:'su'},
+{id:'dik',n:18,te:'దిఙ్నమస్కారః',en:'Dik Namaskarah',
+ instr:{te:'తూర్పు మొదలు అన్ని దిక్కులకు నమస్కరించాలి',en:'Bow to all directions starting from East'},
+ blocks:[{rows:[{te:'ఓం నమః ప్రాచ్యై దిశే యాశ్చ దేవతా ఏతస్యాం ప్రతివసంతి ఏతాభ్యశ్చ నమః',dev:'ॐ नमः प्राच्यै दिशे याश्च देवता एतस्याम् प्रतिवसन्ति एताभ्यश्च नमः',ia:'Om namaha praachyai dishe yaashcha devataa etasyaam prativasanti etaabhyashcha namaha'},{te:'నమో దక్షిణాయై దిశే యాశ్చ దేవతా ఏతస్యాం ప్రతివసంతి ఏతాభ్యశ్చ నమః',dev:'नमो दक्षिणायै दिशे याश्च देवता एतस्याम् प्रतिवसन्ति एताभ्यश्च नमः',ia:'namo dakshinaayai dishe yaashcha devataa etasyaam prativasanti etaabhyashcha namaha'},{te:'నమః ప్రతీచ్యై దిశే యాశ్చ దేవతా ఏతస్యాం ప్రతివసంతి ఏతాభ్యశ్చ నమః',dev:'नमः प्रतीच्यै दिशे याश्च देवता एतस्याम् प्रतिवसन्ति एताभ्यश्च नमः',ia:'namah prateechyai dishe yaashcha devataa etasyaam prativasanti etaabhyashcha namaha'},{te:'నమ ఉదీచ్యై దిశే యాశ్చ దేవతా ఏతస్యాం ప్రతివసంతి ఏతాభ్యశ్చ నమః',dev:'नम उदीच्यै दिशे याश्च देवता एतस्याम् प्रतिवसन्ति एताभ्यश्च नमः',ia:'nama udeechyai dishe yaashcha devataa etasyaam prativasanti etaabhyashcha namaha'},{te:'నమ ఊర్ధ్వాయై దిశే యాశ్చ దేవతా ఏతస్యాం ప్రతివసంతి ఏతాభ్యశ్చ నమః',dev:'नम ऊर्ध्वायै दिशे याश्च देवता एतस्याम् प्रतिवसन्ति एताभ्यश्च नमः',ia:'nama oordhvaayai dishe yaashcha devataa etasyaam prativasanti etaabhyashcha namaha'},{te:'నమో ధారాయై దిశే యాశ్చ దేవతా ఏతస్యాం ప్రతివసంతి ఏతాభ్యశ్చ నమః',dev:'नमो धारायै दिशे याश्च देवता एतस्याम् प्रतिवसन्ति एताभ्यश्च नमः',ia:'namo dharaayai dishe yaashcha devataa etasyaam prativasanti etaabhyashcha namaha'},{te:'నమో వాంతరాయై దిశే యాశ్చ దేవతా ఏతస్యాం ప్రతివసంతి ఏతాభ్యశ్చ నమః',dev:'नमो वान्तरायै दिशे याश्च देवता एतस्याम् प्रतिवसन्ति एताभ्यश्च नमः',ia:'namo vaantaraayai dishe yaashcha devataa etasyaam prativasanti etaabhyashcha namaha'}]}]},
+{id:'muni',n:19,te:'ముని నమస్కారః',en:'Muni Namaskarah',
+ blocks:[{rows:[{te:'నమో గంగా యమునయోః మధ్యే యే వసంతి తే మే ప్రసన్నాత్మానః చిరంజీవితం వర్ధయంతి',dev:'नमो गङ्गा यमुनयोः मध्ये ये वसन्ति ते मे प्रसन्नात्मानः चिरञ्जीवितम् वर्धयन्ति',ia:'namo gangaa yamunayohu madhye ye vasanti te me prasannaatmaanaha chiranjeevitam vardhayanti'},{te:'నమో గంగా యమునయోః మునిభ్యశ్చ నమో నమో గంగా యమునయోః మునిభ్యశ్చ నమః',dev:'नमो गङ्गा यमुनयोः मुनिभ्यश्च नमो नमो गङ्गा यमुनयोः मुनिभ्यश्च नमः',ia:'namō gaṅgā yamunayōḥ munibhyaśca namō namō gaṅgā yamunayōḥ munibhyaśca namaḥ'}]}]},
+{id:'devata',n:20,te:'దేవతా నమస్కారః',en:'Devata Namaskarah',
+ blocks:[{rows:[{te:'సంధ్యాయై నమః సావిత్ర్యై నమః గాయత్ర్యై నమః సరస్వత్యై నమః సర్వాభ్యో దేవతాభ్యో నమః',dev:'सन्ध्यायै नमः सावित्र्यै नमः गायत्र्यै नमः सरस्वत्यै नमः सर्वाभ्यो देवताभ्यो नमः',ia:'sandhyāyai namaḥ sāvitryai namaḥ gāyatryai namaḥ sarasvatyai namaḥ sarvābhyō dēvatābhyō namaḥ'},{te:'దేవేభ్యో నమః ఋషిభ్యో నమః మునిభ్యో నమః గురుభ్యో నమః పితృభ్యో నమః',dev:'देवेभ्यो नमः ऋषिभ्यो नमः मुनिभ्यो नमः गुरुभ्यो नमः पितृभ्यो नमः',ia:'dēvēbhyō namaḥ r̥ṣibhyō namaḥ munibhyō namaḥ gurubhyō namaḥ pitr̥bhyō namaḥ'},{te:'కామోకార్షీత్ నమో నమః మన్యురకార్షీత్ నమో నమః పృథివ్యాపస్తేజో వాయురాకాశాత్',dev:'कामोकार्षीत् नमो नमः मन्युरकार्षीत् नमो नमः पृथिव्यापस्तेजो वायुराकाशात्',ia:'kāmōkārṣīt namō namaḥ manyurakārṣīt namō namaḥ pr̥thivyāpastējō vāyurākāśāt'},{te:'ఓం నమో భగవతే వాసుదేవాయ యాగం సదా సర్వభూతాని చరాణి స్థావరాణిచ సాయం ప్రాతః నమస్యంతి సామా సంధ్యా అభిరక్షతు',dev:'ॐ नमो भगवते वासुदेवाय यागं सदा सर्वभूतानि चराणि स्थावराणिच सायं प्रातः नमस्यन्ति सामा सन्ध्या अभिरक्षतु',ia:'ōṁ namō bhagavatē vāsudēvāya yāgaṁ sadā sarvabhūtāni carāṇi sthāvarāṇica sāyaṁ prātaḥ namasyanti sāmā sandhyā abhirakṣatu'}]}]},
+{id:'shivavi',n:21,te:'శివాయ విష్ణురూపాయ',en:'Shivaya Vishnu Roopaya',
+ blocks:[{rows:[{te:'శివాయ విష్ణు రూపాయ శివ రూపాయ విష్ణవే శివస్య హృదయం విష్ణుః విష్ణోశ్చ హృదయగ్ం శివః',dev:'शिवाय विष्णु रूपाय शिव रूपाय विष्णवे शिवस्य हृदयं विष्णुः विष्णोश्च हृदयग्ं शिवः',ia:'śivāya viṣṇu rūpāya śiva rūpāya viṣṇavē śivasya hr̥dayaṁ viṣṇuḥ viṣṇōśca hr̥dayagṁ śivaḥ'},{te:'యథా శివమయో విష్ణుః ఏవం విష్ణుమయశ్శివః యథాంతరం న పశ్యామి తథా మే స్వస్తిరాయుషి',dev:'यथा शिवमयो विष्णुः एवं विष्णुमयश्शिवः यथाऽन्तरं न पश्यामि तथा मे स्वस्तिरायुषि',ia:'yathā śivamayō viṣṇuḥ ēvaṁ viṣṇumayaśśivaḥ yathā\'ntaraṁ na paśyāmi tathā mē svastirāyuṣi'},{te:'నమో బ్రహ్మణ్య దేవాయ గో బ్రాహ్మణ హితాయచ జగద్ధితాయ కృష్ణాయ గోవిందాయ నమో నమః',dev:'नमो ब्रह्मण्य देवाय गो ब्राह्मण हिताय च जगद्धिताय कृष्णाय गोविन्दाय नमो नमः',ia:'namō brahmaṇya dēvāya gō brāhmaṇa hitāya ca jagaddhitāya kr̥ṣṇāya gōvindāya namō namaḥ'}]}]},
+{id:'udvasana',n:22,te:'గాయత్రీ ఉద్వాసన',en:'Gayatri Udvasana',
+ blocks:[{rows:[{te:'ఉత్తమే శిఖరే జాతే భూమ్యాం పర్వత మూర్ధని బ్రాహ్మణేభ్యః అభ్యనుజ్ఞాతా గచ్ఛ దేవి యథా సుఖం',dev:'उत्तमे शिखरे जाते भूम्यां पर्वत मूर्धनि ब्राह्मणेभ्यः अभ्यनुज्ञाता गच्छ देवि यथा सुखम्',ia:'uttamē śikharē jātē bhūmyāṁ parvata mūrdhani brāhmaṇēbhyaḥ abhyanujñātā gaccha dēvi yathā sukham'},{te:'స్తుతో మయా వరదా వేద మాతా ప్రచోదయంతి పవనే ద్విజాతా ఆయుః పృథివ్యాం ద్రవిణం బ్రహ్మ వర్చసం మహ్యం దత్త్వా ప్రజాతుం బ్రహ్మ లోకం',dev:'स्तुतो मया वरदा वेद माता प्रचोदयन्ति पवने द्विजाता आयुः पृथिव्याम् द्रविणं ब्रह्म वर्चसम् मह्यं दत्त्वा प्रजातुम् ब्रह्म लोकम्',ia:'stutō mayā varadā vēda mātā pracōdayanti pavanē dvijātā āyuḥ pr̥thivyāṁ draviṇaṁ brahma varcasam mahyaṁ dattvā prajātuṁ brahma lōkam'},{te:'నమోస్త్వనంతాయ సహస్ర మూర్తయే సహస్ర పాదాక్షి శిరోరు బాహవే సహస్ర నామ్నే పురుషాయ శాశ్వతే సహస్ర కోటి యుగ ధారిణే నమః',dev:'नमोऽस्त्वनन्ताय सहस्र मूर्तये सहस्र पादाक्षि शिरोरु बाहवे सहस्र नाम्ने पुरुषाय शाश्वते सहस्र कोटि युग धारिणे नमः',ia:'namō\'stvanantāya sahasra mūrtayē sahasra pādākṣi śirōru bāhavē sahasra nāmnē puruṣāya śāśvatē sahasra kōṭi yuga dhāriṇē namaḥ'},{te:'ఇదం ద్యావా పృథివీ సత్యమస్తు పిధర్మాతః యదిహోప భృవే వా అం భూతం దేవానాం అవమే అవోభిః విద్యామేశం వృజనం జీరదానం',dev:'इदं द्यावा पृथिवी सत्यमस्तु पिधर्मातः यदिहोप भृवे वा अं भूतं देवानाम् अवमे अवोभिः विद्यामेशं वृजनम् जीरदानम्',ia:'idaṁ dyāvā pr̥thivī satyamastu pidharmātaḥ yadihōpa bhr̥vē vā aṁ bhūtaṁ dēvānām avamē avōbhiḥ vidyāmēśaṁ vr̥janam jīradānam'},{te:'ఆకాశాత్ పతితం తోయం యథా గచ్ఛతి సాగరం సర్వదేవ నమస్కారః కేశవం ప్రతిగచ్ఛతి',dev:'आकाशात् पतितं तोयम् यथा गच्छति सागरम् सर्वदेव नमस्कारः केशवं प्रतिगच्छति',ia:'ākāśāt patitaṁ tōyam yathā gacchati sāgaram sarvadēva namaskāraḥ kēśavaṁ pratigacchati'},{te:'శ్రీ కేశవం ప్రతిగచ్ఛత్యోన్నమ ఇతి సర్వ వేదేషు యత్పుణ్యం సర్వ తీర్థేషు యత్ఫలం తత్ఫలం పురుష ఆప్నోతి స్తుత్వా దేవం జనార్దనమ్',dev:'श्री केशवं प्रतिगच्छत्योन्नम इति सर्व वेदेषु यत्पुण्यम् सर्व तीर्थेषु यत्फलम् तत्फलं पुरुष आप्नोति स्तुत्वा देवं जनार्दनम्',ia:'śrī kēśavaṁ pratigacchatyōnnama iti sarva vēdēṣu yatpuṇyam sarva tīrthēṣu yatphalam tatphalaṁ puruṣa āpnōti stutvā dēvaṁ janārdanam'},{te:'ఓం నమ ఇతి వాసనాత్ వాసుదేవస్య వాసితంతే జగత్త్రయం సర్వభూత నివాసోసి శ్రీ వాసుదేవ నమోస్తుతే ఓం నమ ఇతి',dev:'ॐ नम इति वासनात् वासुदेवस्य वासितन्ते जगत्त्रयम् सर्वभूत निवासोऽसि श्री वासुदेव नमोऽस्तुते ॐ नम इति',ia:'ōm nama iti vāsanāt vāsudēvasya vāsitante jagattrayam sarvabhūta nivāsō\'si śrī vāsudēva namō\'stutē ōm nama iti'}]}]},
 {id:'abhivada',n:23,te:'అభివాదః (ప్రవర)',en:'Abhivada – Pravara',
  instr:{te:'తమ గోత్రం, ప్రవరం, సూత్రం, శాఖ, పేరు చెప్పాలి',en:'Recite your Gotra, Pravara, Sutra, Shakha, name'},
- blocks:[{note:null,rows:[{te:'చతుస్సాగర పర్యంతం గో బ్రాహ్మణేభ్యః శుభం భవతు',dev:'चतुस्सागर पर्यन्तं गो ब्राह्मणेभ्यः शुभं भवतु',ia:'catuḥsāgara paryantaṃ gō brāhmaṇēbhyaḥ śubhaṃ bhavatu'},{te:'[గోత్రం] ప్రవరాన్విత … అహంభో అభివాదయే',dev:'[गोत्रं] प्रवरान्वित … अहम्भो अभिवादये',ia:'[gōtraṃ] pravarānvita … ahaṃbhō abhivādayē'}]}]},
+ blocks:[{rows:[{te:'చతుస్సాగర పర్యంతం గో బ్రాహ్మణేభ్యః శుభం భవతు',dev:'चतुस्सागर पर्यन्तं गो ब्राह्मणेभ्यः शुभं भवतु',ia:'Catuḥsāgara paryantaṁ gō brāhmaṇēbhyaḥ śubhaṁ bhavatu'},{te:'[గోత్రం] ప్రవరాన్విత … అహంభో అభివాదయే',dev:'[गोत्रं] प्रवरान्वित … अहम्भो अभिवादये',ia:'[gōtraṁ] pravarānvita … ahambhō abhivādayē'}]}]},
 {id:'ishvara',n:24,te:'ఈశ్వరార్పణం',en:'Ishvararpanam',
  instr:{te:'స్మృత్యాచమనం తర్వాత నీళ్లు నారాయణుడికి సమర్పించాలి',en:'After Smriti Achamanam, offer water to Narayana'},
- blocks:[{note:null,rows:[{te:'కాయేన వాచా',dev:'कायेन वाचा',ia:'kāyēna vācā'},{te:'మనసేంద్రియైర్వా',dev:'मनसेन्द्रियैर्वा',ia:'manasēndriyairvā'},{te:'బుద్ధ్యాత్మనావా',dev:'बुद्ध्यात्मनावा',ia:'buddhyātmanāvā'},{te:'ప్రకృతే స్స్వభావాత్',dev:'प्रकृते स्स्वभावात्',ia:'prakṛtē ssvabhāvāt'},{te:'కరోమి యద్యత్',dev:'करोमि यद्यत्',ia:'karōmi yadyat'},{te:'సకలం పరస్మై',dev:'सकलं परस्मै',ia:'sakalaṃ parasmai'},{te:'శ్రీమన్ నారాయణేతి',dev:'श्रीमन् नारायणॆति',ia:'śrīman nārāyaṇēti'},{te:'సమర్పయామి',dev:'समर्पयामि',ia:'samarpayāmi'},{te:'ఏతత్ఫలం',dev:'एतत्फलम्',ia:'ētatphalam'},{te:'శ్రీ',dev:'श्री',ia:'śrī'},{te:'పరమేశ్వరార్పణమస్తు',dev:'परमेश्वरार्पणमस्तु',ia:'paramēśvarārpaṇamastu'}]}]},
+ blocks:[{rows:[{te:'కాయేన వాచా మనసేంద్రియైర్వా బుద్ధ్యాత్మనావా ప్రకృతే స్స్వభావాత్ కరోమి యద్యత్ సకలం పరస్మై శ్రీమన్ నారాయణేతి సమర్పయామి',dev:'कायेन वाचा मनसेन्द्रियैर्वा बुद्ध्यात्मनावा प्रकृते स्स्वभावात् करोमि यद्यत् सकलं परस्मै श्रीमन् नारायणॆति समर्पयामि',ia:'kāyēna vācā manasēndriyairvā buddhyātmanāvā prakr̥tē ssvabhāvāt karōmi yadyat sakalaṁ parasmai śrīman nārāyaṇēti samarpayāmi'},{te:'ఏతత్ఫలం శ్రీ పరమేశ్వరార్పణమస్తు ఓం శాంతిః శాంతిః శాంతిః',dev:'एतत्फलम् श्री परमेश्वरार्पणमस्तु ॐ शान्तिः शान्तिः शान्तिः',ia:'ētatphalam śrī paramēśvarārpaṇamastu Om shanti shanti shanti'}]}]}
 ];
 
-// ============================================================
-// RENDER ENGINE
-// ============================================================
 function renderBlock(b){
   const note=b.note?`<div class="mn">${b.note}</div>`:'';
-  return note+m3(b.rows);
+  const aud=aBtn(b.audio);
+  return note+aud+m3(b.rows);
 }
 
 function buildMacPanes(){
-  const pratah=[{te:'సూర్యశ్చ',dev:'सूर्यश्च',ia:'sūryaśca'},{te:'మామన్యుశ్చ',dev:'मामन्युश्च',ia:'māmanyuśca'},{te:'మన్యుపతయశ్చ',dev:'मन्युपतयश्च',ia:'manyupatayaśca'},{te:'మన్యుకృతేభ్యః',dev:'मन्युकृतेभ्यः',ia:'manyukṛtēbhyaḥ'},{te:'పాపేభ్యో',dev:'पापेभ्यो',ia:'pāpēbhyō'},{te:'రక్షన్తాం',dev:'रक्षन्तां',ia:'rakṣantāṃ'},{te:'యద్రాత్రియా',dev:'यद्रात्रिया',ia:'yadrātriyā'},{te:'పాపమకార్షమ్',dev:'पापमकार्षम्',ia:'pāpamakārṣaṃ'},{te:'మనసా వాచా',dev:'मनसा वाचा',ia:'manasā vācā'},{te:'హస్తాభ్యాం',dev:'हस्ताभ्यां',ia:'hastābhyāṃ'},{te:'పద్భ్యాం',dev:'पद्भ्यां',ia:'padbhyāṃ'},{te:'ఉదరేణ శిశ్నా',dev:'उदरेण शिश्ना',ia:'udarēṇa śiśnā'},{te:'రాత్రిస్తదవ',dev:'रात्रिस्तदव',ia:'rātristadava'},{te:'లుంపతు',dev:'लुम्पतु',ia:'lumpatu'},{te:'యత్కించ',dev:'यत्किञ्च',ia:'yatkiñca'},{te:'దురితం మయి',dev:'दुरितं मयि',ia:'duritaṃ mayi'},{te:'ఇదమహం',dev:'इदमहं',ia:'idamahaṃ'},{te:'మామమృత యోనౌ',dev:'माममृत योनौ',ia:'māmamṛta yōnau'},{te:'సూర్యే జ్యోతిషి',dev:'सूर्ये ज्योतिषि',ia:'sūryē jyōtiṣi'},{te:'జుహోమి స్వాహా',dev:'जुहोमि स्वाहा',ia:'juhōmi svāhā'}];
-  const madhya=[{te:'ఆపః పునంతు',dev:'आपः पुनन्तु',ia:'āpaḥ punantu'},{te:'పృథివీం',dev:'पृथिवीं',ia:'pṛthivīṃ'},{te:'పృథివీ',dev:'पृथिवी',ia:'pṛthivī'},{te:'పూతా',dev:'पूता',ia:'pūtā'},{te:'పునాతు మాం',dev:'पुनातु मां',ia:'punātu māṃ'},{te:'పునంతు',dev:'पुनन्तु',ia:'punantu'},{te:'బ్రహ్మణస్పతిః',dev:'ब्रह्मणस्पतिः',ia:'brahmaṇaspatiḥ'},{te:'బ్రహ్మ పూతా',dev:'ब्रह्म पूता',ia:'brahmapūtā'},{te:'పునాతు మాం',dev:'पुनातु मां',ia:'punātu māṃ'},{te:'యదుచ్ఛిష్టం',dev:'यदुच्छिष्टं',ia:'yaducchiṣṭaṃ'},{te:'అభోజ్యం',dev:'अभोज्यं',ia:'abhōjyaṃ'},{te:'యద్వా',dev:'यद्वा',ia:'yadvā'},{te:'దుశ్చరితం',dev:'दुश्चरितं',ia:'duścaritaṃ'},{te:'మమ',dev:'मम',ia:'mama'},{te:'సర్వం పునంతు',dev:'सर्वं पुनन्तु',ia:'sarvaṃ punantu'},{te:'మామాపో',dev:'मामापो',ia:'māmāpō'},{te:'సతాంచ',dev:'सताञ्च',ia:'satāñca'},{te:'ప్రతిగ్రహగ్‍ స్వాహా',dev:'प्रतिग्रहगुं स्वाहा',ia:'pratigrahaguṃ svāhā'}];
-  const sayam=[{te:'అగ్నిశ్చ',dev:'अग्निश्च',ia:'agniśca'},{te:'మామన్యుశ్చ',dev:'मामन्युश्च',ia:'māmanyuśca'},{te:'మన్యుపతయశ్చ',dev:'मन्युपतयश्च',ia:'manyupatayaśca'},{te:'మన్యుకృతేభ్యః',dev:'मन्युकृतेभ्यः',ia:'manyukṛtēbhyaḥ'},{te:'పాపేభ్యో',dev:'पापेभ्यो',ia:'pāpēbhyō'},{te:'రక్షన్తాం',dev:'रक्षन्तां',ia:'rakṣantāṃ'},{te:'యదహ్నా',dev:'यदह्ना',ia:'yadahnā'},{te:'పాపమకార్షమ్',dev:'पापमकार्षम्',ia:'pāpamakārṣaṃ'},{te:'మనసా వాచా',dev:'मनसा वाचा',ia:'manasā vācā'},{te:'హస్తాభ్యాం',dev:'हस्ताभ्यां',ia:'hastābhyāṃ'},{te:'పద్భ్యాం',dev:'पद्भ्यां',ia:'padbhyāṃ'},{te:'ఉదరేణ శిశ్నా',dev:'उदरेण शिश्ना',ia:'udarēṇa śiśnā'},{te:'అహస్తదవ',dev:'अहस्तदव',ia:'ahastadava'},{te:'లుంపతు',dev:'लुम्पतु',ia:'lumpatu'},{te:'యత్కించ',dev:'यत्किञ्च',ia:'yatkiñca'},{te:'దురితం మయి',dev:'दुरितं मयि',ia:'duritaṃ mayi'},{te:'ఇదమహం',dev:'इदमहं',ia:'idamahaṃ'},{te:'మామమృత యోనౌ',dev:'माममृत योनौ',ia:'māmamṛta yōnau'},{te:'సత్యే జ్యోతిషి',dev:'सत्ये ज्योतिषि',ia:'satyē jyōtiṣi'},{te:'జుహోమి స్వాహా',dev:'जुहोमि स्वाहा',ia:'juhōmi svāhā'}];
+  const pratah=[{te:'సూర్యశ్చ మామన్యుశ్చ మన్యుపతయశ్చ మన్యుకృతేభ్యః పాపేభ్యో రక్షన్తాం యద్రాత్రియా పాపమకార్షమ్',dev:'सूर्यश्च मामन्युश्च मन्युपतयश्च मन्युकृतेभ्यः पापेभ्यो रक्षन्तां यद्रात्रिया पापमकार्षम्',ia:'sūryaśca māmanyuśca manyupatayaśca manyukṛtēbhyaḥ pāpēbhyō rakṣantāṃ yadrātriyā pāpamakārṣaṃ'},{te:'మనసా వాచా హస్తాభ్యాం పద్భ్యాం ఉదరేణ శిశ్నా రాత్రిస్తదవ లుంపతు యత్కించ దురితం మయి ఇదమహం మామమృత యోనౌ సూర్యే జ్యోతిషి జుహోమి స్వాహా',dev:'मनसा वाचा हस्ताभ्यां पद्भ्यां उदरेण शिश्ना रात्रिस्तदव लुम्पतु यत्किञ्च दुरितं मयि इदमहं माममृत योनौ सूर्ये ज्योतिषि जुहोमि स्वाहा',ia:'manasā vācā hastābhyāṃ padbhyāṃ udarēṇa śiśnā rātristadava lumpatu yatkiñca duritaṃ mayi idamahaṃ māmamṛta yōnau sūryē jyōtiṣi juhōmi svāhā'}];
+  const madhya=[{te:'ఆపః పునంతు పృథివీం పృథివీ పూతా పునాతు మాం పునంతు బ్రహ్మణస్పతిః బ్రహ్మ పూతా పునాతు మాం',dev:'आपः पुनन्तु पृथिवीं पृथिवी पूता पुनातु मां पुनन्तु ब्रह्मणस्पतिः ब्रह्म पूता पुनातु मां',ia:'āpaḥ punantu pṛthivīṃ pṛthivī pūtā punātu māṃ punantu brahmaṇaspatiḥ brahmapūtā punātu māṃ'},{te:'యదుచ్ఛిష్టం అభోజ్యం యద్వా దుశ్చరితం మమ సర్వం పునంతు మామాపో సతాంచ ప్రతిగ్రహగ్‍ స్వాహా',dev:'यदुच्छिष्टं अभोज्यं यद्वा दुश्चरितं मम सर्वं पुनन्तु मामापो सताञ्च प्रतिग्रहगुं स्वाहा',ia:'yaducchiṣṭaṃ abhōjyaṃ yadvā duścaritaṃ mama sarvaṃ punantu māmāpō satāñca pratigrahaguṃ svāhā'}];
+  const sayam=[{te:'అగ్నిశ్చ మామన్యుశ్చ మన్యుపతయశ్చ మన్యుకృతేభ్యః పాపేభ్యో రక్షన్తాం యదహ్నా పాపమకార్షమ్',dev:'अग्निश्च मामन्युश्च मन्युपतयश्च मन्युकृतेभ्यः पापेभ्यो रक्षन्तां यदह्ना पापमकार्षम्',ia:'agniśca māmanyuśca manyupatayaśca manyukṛtēbhyaḥ pāpēbhyō rakṣantāṃ yadahnā pāpamakārṣaṃ'},{te:'మనసా వాచా హస్తాభ్యాం పద్భ్యాం ఉదరేణ శిశ్నా అహస్తదవ లుంపతు యత్కించ దురితం మయి ఇదమహం మామమృత యోనౌ సత్యే జ్యోతిషి జుహోమి స్వాహా',dev:'मनसा वाचा हस्ताभ्यां पद्भ्यां उदरेण शिश्ना अहस्तदव लुम्पतु यत्किञ्च दुरितं मयि इदमहं माममृत योनौ सत्ये ज्योतिषि जुहोमि स्वाहा',ia:'manasā vācā hastābhyāṃ padbhyāṃ udarēṇa śiśnā ahastadava lumpatu yatkiñca duritaṃ mayi idamahaṃ māmamṛta yōnau satyē jyōtiṣi juhōmi svāhā'}];
   return `<div class="vt">
     <div class="vtb on" onclick="swVT(this,'mac')">🌄 ప్రాతః</div>
     <div class="vtb" onclick="swVT(this,'mac')">☀️ మాధ్యాహ్నం</div>
     <div class="vtb" onclick="swVT(this,'mac')">🌇 సాయం</div>
   </div>
-  <div class="vp on" id="mac-0">${m3(pratah)}</div>
-  <div class="vp" id="mac-1">${m3(madhya)}</div>
-  <div class="vp" id="mac-2">${m3(sayam)}</div>`;
+  <div class="vp on" id="mac-0">${aBtn('pratah_sandhya_mantra_achamanam.mp3')}${m3(pratah)}</div>
+  <div class="vp" id="mac-1">${aBtn('madhyahnika_sandhya_mantra_achamanam.mp3')}${m3(madhya)}</div>
+  <div class="vp" id="mac-2">${aBtn('saayam_sandhya_mantra_achamanam.mp3')}${m3(sayam)}</div>`;
 }
 
 function buildArghyaPanes(){
-  const dirs={pratah:'తూర్పు (East)',madhya:'ఉత్తరం (North)',sayam:'పశ్చిమం (West)'};
-  const s=getSD();
+  const dirs={pratah:'తూర్పు (East)',madhya:'ఉత్తరం (North)',sayam:'పశ్చిమం (West)'},s=getSD();
   const ar_p=m3([{te:'తత్సవితుర్వరేణ్యగ్గుం స్వాహా',dev:'तत्सवितुर्वरेण्यग्गुं स्वाहा',ia:'tatsaviturvarēṇyagguṃ svāhā'},{te:'(3 arghyas + 1 prayaschitta)',dev:'(3 + 1 प्रायश्चित्त)',ia:'(3 main + 1 prayaschitta)'}]);
-  const ar_m=m3([{te:'ఓం హగ్‍ం సశ్శుచిషద్వసురంతరిక్షసత్',dev:'ॐ हगुं सश्शुचिषद्वसुरन्तरिक्षसत्',ia:'Om haguṃ saśśuciṣadvasurantarikṣasat'},{te:'దోతా వేదిషదతిథిర్దురోణసత్',dev:'दोता वेदिषदतिथिर्दुरोणसत्',ia:'dōtā vēdiṣadatithirdurōṇasat'},{te:'నృషద్వరసదృతసద్వ్యోమసద్',dev:'नृषद्वरसदृतसद्व्योमसद्',ia:'nṛṣadvarasadṛtasadvyōmasad'},{te:'అబ్జా గోజా ఋతజా అద్రిజా ఋతం బృహత్',dev:'अब्जा गोजा ऋतजा अद्रिजा ऋतं बृहत्',ia:'abjā gōjā ṛtajā adrijā ṛtaṃ bṛhat'}]);
+  const ar_m=m3([{te:'ఓం హగ్‍ం సశ్శుచిషద్వసురంతరిక్షసత్ దోతా వేదిషదతిథిర్దురోణసత్ నృషద్వరసదృతసద్వ్యోమసద్ అబ్జా గోజా ఋతజా అద్రిజా ఋతం బృహత్',dev:'ॐ हगुं सश्शुचिषद्वसुरन्तरिक्षसत् दोता वेदिषदतिथिर्दुरोणसत् नृषद्वरसदृतसद्व्योमसद् अब्जा गोजा ऋतजा अद्रिजा ऋतं बृहत्',ia:'Om haguṃ saśśuciṣadvasurantarikṣasat dōtā vēdiṣadatithirdurōṇasat nṛṣadvarasadṛtasadvyōmasad abjā gōjā ṛtajā adrijā ṛtaṃ bṛhat'}]);
   const ar_s=m3([{te:'ఓం భూర్భువస్సువః తత్సవితుర్వరేణ్యం భర్గో దేవస్య ధీమహి ధియో యో నః ప్రచోదయాత్',dev:'ॐ भूर्भुवस्सुवः तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि धियो यो नः प्रचोदयात्',ia:'Om bhūrbhuvassuvaḥ tatsaviturvarēṇyaṃ … pracōdayāt'}]);
   return `<div class="instr"><div class="il">Direction</div><div class="ite" id="arghyaDir">${dirs[s]}</div></div>
   <div class="vt">
@@ -980,28 +722,28 @@ function buildArghyaPanes(){
     <div class="vtb" onclick="swVT(this,'ar')">🌇 సాయం</div>
   </div>
   <div class="vp on" id="ar-0">${ar_p}</div>
-  <div class="vp" id="ar-1">${ar_m}</div>
+  <div class="vp" id="ar-1">${aBtn('madhyahnika_arghya.mp3')}${ar_m}</div>
   <div class="vp" id="ar-2">${ar_s}</div>`;
 }
 
 function buildSuPanes(){
-  const p=m3([{te:'మిత్ర్సస్య',dev:'मित्रस्य',ia:'Mitrasya'},{te:'చర్శణీధృతః',dev:'चर्षणीधृतः',ia:'charshanīdhṛtaḥ'},{te:'శ్రవో',dev:'श्रवो',ia:'śravō'},{te:'దేవస్య',dev:'देवस्य',ia:'dēvasya'},{te:'సానసిమ్',dev:'सानसिम्',ia:'sānasim'},{te:'సత్యం',dev:'सत्यम्',ia:'satyam'},{te:'చిత్రశ్రవః',dev:'चित्रश्रवः',ia:'citraśravaḥ'},{te:'తమమ్',dev:'तमम्',ia:'tamam'},{te:'మిత్రో జనానో',dev:'मित्रो जनानो',ia:'mitrō janānō'},{te:'యాతయతి',dev:'यातयति',ia:'yātayati'},{te:'ప్రజానన్న',dev:'प्रजानन्न',ia:'prajānanna'},{te:'మిత్రో దాధార',dev:'मित्रो दाधार',ia:'mitrō dādhāra'},{te:'పృథివీమ్',dev:'पृथिवीम्',ia:'pṛthivīm'},{te:'ఉతద్యామ్',dev:'उतद्याम्',ia:'utadyām'},{te:'మిత్రః కృష్టీః',dev:'मित्रः कृष्टीः',ia:'mitraḥ kṛṣṭīḥ'},{te:'అనిమిషాభిచష్టే',dev:'अनिमिषाभिचष्टे',ia:'animiṣābhicaṣṭē'},{te:'సత్యాయ',dev:'सत्याय',ia:'satyāya'},{te:'హవ్యం',dev:'हव्यम्',ia:'havyam'},{te:'ఘృతవద్విధేమ',dev:'घृतवद्विधेम',ia:'ghṛtavadvidhēma'},{te:'ప్రసమిత్ర',dev:'प्रसमित्र',ia:'prasamitra'},{te:'మర్తో అస్తు',dev:'मर्तो अस्तु',ia:'martō astu'},{te:'ప్రయస్వాన్',dev:'प्रयस्वान्',ia:'prayasvān'},{te:'యస్త ఆదిత్య',dev:'यस्त आदित्य',ia:'yasta āditya'},{te:'శిక్షతి వ్రతేన',dev:'शिक्षति व्रतेन',ia:'śikṣati vratēna'},{te:'న హన్యతే',dev:'न हन्यते',ia:'na hanyatē'},{te:'న జీయతే',dev:'न जीयते',ia:'na jīyatē'},{te:'త్వోతో నైనం',dev:'त्वोतो नैनम्',ia:'tvotō nainam'},{te:'అగ్ంహో అశ్నోతి',dev:'अग्ंहो अश्नोति',ia:'aguṃhō aśnōti'},{te:'అంతితో న దూరాత్',dev:'अन्तितो न दूरात्',ia:'antitō na dūrāt'}]);
-  const md=m3([{te:'ఆ సత్యేన రజసా',dev:'आ सत्येन रजसा',ia:'ā satyēna rajasā'},{te:'వర్తమానో',dev:'वर्तमानो',ia:'vartamānō'},{te:'నివేశయన్నమృతం మర్త్యంచ',dev:'निवेशयन्नमृतं मर्त्यञ्च',ia:'nivēśayann amṛtaṃ martyañca'},{te:'హిరణ్యయేన సవితా రథేనా',dev:'हिरण्ययेन सविता रथेना',ia:'hiraṇyayēna savitā rathēnā'},{te:'దేవో యాతి భువనా నిపశ్యన్',dev:'देवो याति भुवना निपश्यन्',ia:'dēvō yāti bhuvanā nipaśyan'},{te:'ఉదుత్యం జాతవేదసం',dev:'उदुत्यं जातवेदसं',ia:'udutyaṃ jātavēdasaṃ'},{te:'దేవం వహంతి కేతవః',dev:'देवं वहन्ति केतवः',ia:'dēvaṃ vahanti kētavaḥ'},{te:'దృశే విశ్వాయ సూర్యమ్',dev:'दृशे विश्वाय सूर्यम्',ia:'dṛśē viśvāya sūryam'},{te:'తచ్చక్షుర్దేవహితం',dev:'तच्चक्षुर्देवहितं',ia:'taccakṣurdēvahitaṃ'},{te:'పురస్తాచ్చుక్రముచ్చరత్',dev:'पुरस्ताच्चुक्रमुच्चरत्',ia:'purastāccukramuccarad'},{te:'పశ్యేమ శరదశ్శతం',dev:'पश्येम शरदश्शतं',ia:'paśyēma śaradaśśataṃ'},{te:'జీవేమ శరదశ్శతం',dev:'जीवेम शरदश्शतं',ia:'jīvēma śaradaśśataṃ'}]);
-  const sv=m3([{te:'ఇమం మే వరుణ',dev:'इमं मे वरुण',ia:'imaṃ mē varuṇa'},{te:'శృధీ హవమద్యా చ మృడయ',dev:'श्रुधी हवमद्या च मृडय',ia:'śrudhī havamadyā ca mṛḍaya'},{te:'త్వా మవస్యు రాచకే',dev:'त्वा मवस्यु राचके',ia:'tvā mavasyū rācakē'},{te:'తత్వా యామి బ్రహ్మణా వందమానస్తదాశాస్తే',dev:'तत्वा यामि ब्रह्मणा वन्दमानस्तदाशास्ते',ia:'tatvā yāmi brahmaṇā vandamānastadāśāstē'},{te:'యజమానో హవిర్భిః',dev:'यजमानो हविर्भिः',ia:'yajamānō havirbhiḥ'},{te:'అహేడమానో వరుణేహ బోధ్య',dev:'अहेडमानो वरुणेह बोध्य',ia:'ahēḍamānō varuṇēha bōdhya'},{te:'ఉరుశగ్‍ం సమాన ఆయుః ప్రమోషీః',dev:'उरुशगुं समान आयुः प्रमोषीः',ia:'uRuśaguṃ samāna āyuḥ pramōṣīḥ'}]);
+  const p=m3([{te:'మిత్ర్సస్య చర్శణీధృతః శ్రవో దేవస్య సానసిమ్ సత్యం చిత్రశ్రవః తమమ్ మిత్రో జనానో యాతయతి ప్రజానన్న మిత్రో దాధార పృథివీమ్ ఉతద్యామ్',dev:'मित्रस्य चर्षणीधृतः श्रवो देवस्य सानसिम् सत्यम् चित्रश्रवः तमम् मित्रो जनानो यातयति प्रजानन्न मित्रो दाधार पृथिवीम् उतद्याम्',ia:'Mitrasya charshanīdhṛtaḥ śravō dēvasya sānasim satyam citraśravaḥ tamam mitrō janānō yātayati prajānanna mitrō dādhāra pṛthivīm utadyām'},{te:'మిత్రః కృష్టీః అనిమిషాభిచష్టే సత్యాయ హవ్యం ఘృతవద్విధేమ ప్రసమిత్ర మర్తో అస్తు ప్రయస్వాన్ యస్త ఆదిత్య శిక్షతి వ్రతేన న హన్యతే న జీయతే త్వోతో నైనం అగ్ంహో అశ్నోతి అంతితో న దూరాత్',dev:'मित्रः कृष्टीः अनिमिषाभिचष्टे सत्याय हव्यम् घृतवद्विधेम प्रसमित्र मर्तो अस्तु प्रयस्वान् यस्त आदित्य शिक्षति व्रतेन न हन्यते न जीयते त्वोतो नैनम् अग्ंहो अश्नोति अन्तितो न दूरात्',ia:'mitraḥ kṛṣṭīḥ animiṣābhicaṣṭē satyāya havyam ghṛtavadvidhēma prasamitra martō astu prayasvān yasta āditya śikṣati vratēna na hanyatē na jīyatē tvotō nainam aguṃhō aśnōti antitō na dūrāt'}]);
+  const md=m3([{te:'ఆ సత్యేన రజసా వర్తమానో నివేశయన్నమృతం మర్త్యంచ హిరణ్యయేన సవితా రథేనా దేవో యాతి భువనా నిపశ్యన్',dev:'आ सत्येन रजसा वर्तमानो निवेशयन्नमृतं मर्त्यञ्च हिरण्ययेन सविता रथेना देवो याति भुवना निपश्यन्',ia:'ā satyēna rajasā vartamānō nivēśayann amṛtaṃ martyañca hiraṇyayēna savitā rathēnā dēvō yāti bhuvanā nipaśyan'},{te:'ఉదుత్యం జాతవేదసం దేవం వహంతి కేతవః దృశే విశ్వాయ సూర్యమ్ తచ్చక్షుర్దేవహితం పురస్తాచ్చుక్రముచ్చరత్ పశ్యేమ శరదశ్శతం జీవేమ శరదశ్శతం',dev:'उदुत्यं जातवेदसं देवं वहन्ति केतवः दृशे विश्वाय सूर्यम् तच्चक्षुर्देवहितं पुरस्ताच्चुक्रमुच्चरत् पश्येम शरदश्शतं जीवेम शरदश्शतं',ia:'udutyaṃ jātavēdasaṃ dēvaṃ vahanti kētavaḥ dṛśē viśvāya sūryam taccakṣurdēvahitaṃ purastāccukramuccarad paśyēma śaradaśśataṃ jīvēma śaradaśśataṃ'}]);
+  const sv=m3([{te:'ఇమం మే వరుణ శృధీ హవమద్యా చ మృడయ త్వా మవస్యు రాచకే తత్వా యామి బ్రహ్మణా వందమానస్తదాశాస్తే యజమానో హవిర్భిః అహేడమానో వరుణేహ బోధ్య ఉరుశగ్‍ం సమాన ఆయుః ప్రమోషీః',dev:'इमं मे वरुण श्रुधी हवमद्या च मृडय त्वा मवस्यु राचके तत्वा यामि ब्रह्मणा वन्दमानस्तदाशास्ते यजमानो हविर्भिः अहेडमानो वरुणेह बोध्य उरुशगुं समान आयुः प्रमोषीः',ia:'imaṃ mē varuṇa śrudhī havamadyā ca mṛḍaya tvā mavasyū rācakē tatvā yāmi brahmaṇā vandamānastadāśāstē yajamānō havirbhiḥ ahēḍamānō varuṇēha bōdhya uRuśaguṃ samāna āyuḥ pramōṣīḥ'}]);
   return `<div class="vt">
     <div class="vtb on" onclick="swVT(this,'su')">🌄 ప్రాతః (తూర్పు)</div>
     <div class="vtb" onclick="swVT(this,'su')">☀️ మాధ్యాహ్నం (ఉత్తరం)</div>
     <div class="vtb" onclick="swVT(this,'su')">🌇 సాయం (పశ్చిమం)</div>
   </div>
-  <div class="vp on" id="su-0">${p}</div>
-  <div class="vp" id="su-1">${md}</div>
-  <div class="vp" id="su-2">${sv}</div>`;
+  <div class="vp on" id="su-0">${aBtn('pratah_sandhya.mp3')}${p}</div>
+  <div class="vp" id="su-1">${aBtn('madhyahnika_sandhya.mp3')}${md}</div>
+  <div class="vp" id="su-2">${aBtn('saayam_sandhya.mp3')}${sv}</div>`;
 }
 
 function buildTpPanes(){
-  const t0=m3([{te:'సంధ్యాం తర్పయామి',dev:'सन्ध्यां तर्पयामि',ia:'sandhyāṃ tarpayāmi'},{te:'గాయత్రీం తర్పయామి',dev:'गायत्रीं तर्पयामि',ia:'gāyatrīṃ tarpayāmi'},{te:'బ్రాహ్మీం తర్పయామి',dev:'ब्राह्मीं तर्पयामि',ia:'brāhmīṃ tarpayāmi'},{te:'నిమృజీం తర్పయామి',dev:'निमृजीं तर्पयामि',ia:'nimṛjīṃ tarpayāmi'}]);
-  const t1=m3([{te:'సంధ్యాం తర్పయామి',dev:'सन्ध्यां तर्पयामि',ia:'sandhyāṃ tarpayāmi'},{te:'సావిత్రీం తర్పయామి',dev:'सावित्रीं तर्पयामि',ia:'sāvitrīṃ tarpayāmi'},{te:'రౌద్రీం తర్పయామి',dev:'रौद्रीं तर्पयामि',ia:'raudrīṃ tarpayāmi'},{te:'నిమృజీం తర్పయామి',dev:'निमृजीं तर्पयामि',ia:'nimṛjīṃ tarpayāmi'}]);
-  const t2=m3([{te:'సంధ్యాం తర్పయామి',dev:'सन्ध्यां तर्पयामि',ia:'sandhyāṃ tarpayāmi'},{te:'సరస్వతీం తర్పయామి',dev:'सरस्वतीं तर्पयामि',ia:'sarasvatīṃ tarpayāmi'},{te:'వైష్ణవీం తర్పయామి',dev:'वैष्णवीं तर्पयामि',ia:'vaiṣṇavīṃ tarpayāmi'},{te:'నిమృజీం తర్పయామి',dev:'निमृजीं तर्पयामि',ia:'nimṛjīṃ tarpayāmi'}]);
+  const t0=m3([{te:'సంధ్యాం తర్పయామి గాయత్రీం తర్పయామి బ్రాహ్మీం తర్పయామి నిమృజీం తర్పయామి',dev:'सन्ध्यां तर्पयामि गायत्रीं तर्पयामि ब्राह्मीं तर्पयामि निमृजीं तर्पयामि',ia:'sandhyāṃ tarpayāmi gāyatrīṃ tarpayāmi brāhmīṃ tarpayāmi nimṛjīṃ tarpayāmi'}]);
+  const t1=m3([{te:'సంధ్యాం తర్పయామి సావిత్రీం తర్పయామి రౌద్రీం తర్పయామి నిమృజీం తర్పయామి',dev:'सन्ध्यां तर्पयामि सावित्रीं तर्पयामि रौद्रीं तर्पयामि निमृजीं तर्पयामि',ia:'sandhyāṃ tarpayāmi sāvitrīṃ tarpayāmi raudrīṃ tarpayāmi nimṛjīṃ tarpayāmi'}]);
+  const t2=m3([{te:'సంధ్యాం తర్పయామి సరస్వతీం తర్పయామి వైష్ణవీం తర్పయామి నిమృజీం తర్పయామి',dev:'सन्ध्यां तर्पयामि सरस्वतीं तर्पयामि वैष्णवीं तर्पयामि निमृजीं तर्पयामि',ia:'sandhyāṃ tarpayāmi sarasvatīṃ tarpayāmi vaiṣṇavīṃ tarpayāmi nimṛjīṃ tarpayāmi'}]);
   return `<div class="vt">
     <div class="vtb on" onclick="swVT(this,'tp')">🌄 ప్రాతః</div>
     <div class="vtb" onclick="swVT(this,'tp')">☀️ మాధ్యాహ్నం</div>
@@ -1032,19 +774,14 @@ function buildStep(s){
 }
 
 function renderAll(){
-  const c=document.getElementById('stepsContainer');
-  const nav=document.getElementById('stepNav');
-  const mob=document.getElementById('mobnav');
-  c.innerHTML=STEPS.map(buildStep).join('');
-  nav.innerHTML=STEPS.map(s=>`<a class="nav-s" href="#step-${s.id}" data-id="${s.id}" onclick="navHL('${s.id}')">
+  document.getElementById('stepsContainer').innerHTML=STEPS.map(buildStep).join('');
+  document.getElementById('stepNav').innerHTML=STEPS.map(s=>`<a class="nav-s" href="#step-${s.id}" data-id="${s.id}" onclick="navHL('${s.id}')">
     <span class="nn">${s.n}</span><span class="nm">${s.te}</span></a>`).join('');
-  mob.innerHTML=STEPS.map(s=>`<button class="mb" onclick="goStep('${s.id}')">${s.n}. ${s.te.split(' ')[0]}</button>`).join('');
+  document.getElementById('mobnav').innerHTML=STEPS.map(s=>`<button class="mb" onclick="goStep('${s.id}')">${s.n}. ${s.te.split(' ')[0]}</button>`).join('');
 }
 
-// Tab switch
 function swVT(btn,pfx){
-  const card=btn.closest('.sc');
-  const tabs=btn.parentElement.querySelectorAll('.vtb');
+  const card=btn.closest('.sc');const tabs=btn.parentElement.querySelectorAll('.vtb');
   tabs.forEach((t,i)=>{
     t.classList.toggle('on',t===btn);
     const p=card.querySelector(`#${pfx}-${i}`);
@@ -1057,8 +794,7 @@ function syncTabs(){
   ['mac','ar','su','tp'].forEach(pfx=>{
     const p0=document.getElementById(pfx+'-0');if(!p0)return;
     const card=p0.closest('.sc');if(!card)return;
-    const tabs=card.querySelectorAll('.vtb');
-    tabs.forEach((t,i)=>{
+    card.querySelectorAll('.vtb').forEach((t,i)=>{
       t.classList.toggle('on',i===idx);
       const p=card.querySelector(`#${pfx}-${i}`);
       if(p)p.classList.toggle('on',i===idx);
@@ -1068,14 +804,11 @@ function syncTabs(){
   const el=document.getElementById('arghyaDir');if(el)el.textContent=d[s];
 }
 
-// Nav
 function navHL(id){document.querySelectorAll('.nav-s').forEach(e=>e.classList.toggle('on',e.dataset.id===id));}
 function goStep(id){const el=document.getElementById('step-'+id);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});navHL(id);}}
 
-// City search
 function setupSearch(inpId,dropId,cb){
-  const inp=document.getElementById(inpId),dd=document.getElementById(dropId);
-  if(!inp||!dd)return;
+  const inp=document.getElementById(inpId),dd=document.getElementById(dropId);if(!inp||!dd)return;
   inp.addEventListener('input',function(){
     const q=this.value.trim().toLowerCase();
     if(q.length<1){dd.style.display='none';return;}
@@ -1099,14 +832,12 @@ function setLoc(lat,lon,city){
 }
 function useSbLL(){
   const lt=parseFloat(document.getElementById('sbLat').value),ln=parseFloat(document.getElementById('sbLon').value);
-  if(isNaN(lt)||isNaN(ln))return;
-  const c=CITIES.reduce((a,b)=>hav(lt,ln,b.lt,b.ln)<hav(lt,ln,a.lt,a.ln)?b:a);
+  if(isNaN(lt)||isNaN(ln))return;const c=CITIES.reduce((a,b)=>hav(lt,ln,b.lt,b.ln)<hav(lt,ln,a.lt,a.ln)?b:a);
   setLoc(lt,ln,c.n+` (${lt.toFixed(2)}°,${ln.toFixed(2)}°)`);
 }
 function useModalLL(){
   const lt=parseFloat(document.getElementById('mLat').value),ln=parseFloat(document.getElementById('mLon').value);
-  if(isNaN(lt)||isNaN(ln))return;
-  const c=CITIES.reduce((a,b)=>hav(lt,ln,b.lt,b.ln)<hav(lt,ln,a.lt,a.ln)?b:a);
+  if(isNaN(lt)||isNaN(ln))return;const c=CITIES.reduce((a,b)=>hav(lt,ln,b.lt,b.ln)<hav(lt,ln,a.lt,a.ln)?b:a);
   setLoc(lt,ln,c.n);closeModal();
 }
 function getGPS(){
@@ -1125,30 +856,21 @@ function setLang(btn){
   S.lang=l;
 }
 function togLearn(){
-  S.learning=!S.learning;
-  document.getElementById('ltog').classList.toggle('on',S.learning);
-  const body=document.body;
-  if(S.learning){if(!body.classList.contains('lrn'))body.classList.add('lrn');}
-  else body.classList.remove('lrn');
+  S.learning=!S.learning;document.getElementById('ltog').classList.toggle('on',S.learning);
+  const body=document.body;if(S.learning){if(!body.classList.contains('lrn'))body.classList.add('lrn');}else body.classList.remove('lrn');
 }
 
-// Scroll spy
 function setupSpy(){
   const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)navHL(e.target.id.replace('step-',''));});},{threshold:0.2});
   document.querySelectorAll('.sc[id]').forEach(e=>obs.observe(e));
 }
 
-// INIT
 window.addEventListener('DOMContentLoaded',()=>{
-  renderAll();
-  setLoc(S.lat,S.lon,S.city);
+  renderAll();setLoc(S.lat,S.lon,S.city);
   setupSearch('citySearch','cityDrop',(lt,ln,n)=>setLoc(lt,ln,n));
   setupSearch('mCitySearch','mCityDrop',(lt,ln,n)=>{setLoc(lt,ln,n);closeModal();});
   setupSpy();
-  setInterval(()=>{
-    updateClock();
-    if(!S.manualSD){const s=getSD();if(s!==S._lastSD){S._lastSD=s;updateAll();}}
-  },1000);
+  setInterval(()=>{updateClock();if(!S.manualSD){const s=getSD();if(s!==S._lastSD){S._lastSD=s;updateAll();}}},1000);
   setTimeout(()=>document.getElementById('lmod').classList.add('show'),600);
 });
 </script>
