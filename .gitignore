@@ -1,0 +1,7 @@
+node_modules/
+package-lock.json
+*.log
+header_verification.png
+test_output.txt
+test-results/
+.DS_Store

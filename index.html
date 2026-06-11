@@ -37,6 +37,11 @@ body{background:var(--bg1);color:var(--txt1);font-family:'Crimson Pro',Georgia,s
 .h-title small{display:block;font-size:.58rem;letter-spacing:.1em;color:var(--txt3);
   font-family:'Crimson Pro',serif;font-style:italic}
 .h-controls{display:flex;align-items:center;gap:7px;margin-left:auto;flex-wrap:nowrap}
+.h-quick{display:flex;gap:10px;margin-left:20px}
+.hq-btn{cursor:pointer;background:var(--glow);border:1px solid var(--border);
+  color:var(--gold2);padding:4px 12px;border-radius:var(--r-sm);
+  font-family:'Noto Serif Telugu',serif;font-size:0.8rem;transition:var(--t);outline:none}
+.hq-btn:hover{background:var(--glow2);border-color:var(--border2)}
 
 /* badge & pills */
 .h-badge{padding:3px 10px;border-radius:99px;font-size:.75rem;border:1px solid var(--border2);
@@ -210,6 +215,7 @@ body.lti .sk-dev{display:none}
 body.lrn .dyn{background:rgba(201,162,39,.22)}
 body.lrn .plc{background:rgba(224,123,39,.2)}
 
+@media(max-width:1050px){.h-quick{display:none}}
 @media(max-width:900px){
   #sidebar{display:none}
   #main{padding:12px 12px 95px;max-width:100%}
@@ -246,6 +252,10 @@ body.lrn .plc{background:rgba(224,123,39,.2)}
   <div class="h-brand">
     <div class="h-om">🕉</div>
     <div class="h-title">సంధ్యావందనమ్<small>Smartha · Krishna Yajurveda</small></div>
+  </div>
+  <div class="h-quick">
+    <button class="hq-btn" onclick="goStep('sankalpa')">సంకల్పం</button>
+    <button class="hq-btn" onclick="goStep('su')">సూర్యోపస్థానం</button>
   </div>
   <div class="h-controls">
     <div class="lang-pills">
