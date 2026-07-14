@@ -56,6 +56,15 @@ body{background:var(--bg1);color:var(--txt1);font-family:'Crimson Pro',Georgia,s
 .lp:last-child{border-right:none}
 .lp.on{background:var(--glow2);color:var(--gold)}
 
+/* panchanga-style option pills (separate class from .lp so the language
+   switcher's global .lp selector doesn't clear these) */
+.opt-pills{display:flex;border:1px solid var(--border);border-radius:var(--r-sm);overflow:hidden}
+.op{padding:4px 6px;font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.03em;
+  cursor:pointer;background:transparent;color:var(--txt2);border-right:1px solid var(--border);
+  transition:var(--t);white-space:nowrap;border-top:none;border-bottom:none;outline:none;flex:1}
+.op:last-child{border-right:none}
+.op.on{background:var(--glow2);color:var(--gold)}
+
 /* learn toggle */
 .learn-tog{display:flex;align-items:center;gap:5px;cursor:pointer;padding:4px 10px;
   border-radius:var(--r-sm);border:1px solid var(--border);background:var(--glow);
@@ -294,8 +303,41 @@ body.lrn .plc{background:rgba(224,123,39,.2)}
       <option value="sayam">🌇 సాయం (Evening)</option>
     </select>
   </div>
+  <span class="sb-lbl">🔯 Panchanga Style</span>
+  <div class="sb-sec">
+    <div style="margin-bottom:9px">
+      <div style="font-size:.6rem;color:var(--txt3);font-family:'Cinzel',serif;letter-spacing:.06em;margin-bottom:4px">శకం · ERA</div>
+      <div class="opt-pills" id="eraPills">
+        <button class="op on" data-v="shaka" onclick="setEra(this)">శక</button>
+        <button class="op" data-v="vikram" onclick="setEra(this)">విక్రమ</button>
+        <button class="op" data-v="kali" onclick="setEra(this)">కలి</button>
+      </div>
+    </div>
+    <div style="margin-bottom:9px">
+      <div style="font-size:.6rem;color:var(--txt3);font-family:'Cinzel',serif;letter-spacing:.06em;margin-bottom:4px">మాస గణన · MASA</div>
+      <div class="opt-pills" id="masaPills">
+        <button class="op on" data-v="amanta" onclick="setMasaSys(this)">అమాంత</button>
+        <button class="op" data-v="purnimanta" onclick="setMasaSys(this)">పూర్ణిమాంత</button>
+      </div>
+    </div>
+    <div class="learn-tog" id="solarTog" onclick="toggleSolar()" style="width:100%;box-sizing:border-box">
+      <div class="tog-dot"></div><span>సౌరమానం · Solar Calendar</span>
+    </div>
+    <div id="solarStyleWrap" style="display:none;margin-top:8px">
+      <div style="font-size:.6rem;color:var(--txt3);font-family:'Cinzel',serif;letter-spacing:.06em;margin-bottom:4px">REGIONAL STYLE</div>
+      <div class="opt-pills" id="solarStylePills1" style="margin-bottom:4px">
+        <button class="op on" data-v="sanskrit" onclick="setSolarStyle(this)">సంస్కృత</button>
+        <button class="op" data-v="tamil" onclick="setSolarStyle(this)">தமிழ்</button>
+      </div>
+      <div class="opt-pills" id="solarStylePills2">
+        <button class="op" data-v="malayalam" onclick="setSolarStyle(this)">മലയാളം</button>
+        <button class="op" data-v="bengali" onclick="setSolarStyle(this)">বাংলা</button>
+      </div>
+    </div>
+  </div>
   <span class="sb-lbl">🗓️ Panchanga</span>
   <div class="sb-sec">
+    <div class="pr"><span class="pk">Era</span><span class="pv" id="sbEra">—</span></div>
     <div class="pr"><span class="pk">Samvatsara</span><span class="pv" id="sbSam">—</span></div>
     <div class="pr"><span class="pk">Ayana</span><span class="pv" id="sbAya">—</span></div>
     <div class="pr"><span class="pk">Ritu</span><span class="pv" id="sbRit">—</span></div>
@@ -304,6 +346,7 @@ body.lrn .plc{background:rgba(224,123,39,.2)}
     <div class="pr"><span class="pk">Tithi</span><span class="pv" id="sbTit">—</span></div>
     <div class="pr"><span class="pk">Vasara</span><span class="pv" id="sbVas">—</span></div>
     <div class="pr"><span class="pk">Nakshatra</span><span class="pv" id="sbNak">—</span></div>
+    <div class="pr" id="sbSolarRow" style="display:none"><span class="pk">Souramana</span><span class="pv" id="sbSolar">—</span></div>
   </div>
   <span class="sb-lbl">📖 Navigate</span>
   <nav id="stepNav"></nav>
@@ -333,6 +376,13 @@ body.lrn .plc{background:rgba(224,123,39,.2)}
       <div class="pi"><div class="pi-k">Masa · Paksha</div><div class="pi-v" id="pcM">—</div><div class="pi-e" id="pcME">—</div></div>
       <div class="pi"><div class="pi-k">Samvatsara</div><div class="pi-v" id="pcS">—</div></div>
       <div class="pi"><div class="pi-k">Ayana · Ritu</div><div class="pi-v" id="pcAR">—</div></div>
+      <div class="pi"><div class="pi-k">Era</div><div class="pi-v" id="pcEra">—</div><div class="pi-e" id="pcEraE">—</div></div>
+    </div>
+    <div id="pcSolarWrap" style="display:none;margin-top:8px;padding:7px 11px;background:rgba(0,0,0,.2);border-radius:var(--r-sm);border:1px solid var(--border)">
+      <span style="font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3)">Souramana (Solar) · </span>
+      <span id="pcSolar" style="font-family:'Noto Serif Telugu',serif;font-size:.86rem;color:var(--saffron2)">—</span>
+      <span style="font-size:.72rem;color:var(--txt3)"> · </span>
+      <span id="pcSolarEra" style="font-family:'Noto Serif Telugu',serif;font-size:.82rem;color:var(--txt2)">—</span>
     </div>
     <div style="margin-top:10px;padding:7px 11px;background:rgba(0,0,0,.2);border-radius:var(--r-sm);border:1px solid var(--border)">
       <span style="font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3)">Sankalpa Location · </span>
@@ -379,11 +429,92 @@ function getTithi(jd){const d=mod360(moonLon(jd)-sunLon(jd));const t=Math.floor(
 function getNakshatra(jd){return Math.floor(moonLon(jd)/(360/27))+1;}
 function getWeekday(jd){return Math.floor(jd+1.5)%7;}
 function getAyana(jd){const s=sunLon(jd);return(s>=90&&s<270)?'d':'u';}
-function getShaka(date){
-  const y=date.getFullYear(),m=date.getMonth()+1,d=date.getDate();
-  let shaka=y-78;if(m<3||(m===3&&d<19)){shaka=y-79;}return shaka;
+
+// ---- Sankranti finder (bisection): exact JD when the Sun's sidereal
+// longitude crosses a given degree (multiple of 30 = a rashi transition). ----
+function findSankranti(jdApprox,targetDeg,windowDays){
+  windowDays=windowDays||20;
+  function g(jd){let v=mod360(sunLon(jd))-targetDeg;v=((v+180)%360+360)%360-180;return v;}
+  let lo=jdApprox-windowDays,hi=jdApprox+windowDays;
+  if(!(g(lo)<0&&g(hi)>0)){
+    let found=false;
+    for(let t=lo;t<hi;t+=1){if(g(t)<0&&g(t+1)>=0){lo=t;hi=t+1;found=true;break;}}
+    if(!found)return null;
+  }
+  for(let i=0;i<50;i++){const mid=(lo+hi)/2;if(g(mid)<0)lo=mid;else hi=mid;}
+  return(lo+hi)/2;
 }
-function getSamvat(date){return((getShaka(date)+11)%60+60)%60;}
+
+// ---- Amanta (new-moon-ending) lunar month — the reckoning used across
+// Andhra/Telangana, Karnataka, Maharashtra & most of South India. ----
+// This is the core "which masa, and is it adhika" computation, matching the
+// standard Drik Panchanga algorithm (raasi of the Sun AT each bounding new
+// moon; adhika when both bounds share a rashi, i.e. no sankranti fell inside
+// the lunar month).
+function computeAmantaMasa(jd){
+  const d=mod360(moonLon(jd)-sunLon(jd));
+  let nmPrev=jd-(d/12.190749);
+  for(let i=0;i<6;i++){let err=mod360(moonLon(nmPrev)-sunLon(nmPrev));if(err>180)err-=360;nmPrev-=err/12.190749;}
+  let nmNext=nmPrev+29.530588;
+  for(let i=0;i<6;i++){let err=mod360(moonLon(nmNext)-sunLon(nmNext));if(err>180)err-=360;nmNext-=err/12.190749;}
+  // IMPORTANT: sample the Sun's rashi exactly AT the new-moon instants, not
+  // offset from them. A sankranti falling close to a new moon is precisely
+  // what makes a month adhika/nija — sampling half a day away from the true
+  // boundary can land on the wrong side of that sankranti and misclassify
+  // the whole month (this was the source of the "Adhika Ashada" bug).
+  const sunRashiPrev=Math.floor(mod360(sunLon(nmPrev))/30),sunRashiNext=Math.floor(mod360(sunLon(nmNext))/30);
+  const adhika=(sunRashiPrev===sunRashiNext);
+  const ma=(sunRashiPrev+1)%12; // 0-indexed, 0=Chaitra
+  return{ma,adhika,nmPrev,nmNext};
+}
+
+// ---- Purnimanta (full-moon-ending) lunar month — used across most of
+// Hindi-speaking North India (the Vikram Samvat tradition). Shukla Paksha
+// always matches Amanta; Krishna Paksha is named after the NEXT Amanta
+// month (verified against the standard rule "Krishna Paksha is named after
+// the next month compared to Amanta"). ----
+function computePurnimantaMasa(ti,amanta){
+  if(ti>=15){
+    const nxt=computeAmantaMasa(amanta.nmNext+0.5);
+    return{ma:nxt.ma,adhika:nxt.adhika};
+  }
+  return{ma:amanta.ma,adhika:amanta.adhika};
+}
+
+// ---- Elapsed-year era count (Kali / Shaka / Vikrama), tied to the actual
+// astronomical Chaitra-masa boundary rather than a fixed calendar cutoff
+// (the old code incremented Shaka on a hardcoded "March 19", which is wrong
+// in years where Ugadi/Chaitra falls later). ----
+const KALI_EPOCH_JD=588465.5; // JD of the Kali Yuga epoch (mean sunrise, Ujjain, 3102 BCE)
+function elapsedYears(jd,maasaNum){
+  const siderealYear=365.25636;
+  const ahar=jd-KALI_EPOCH_JD;
+  const kali=Math.floor((ahar+(4-maasaNum)*30)/siderealYear);
+  const saka=kali-3179;
+  const vikrama=saka+135;
+  return{kali,saka,vikrama};
+}
+function getSamvatsara(saka){return((saka+11)%60+60)%60;}
+
+// ---- Souramana (sidereal solar) calendar — used as the primary civil
+// calendar in Tamil Nadu, Kerala, West Bengal, Odisha & Assam. Purely
+// solar: 12 fixed rashi-months, no adhika concept. ----
+function computeSouramana(jd){
+  const rashi=Math.floor(mod360(sunLon(jd))/30);
+  const targetDeg=rashi*30;
+  const sankranti=findSankranti(jd-16,targetDeg)||findSankranti(jd,targetDeg);
+  return{rashi,sankranti};
+}
+// Bengali San (Bangabda): epoch 593/594 CE, new year at Mesha Sankranti (~14 Apr).
+function bengaliYear(jd,gregYear){
+  const mesha=findSankranti(jdFromDate(gregYear,4,14,0),0);
+  return(mesha!==null&&jd>=mesha)?gregYear-593:gregYear-594;
+}
+// Kollam Era / Malayalam calendar: epoch 825 CE, new year at Simha Sankranti (~17 Aug, Chingam 1).
+function kollamYear(jd,gregYear){
+  const simha=findSankranti(jdFromDate(gregYear,8,17,0),120);
+  return(simha!==null&&jd>=simha)?gregYear-824:gregYear-825;
+}
 
 const SAM_TE=['ప్రభవ','విభవ','శుక్ల','ప్రమోదూత','ప్రజోత్పత్తి','అంగీరస','శ్రీముఖ','భావ','యువ','ధాతృ','ఈశ్వర','బహుధాన్య','ప్రమాది','విక్రమ','వృష','చిత్రభాను','సుభాను','తారణ','పార్థివ','వ్యయ','సర్వజిత్','సర్వధారి','విరోధి','వికృతి','ఖర','నందన','విజయ','జయ','మన్మథ','దుర్ముఖి','హేవిళంబి','విళంబి','వికారి','శార్వరి','ప్లవ','శుభకృత్','శోభకృత్','క్రోధి','విశ్వావసు','పరాభవ','ప్లవంగ','కీలక','సౌమ్య','సాధారణ','విరోధికృత్','పరిధావి','ప్రమాదీచ','ఆనంద','రాక్షస','నల','పింగళ','కాళయుక్తి','సిద్ధార్థి','రౌద్ర','దుర్మతి','దుందుభి','రుధిరోద్గారి','రక్తాక్షి','క్రోధన','క్షయ'];
 const SAM_DEV=['प्रभव','विभव','शुक्ल','प्रमोदूत','प्रजोत्पत्ति','अंगीरस','श्रीमुख','भाव','युव','धातृ','ईश्वर','बहुधान्य','प्रमादि','विक्रम','वृष','चित्रभानु','सुभानु','तारण','पार्थिव','व्यय','सर्वजित्','सर्वधारि','विरोधि','विकृति','खर','नन्दन','विजय','जय','मन्मथ','दुर्मुखि','हेविळंबि','विळंबि','विकारि','शार्वरि','प्लव','शुभकृत्','शोभकृत्','क्रोधि','विश्वावसु','पराभव','प्लवंग','कीलक','सौम्य','साधारण','विरोधिकृत्','परिधावि','प्रमादीच','आनन्द','राक्षस','नल','पिंगळ','काळयुक्ति','सिद्धार्थि','रौद्र','दुर्मति','दुन्दुभि','रुधिरोद्गारि','रक्ताक्षि','क्रोधन','क्षय'];
@@ -415,6 +546,24 @@ const M_SK_IA=['caitra māsē','vaiśākha māsē','jyēṣṭha māsē','āṣ�
 
 const AYANA={u:{te:'ఉత్తరాయణే',dev:'उत्तरायणे',ia:'uttarāyaṇē',en:'Uttarayana'},d:{te:'దక్షిణాయనే',dev:'दक्षिणायने',ia:'dakṣiṇāyanē',en:'Dakshinayana'}};
 const RITU=[{te:'వసంత ఋతౌ',dev:'वसन्त ऋतौ',ia:'vasanta ṛtau',en:'Vasanta'},{te:'గ్రీష్మ ఋతౌ',dev:'ग्रीष्म ऋतौ',ia:'grīṣma ṛtau',en:'Greeshma'},{te:'వర్ష ఋతౌ',dev:'वर्ष ऋतौ',ia:'varṣa ṛtau',en:'Varsha'},{te:'శరద్ ఋతౌ',dev:'शरद् ऋतौ',ia:'śarad ṛtau',en:'Sharad'},{te:'హేమంత ఋతౌ',dev:'हेमन्त ऋतौ',ia:'hēmanta ṛtau',en:'Hemanta'},{te:'శిశిర ఋతౌ',dev:'शिशिर ऋतौ',ia:'śiśira ṛtau',en:'Shishira'}];
+
+// ---- Era (Samvat) systems: numeral + label shown alongside the Samvatsara name ----
+const ERA_INFO={
+  shaka:{te:'శాలివాహన శకం',en:'Śaka Samvat'},
+  vikram:{te:'విక్రమ శకం',en:'Vikram Samvat'},
+  kali:{te:'కలియుగాబ్దం',en:'Kali Yuga'}
+};
+// ---- Souramana (solar) rashi-month names by regional style, 0=Mesha…11=Meena ----
+const SOLAR_NAMES={
+  sanskrit:{lbl:'సంస్కృత · Sanskrit',te:['మేష','వృషభ','మిథున','కర్కాటక','సింహ','కన్యా','తుల','వృశ్చిక','ధను','మకర','కుంభ','మీన'],
+    en:['Mesha','Vrishabha','Mithuna','Karkataka','Simha','Kanya','Tula','Vrischika','Dhanu','Makara','Kumbha','Meena']},
+  tamil:{lbl:'தமிழ் · Tamil',native:['சித்திரை','வைகாசி','ஆனி','ஆடி','ஆவணி','புரட்டாசி','ஐப்பசி','கார்த்திகை','மார்கழி','தை','மாசி','பங்குனி'],
+    en:['Chithirai','Vaikasi','Aani','Aadi','Aavani','Purattasi','Aippasi','Karthigai','Margazhi','Thai','Maasi','Panguni']},
+  malayalam:{lbl:'മലയാളം · Malayalam',native:['മേടം','എടവം','മിഥുനം','കർക്കടകം','ചിങ്ങം','കന്നി','തുലാം','വൃശ്ചികം','ധനു','മകരം','കുംഭം','മീനം'],
+    en:['Medam','Edavam','Midhunam','Karkidakam','Chingam','Kanni','Thulam','Vrischikam','Dhanu','Makaram','Kumbham','Meenam']},
+  bengali:{lbl:'বাংলা · Bengali',native:['বৈশাখ','জ্যৈষ্ঠ','আষাঢ়','শ্রাবণ','ভাদ্র','আশ্বিন','কার্তিক','অগ্রহায়ণ','পৌষ','মাঘ','ফাল্গুন','চৈত্র'],
+    en:['Boishakh','Jyoishtho','Asharh','Shrabon','Bhadro','Ashshin','Kartik','Ogrohayon','Poush','Magh','Falgun','Choitro']}
+};
 
 // ============================================================
 // GEOGRAPHY
@@ -475,7 +624,29 @@ const CITIES=[
 // STATE
 // ============================================================
 const S={lat:17.385,lon:78.487,city:'Hyderabad',sandhya:'auto',pc:null,ls:null,
-  manualSD:false,learning:true,lang:'la',_lastSD:null};
+  manualSD:false,learning:true,lang:'la',_lastSD:null,
+  era:'shaka',masaSys:'amanta',showSolar:false,solarStyle:'sanskrit'};
+
+function loadPrefs(){
+  try{
+    const raw=localStorage.getItem('sandhya_panchang_prefs');
+    if(raw){
+      const p=JSON.parse(raw);
+      if(p.era)S.era=p.era;
+      if(p.masaSys)S.masaSys=p.masaSys;
+      if(typeof p.showSolar==='boolean')S.showSolar=p.showSolar;
+      if(p.solarStyle)S.solarStyle=p.solarStyle;
+    }
+  }catch(e){}
+}
+function savePrefs(){
+  try{
+    localStorage.setItem('sandhya_panchang_prefs',JSON.stringify({era:S.era,masaSys:S.masaSys,showSolar:S.showSolar,solarStyle:S.solarStyle}));
+  }catch(e){}
+}
+// Returns whichever masa (amanta/purnimanta) is currently selected for display.
+function curMasa(p){return S.masaSys==='purnimanta'?p.purnimanta:p.amanta;}
+function curEraNum(p){return S.era==='shaka'?p.saka:S.era==='vikram'?p.vikrama:p.kali;}
 
 function computePC(){
   const now=new Date();
@@ -483,18 +654,21 @@ function computePC(){
   const h=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
   const jd=jdFromDate(now.getFullYear(),now.getMonth()+1,now.getDate(),h-tz);
   const ti=getTithi(jd)-1,na=getNakshatra(jd)-1,wd=getWeekday(jd);
-  const ay=getAyana(jd),sv=getSamvat(now);
+  const ay=getAyana(jd);
   const pk=ti<15?'s':'k';
-  
-  let j=jd, d=mod360(moonLon(j)-sunLon(j));
-  let nmPrev=j-(d/12.190749);
-  for(let i=0;i<5;i++){let err=mod360(moonLon(nmPrev)-sunLon(nmPrev));if(err>180)err-=360;nmPrev-=err/12.190749;}
-  let nmNext=nmPrev+29.530588;
-  for(let i=0;i<5;i++){let err=mod360(moonLon(nmNext)-sunLon(nmNext));if(err>180)err-=360;nmNext-=err/12.190749;}
-  
-  let sunRashiPrev=Math.floor(sunLon(nmPrev+0.5)/30), sunRashiNext=Math.floor(sunLon(nmNext-0.5)/30);
-  let adhika=(sunRashiPrev===sunRashiNext), ma=(sunRashiPrev+1)%12, ri=Math.floor(ma/2)%6;
-  return{ti,na,wd,ay,ri,sv,pk,ma,adhika,jd,date:now};
+
+  const amanta=computeAmantaMasa(jd);
+  const purnimanta=computePurnimantaMasa(ti,amanta);
+  const maasaNum=amanta.ma+1; // 1=Chaitra; elapsed-year reckoning is always anchored to Amanta Chaitra
+  const{kali,saka,vikrama}=elapsedYears(jd,maasaNum);
+  const sv=getSamvatsara(saka);
+
+  const solar=computeSouramana(jd);
+  const gy=now.getFullYear();
+  const bengali=bengaliYear(jd,gy);
+  const kollam=kollamYear(jd,gy);
+
+  return{ti,na,wd,ay,sv,pk,jd,date:now,amanta,purnimanta,kali,saka,vikrama,solar,bengali,kollam};
 }
 function getSD(){
   if(S.sandhya!=='auto')return S.sandhya;
@@ -524,7 +698,7 @@ function updatePC(){
   const p=S.pc;if(!p)return;
   const s=getSD();
   const SM={pratah:{te:'ప్రాతః సంధ్య',en:'Morning Sandhya'},madhya:{te:'మాధ్యాహ్నిక సంధ్య',en:'Midday Sandhya'},sayam:{te:'సాయం సంధ్య',en:'Evening Sandhya'}};
-  const pk=p.pk==='s', adhTe=p.adhika?'అధిక ':'', adhEn=p.adhika?'Adhika ':'';
+  const pk=p.pk==='s', m=curMasa(p), adhTe=m.adhika?'అధిక ':'', adhEn=m.adhika?'Adhika ':'';
 
   document.getElementById('dateDisp').textContent=p.date.toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
   document.getElementById('sdLabel').textContent=SM[s].te;
@@ -535,22 +709,56 @@ function updatePC(){
   document.getElementById('pcVE').textContent=V_EN[p.wd];
   document.getElementById('pcN').textContent=N_TE[p.na];
   document.getElementById('pcNE').textContent=N_EN[p.na];
-  document.getElementById('pcM').textContent=adhTe+M_TE[p.ma]+(pk?' శుక్ల':', కృష్ణ')+' పక్షే';
-  document.getElementById('pcME').textContent=adhEn+M_EN[p.ma]+(pk?' Shukla':'Krishna');
+  document.getElementById('pcM').textContent=adhTe+M_TE[m.ma]+(pk?' శుక్ల':', కృష్ణ')+' పక్షే';
+  document.getElementById('pcME').textContent=adhEn+M_EN[m.ma]+(pk?' Shukla':' Krishna');
   document.getElementById('pcS').textContent=SAM_TE[p.sv%60];
-  document.getElementById('pcAR').textContent=AYANA[p.ay].te+' · '+RITU[p.ri%6].te;
+  document.getElementById('pcAR').textContent=AYANA[p.ay].te+' · '+RITU[Math.floor(m.ma/2)%6].te;
+  const eraEl=document.getElementById('pcEra');
+  if(eraEl)eraEl.textContent=ERA_INFO[S.era].te+' '+curEraNum(p);
+  const eraElE=document.getElementById('pcEraE');
+  if(eraElE)eraElE.textContent=ERA_INFO[S.era].en;
+  const solWrap=document.getElementById('pcSolarWrap');
+  if(solWrap){
+    if(S.showSolar){
+      solWrap.style.display='';
+      const sd=SOLAR_NAMES[S.solarStyle];
+      const nm=sd.native?sd.native[p.solar.rashi]:sd.te[p.solar.rashi];
+      document.getElementById('pcSolar').textContent=nm+' ('+sd.en[p.solar.rashi]+')';
+      let eraTxt;
+      if(S.solarStyle==='bengali')eraTxt='బెంగాలీ శకం (Bangabda) '+p.bengali;
+      else if(S.solarStyle==='malayalam')eraTxt='కొల్లం వర్షం (Kollam Era) '+p.kollam;
+      else eraTxt=ERA_INFO[S.era].te+' '+curEraNum(p);
+      document.getElementById('pcSolarEra').textContent=eraTxt;
+    }else{
+      solWrap.style.display='none';
+    }
+  }
   if(S.ls)document.getElementById('pcLoc').textContent=S.ls.disp;
 }
 function updateSB(){
   const p=S.pc;if(!p)return;
+  const m=curMasa(p);
   document.getElementById('sbSam').textContent=SAM_TE[p.sv%60];
   document.getElementById('sbAya').textContent=AYANA[p.ay].te;
-  document.getElementById('sbRit').textContent=RITU[p.ri%6].te;
-  document.getElementById('sbMas').textContent=(p.adhika?'అధిక ':'')+M_TE[p.ma];
+  document.getElementById('sbRit').textContent=RITU[Math.floor(m.ma/2)%6].te;
+  document.getElementById('sbMas').textContent=(m.adhika?'అధిక ':'')+M_TE[m.ma];
   document.getElementById('sbPak').textContent=p.pk==='s'?'శుక్ల పక్షే':'కృష్ణ పక్షే';
   document.getElementById('sbTit').textContent=T_TE[p.ti];
   document.getElementById('sbVas').textContent=V_TE[p.wd];
   document.getElementById('sbNak').textContent=N_TE[p.na];
+  const sbEra=document.getElementById('sbEra');
+  if(sbEra)sbEra.textContent=ERA_INFO[S.era].te+' '+curEraNum(p);
+  const solRow=document.getElementById('sbSolarRow');
+  if(solRow){
+    if(S.showSolar){
+      solRow.style.display='';
+      const sd=SOLAR_NAMES[S.solarStyle];
+      const nm=sd.native?sd.native[p.solar.rashi]:sd.te[p.solar.rashi];
+      document.getElementById('sbSolar').textContent=nm+' ('+sd.en[p.solar.rashi]+')';
+    }else{
+      solRow.style.display='none';
+    }
+  }
 }
 
 // ============================================================
@@ -586,14 +794,14 @@ function wp(te,dev,ia){return{te:`<span class="w plc">${te}</span>`,dev:`<span c
 
 function buildSK(){
   const p=S.pc,l=S.ls,s=getSD();if(!p||!l)return;
-  const v=p.sv%60,ti=p.ti,ma=p.ma,na=p.na,wd_=p.wd,pk=p.pk==='s';
+  const v=p.sv%60,ti=p.ti,m=curMasa(p),ma=m.ma,na=p.na,wd_=p.wd,pk=p.pk==='s';
   const svow={
     pratah:w('ప్రాతః సంధ్యాముపాసిష్యే','प्रातः सन्ध्यामुपासिष्ये','prātaḥ sandhyāmupāsiṣyē'),
     madhya:w('మాధ్యాహ్నిక సంధ్యాముపాసిష్యే','माध्याह्निक सन्ध्यामुपासिष्ये','mādhyāhnika sandhyāmupāsiṣyē'),
     sayam:w('సాయం సంధ్యాముపాసిష్యే','सायं सन्ध्यामुपासिष्ये','sāyaṃ sandhyāmupāsiṣyē'),
   }[s];
 
-  const adhTe=p.adhika?'అధిక ':'',adhDev=p.adhika?'अधिक ':'',adhIa=p.adhika?'adhika ':'';
+  const adhTe=m.adhika?'అధిక ':'',adhDev=m.adhika?'अधिक ':'',adhIa=m.adhika?'adhika ':'';
   const words=[
     w('మమ','मम','mama'),w('ఉపాత్త','उपात्त','upātta'),w('సమస్త దురితక్షయ ద్వారా','समस्त दुरितक्षय द्वारा','samasta duritakṣaya dvārā'),
     w('శ్రీ పరమేశ్వర ముద్దిశ్య','श्री परमेश्वर मुद्दिश्य','śrī paramēśvara muddiśya'),w('శ్రీ పరమేశ్వర ప్రీత్యర్థం','श्री परमेश्वर प्रीत्यर्थं','śrī paramēśvara prītyarthaṃ'),
@@ -610,7 +818,7 @@ function buildSK(){
     w('శ్రీ','श्री','śrī'),
     wd(SAM_TE[v]+' నామ సంవత్సరే', SAM_DEV[v]+' नाम संवत्सरे', SAM_IAST[v]+' nāma saṃvatsarē'),
     wd(AYANA[p.ay].te, AYANA[p.ay].dev, AYANA[p.ay].ia),
-    wd(RITU[p.ri%6].te, RITU[p.ri%6].dev, RITU[p.ri%6].ia),
+    wd(RITU[Math.floor(ma/2)%6].te, RITU[Math.floor(ma/2)%6].dev, RITU[Math.floor(ma/2)%6].ia),
     wd(adhTe+M_SK_TE[ma], adhDev+M_SK_DEV[ma], adhIa+M_SK_IA[ma]),
     wd(pk?'శుక్ల పక్షే':'కృష్ణ పక్షే', pk?'शुक्ल पक्षे':'कृष्ण पक्षे', pk?'śukla pakṣē':'kṛṣṇa pakṣē'),
     wd(T_SK_TE[ti], T_SK_DEV[ti], T_SK_IA[ti]),
@@ -889,6 +1097,31 @@ function getGPS(){
 }
 
 function setSandhya(v){S.sandhya=v;S.manualSD=v!=='auto';updateAll();}
+function setEra(btn){
+  document.querySelectorAll('#eraPills .op').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  S.era=btn.dataset.v;savePrefs();updateAll();
+}
+function setMasaSys(btn){
+  document.querySelectorAll('#masaPills .op').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  S.masaSys=btn.dataset.v;savePrefs();updateAll();
+}
+function toggleSolar(){
+  S.showSolar=!S.showSolar;
+  document.getElementById('solarTog').classList.toggle('on',S.showSolar);
+  document.getElementById('solarStyleWrap').style.display=S.showSolar?'':'none';
+  savePrefs();updateAll();
+}
+function setSolarStyle(btn){
+  document.querySelectorAll('#solarStylePills1 .op, #solarStylePills2 .op').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  S.solarStyle=btn.dataset.v;savePrefs();updateAll();
+}
+function applyPanchangPrefUI(){
+  document.querySelectorAll('#eraPills .op').forEach(b=>b.classList.toggle('on',b.dataset.v===S.era));
+  document.querySelectorAll('#masaPills .op').forEach(b=>b.classList.toggle('on',b.dataset.v===S.masaSys));
+  document.querySelectorAll('#solarStylePills1 .op, #solarStylePills2 .op').forEach(b=>b.classList.toggle('on',b.dataset.v===S.solarStyle));
+  document.getElementById('solarTog').classList.toggle('on',S.showSolar);
+  document.getElementById('solarStyleWrap').style.display=S.showSolar?'':'none';
+}
 function setLang(btn){
   document.querySelectorAll('.lp').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
   const l=btn.dataset.l,body=document.body;
@@ -927,6 +1160,8 @@ function setupSpy(){
 
 window.addEventListener('DOMContentLoaded',()=>{
   renderAll();
+  loadPrefs();
+  applyPanchangPrefUI();
   const saved=localStorage.getItem('sandhya_loc');
   if(saved){const o=JSON.parse(saved);setLoc(o.lat,o.lon,o.city);}
   else setLoc(S.lat,S.lon,S.city);
