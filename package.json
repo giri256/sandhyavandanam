@@ -1,19 +1,24 @@
 {
-  "name": "app",
+  "name": "sandhyavandanam",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Smartha Krishna Yajurveda Sandhyavandanam guide with live Drik Panchangam and mantra audio.",
   "directories": {
     "test": "tests"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "playwright test"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/giri256/sandhyavandanam.git"
   },
-  "keywords": [],
+  "keywords": [
+    "sandhyavandanam",
+    "panchangam",
+    "telugu",
+    "sanskrit",
+    "iast"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
@@ -21,7 +26,7 @@
     "url": "https://github.com/giri256/sandhyavandanam/issues"
   },
   "homepage": "https://github.com/giri256/sandhyavandanam#readme",
-  "dependencies": {
+  "devDependencies": {
     "@playwright/test": "^1.60.0"
   }
 }

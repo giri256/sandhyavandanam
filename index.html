@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>సంధ్యావందనమ్ | Sandhyavandanam</title>
+<meta name="description" content="Smartha Krishna Yajurveda Sandhyavandanam guide with live Drik Panchangam, Sankalpa location calculator, Telugu/Devanagari/IAST scripts, and mantra audio.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0a04'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='40' fill='%23e8c56a'%3E%E0%A5%90%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Telugu:wght@300;400;600;700&family=Noto+Serif+Devanagari:wght@300;400;600;700&family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -22,6 +26,30 @@ html{scroll-behavior:smooth}
 body{background:var(--bg1);color:var(--txt1);font-family:'Crimson Pro',Georgia,serif;
   font-size:17px;min-height:100vh;overflow-x:hidden;
   background-image:radial-gradient(ellipse 80% 40% at 50% -10%,rgba(201,162,39,.06),transparent);}
+body.hc{
+  --bg1:#000;--bg2:#0a0a0a;--bg3:#141414;
+  --gold:#ffe066;--gold2:#fff2a8;--saffron:#ffaa44;--saffron2:#ffc266;--cream:#fff;
+  --txt1:#fff;--txt2:#f0e6c8;--txt3:#d8cba0;
+  --border:rgba(255,224,102,.5);--border2:rgba(255,224,102,.85);
+}
+.skip-link{position:fixed;left:8px;top:-60px;z-index:500;padding:10px 16px;
+  background:var(--gold2);color:#0d0a04;font-family:'Cinzel',serif;font-size:.82rem;
+  font-weight:700;border-radius:var(--r-sm);text-decoration:none;transition:top .15s}
+.skip-link:focus{top:8px;outline:3px solid #fff}
+.a11y-grp{display:flex;align-items:center;gap:3px}
+.a11y-btn{padding:4px 8px;font-family:'Cinzel',serif;font-size:.66rem;font-weight:600;
+  cursor:pointer;background:rgba(255,255,255,.04);color:var(--txt1);
+  border:1px solid var(--border);border-radius:var(--r-sm);transition:var(--t);white-space:nowrap}
+.a11y-btn:hover{background:var(--glow2);border-color:var(--border2);color:var(--gold2)}
+.a11y-btn.on{background:rgba(201,162,39,.22);border-color:var(--gold);color:var(--gold2)}
+.a11y-btn:focus-visible{box-shadow:0 0 0 2px var(--gold2);outline:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+@media(prefers-contrast:more){
+  :root{--txt1:#fff;--txt2:#f2e8c8;--txt3:#d9c898;--border:rgba(232,197,106,.5);--border2:rgba(232,197,106,.85)}
+}
 ::-webkit-scrollbar{width:4px}
 ::-webkit-scrollbar-track{background:var(--bg1)}
 ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px}
@@ -46,6 +74,9 @@ body{background:var(--bg1);color:var(--txt1);font-family:'Crimson Pro',Georgia,s
 /* badge & pills */
 .h-badge{padding:3px 10px;border-radius:99px;font-size:.75rem;border:1px solid var(--border2);
   background:var(--glow);font-family:'Noto Serif Telugu',serif;color:var(--gold2);white-space:nowrap}
+.h-clock{font-family:'Crimson Pro',Georgia,serif;font-variant-numeric:tabular-nums;font-size:.85rem;
+  color:var(--gold2);padding:3px 9px;border-radius:99px;border:1px solid var(--border);
+  background:rgba(0,0,0,.35);letter-spacing:.04em;white-space:nowrap}
 .h-badge.pratah{border-color:rgba(255,210,60,.4);background:rgba(255,210,60,.07);color:#f5d060}
 .h-badge.madhya{border-color:rgba(255,130,30,.4);background:rgba(255,130,30,.07);color:#f5a060}
 .h-badge.sayam{border-color:rgba(200,80,30,.4);background:rgba(200,80,30,.07);color:#f07050}
@@ -145,24 +176,34 @@ body{background:var(--bg1);color:var(--txt1);font-family:'Crimson Pro',Georgia,s
 .st{font-family:'Noto Serif Telugu',serif;font-size:1.05rem;font-weight:600;color:var(--gold2)}
 .se{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.1em;color:var(--txt3);margin-top:2px}
 
-/* REMINDERS */
+/* REMINDERS & INSTRUCTIONS */
 .rem{background:rgba(201,162,39,.07);border-left:3px solid var(--saffron);padding:8px 12px;
   margin-bottom:12px;border-radius:4px;font-family:'Noto Serif Telugu',serif;font-size:.82rem;
   color:var(--txt2);display:flex;align-items:center;gap:8px;}
+.instr{background:rgba(201,162,39,.05);border:1px solid var(--border);border-left:3px solid var(--gold);
+  border-radius:var(--r-sm);padding:8px 12px;margin-bottom:12px;}
+.il{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:3px;}
+.ite{font-family:'Noto Serif Telugu',serif;font-size:.84rem;color:var(--cream);line-height:1.5;}
+.ien{font-family:'Crimson Pro',Georgia,serif;font-size:.82rem;color:var(--txt2);font-style:italic;line-height:1.4;margin-top:2px;}
 
 /* AUDIO BTNS */
-.actrl{display:inline-flex;gap:6px;margin-bottom:8px;}
+.actrl{display:inline-flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;}
 .abtn{background:rgba(201,162,39,.12);border:1px solid rgba(201,162,39,.25);color:var(--gold2);
   padding:3px 10px;border-radius:99px;font-size:.7rem;cursor:pointer;display:flex;
-  align-items:center;gap:4px;font-family:'Cinzel',sans-serif;letter-spacing:0.04em;transition:var(--t)}
+  align-items:center;gap:4px;font-family:'Cinzel',serif;letter-spacing:0.04em;transition:var(--t)}
 .abtn:hover{background:rgba(201,162,39,.25);border-color:rgba(201,162,39,.5)}
+.abtn.playing{background:rgba(224,123,39,.28);border-color:var(--saffron2);color:var(--cream)}
+.aerr{font-size:.72rem;color:#f07050;margin-left:4px;align-self:center}
 
 .vt{display:flex;border:1px solid var(--border);border-radius:var(--r-sm);
   overflow:hidden;margin-bottom:10px}
-.vtb{flex:1;padding:5px;text-align:center;cursor:pointer;
+.vtb{flex:1;padding:5px;text-align:center;cursor:pointer;border:none;
   font-family:'Noto Serif Telugu',serif;font-size:.76rem;
   background:rgba(0,0,0,.15);color:var(--txt2);transition:var(--t);
-  border-right:1px solid var(--border)}
+  border-right:1px solid var(--border);outline:none}
+.vtb:focus-visible,.learn-tog:focus-visible,.lp:focus-visible,.op:focus-visible,.abtn:focus-visible,.hq-btn:focus-visible,.btn-s:focus-visible,.mb:focus-visible{
+  box-shadow:0 0 0 2px var(--gold2)}
 .vtb:last-child{border-right:none}
 .vtb.on{background:var(--glow);color:var(--gold);font-weight:600}
 .vp{display:none}.vp.on{display:block}
@@ -178,9 +219,9 @@ body{background:var(--bg1);color:var(--txt1);font-family:'Crimson Pro',Georgia,s
 .cl{font-family:'Cinzel',serif;font-size:.52rem;letter-spacing:.13em;
   text-transform:uppercase;color:var(--txt3);margin-bottom:5px}
 
-.mte{font-family:'Noto Serif Telugu',serif;font-size:.97rem;color:var(--cream);line-height:1.9}
-.mdev{font-family:'Noto Serif Devanagari',serif;font-size:.88rem;color:var(--txt2);line-height:1.9}
-.mia{font-family:'Crimson Pro',serif;font-style:italic;font-size:.83rem;
+.mte{font-family:'Noto Serif Telugu',serif;font-size:calc(.97rem * var(--fs,1));color:var(--cream);line-height:1.9}
+.mdev{font-family:'Noto Serif Devanagari',serif;font-size:calc(.88rem * var(--fs,1));color:var(--txt2);line-height:1.9}
+.mia{font-family:'Crimson Pro',serif;font-style:italic;font-size:calc(.83rem * var(--fs,1));
   color:var(--txt3);line-height:1.85;letter-spacing:.01em}
 
 body.lrn .mte .w,body.lrn .mdev .w,body.lrn .mia .w,
@@ -227,7 +268,8 @@ body.lrn .plc{background:rgba(224,123,39,.2)}
 @media(max-width:1050px){.h-quick{display:none}}
 @media(max-width:900px){
   #sidebar{display:none}
-  #main{padding:12px 12px 95px;max-width:100%}
+  #main{padding:14px 12px 48px;margin-top:58px;max-width:100%}
+  .sc{scroll-margin-top:128px}
   .m3{grid-template-columns:1fr !important}
   .mc2{border-right:none;border-top:1px solid rgba(255,255,255,.05)}
   .mc3{border-top:1px solid rgba(255,255,255,.05)}
@@ -235,51 +277,69 @@ body.lrn .plc{background:rgba(224,123,39,.2)}
   body.ltd .mc3,body.lti .mc2{display:none}
   .h-title small{display:none}
   .h-clock{display:none}
+  .abtn,.vtb,.hq-btn,.btn-s,.a11y-btn,.lp,.learn-tog{min-height:38px}
 }
 @media(max-width:480px){
+  #header{padding:0 8px;gap:6px}
+  .h-controls{overflow-x:auto;scrollbar-width:none;max-width:calc(100vw - 110px);-webkit-overflow-scrolling:touch}
+  .h-controls::-webkit-scrollbar{display:none}
   .pc-grid{grid-template-columns:repeat(2,1fr)}
   .sc{padding:12px;border-radius:var(--r-md)}
-  .lp{padding:3px 7px;font-size:.56rem}
+  .lp{padding:4px 8px;font-size:.6rem}
   .learn-tog span{display:none}
 }
-#mobnav{display:none;position:fixed;bottom:0;left:0;right:0;
-  background:rgba(13,10,4,.97);border-top:1px solid var(--border);
-  padding:6px 9px;z-index:100;backdrop-filter:blur(20px);gap:5px;overflow-x:auto}
+/* Horizontal (sideways-scrolling) top navigation bar for mobile */
+#mobnav{display:none;position:fixed;top:60px;left:0;right:0;
+  background:rgba(13,10,4,.98);border-bottom:1px solid var(--border2);
+  padding:8px 10px;z-index:180;backdrop-filter:blur(20px);
+  flex-direction:row;flex-wrap:nowrap;align-items:center;gap:8px;
+  overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+  scroll-snap-type:x proximity;scrollbar-width:thin}
+#mobnav::-webkit-scrollbar{height:3px}
+#mobnav::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px}
 @media(max-width:900px){#mobnav{display:flex}}
-.mb{flex-shrink:0;padding:4px 10px;border-radius:99px;border:1px solid var(--border);
-  background:transparent;color:var(--txt2);font-family:'Noto Serif Telugu',serif;
-  font-size:.72rem;cursor:pointer;white-space:nowrap;transition:var(--t)}
-.mb.on{background:var(--glow2);border-color:var(--border2);color:var(--gold)}
+.mb{flex-shrink:0;min-height:40px;padding:8px 14px;border-radius:99px;border:1px solid var(--border);
+  background:rgba(255,255,255,.04);color:var(--txt1);font-family:'Noto Serif Telugu',serif;
+  font-size:.82rem;cursor:pointer;white-space:nowrap;transition:var(--t);
+  scroll-snap-align:center;display:inline-flex;align-items:center;gap:5px}
+.mb:hover{background:var(--glow);border-color:var(--border2)}
+.mb.on{background:rgba(201,162,39,.24);border-color:var(--gold);color:var(--gold2);font-weight:600}
 
 .view-badge{margin-top:auto;text-align:center;padding:10px;opacity:0.8;}
 .view-badge img{max-width:100%;height:auto;border-radius:4px;}
 </style>
 </head>
 <body class="la lrn">
+<a href="#main" class="skip-link">Skip to main content</a>
 
-<header id="header">
+<header id="header" role="banner">
   <div class="h-brand">
-    <div class="h-om">🕉</div>
+    <div class="h-om" aria-hidden="true">🕉</div>
     <div class="h-title">సంధ్యావందనమ్<small>Smartha · Krishna Yajurveda</small></div>
   </div>
   <div class="h-quick">
-    <button class="hq-btn" onclick="goStep('sankalpa')">సంకల్పం</button>
-    <button class="hq-btn" onclick="goStep('su')">సూర్యోపస్థానం</button>
+    <button type="button" class="hq-btn" onclick="goStep('sankalpa')">సంకల్పం</button>
+    <button type="button" class="hq-btn" onclick="goStep('su')">సూర్యోపస్థానం</button>
   </div>
   <div class="h-controls">
-    <div class="lang-pills">
-      <button class="lp on" data-l="la" onclick="setLang(this)">All 3</button>
-      <button class="lp" data-l="lt" onclick="setLang(this)">తెలుగు</button>
-      <button class="lp" data-l="ld" onclick="setLang(this)">देव</button>
-      <button class="lp" data-l="li" onclick="setLang(this)">IAST</button>
-      <button class="lp" data-l="ltd" onclick="setLang(this)">TE+देव</button>
-      <button class="lp" data-l="lti" onclick="setLang(this)">TE+IAST</button>
+    <div class="lang-pills" role="group" aria-label="Script display mode">
+      <button type="button" class="lp on" data-l="la" onclick="setLang(this)">All 3</button>
+      <button type="button" class="lp" data-l="lt" onclick="setLang(this)">తెలుగు</button>
+      <button type="button" class="lp" data-l="ld" onclick="setLang(this)">देव</button>
+      <button type="button" class="lp" data-l="li" onclick="setLang(this)">IAST</button>
+      <button type="button" class="lp" data-l="ltd" onclick="setLang(this)">TE+देव</button>
+      <button type="button" class="lp" data-l="lti" onclick="setLang(this)">TE+IAST</button>
     </div>
-    <div class="learn-tog on" id="ltog" onclick="togLearn()">
-      <div class="tog-dot"></div><span>Learn</span>
+    <div class="a11y-grp" role="group" aria-label="Accessibility controls">
+      <button type="button" class="a11y-btn" aria-label="Decrease text size" onclick="adjFont(-0.1)">A−</button>
+      <button type="button" class="a11y-btn" aria-label="Increase text size" onclick="adjFont(0.1)">A+</button>
+      <button type="button" class="a11y-btn" id="hcTog" aria-label="Toggle high contrast" aria-pressed="false" onclick="togHC()">HC</button>
     </div>
-    <div id="hBadge" class="h-badge">—</div>
-    <div id="hClock" class="h-clock">—</div>
+    <button type="button" class="learn-tog on" id="ltog" aria-label="Toggle word-by-word learning mode" aria-pressed="true" onclick="togLearn()">
+      <div class="tog-dot" aria-hidden="true"></div><span>Learn</span>
+    </button>
+    <div id="hBadge" class="h-badge" aria-live="polite">—</div>
+    <div id="hClock" class="h-clock" aria-label="Current local time">—</div>
   </div>
 </header>
 
@@ -288,7 +348,7 @@ body.lrn .plc{background:rgba(224,123,39,.2)}
   <span class="sb-lbl">📍 Location</span>
   <div class="sb-sec">
     <div class="loc-wrap">
-      <input type="text" id="citySearch" placeholder="నగరం వెతకండి… City…" autocomplete="off">
+      <input type="text" id="citySearch" aria-label="Search city" placeholder="నగరం వెతకండి… City…" autocomplete="off">
       <div id="cityDrop"></div>
     </div>
     <button class="btn-s" onclick="getGPS()">⊕ Use My GPS Location</button>
@@ -296,7 +356,7 @@ body.lrn .plc{background:rgba(224,123,39,.2)}
   </div>
   <span class="sb-lbl">🌅 Sandhya</span>
   <div class="sb-sec">
-    <select class="ss" id="sandhyaSel" onchange="setSandhya(this.value)">
+    <select class="ss" id="sandhyaSel" aria-label="Select Sandhya time" onchange="setSandhya(this.value)">
       <option value="auto">⟳ Auto (by time)</option>
       <option value="pratah">🌄 ప్రాతః (Morning)</option>
       <option value="madhya">☀️ మాధ్యాహ్నిక (Midday)</option>
@@ -320,9 +380,9 @@ body.lrn .plc{background:rgba(224,123,39,.2)}
         <button class="op" data-v="purnimanta" onclick="setMasaSys(this)">పూర్ణిమాంత</button>
       </div>
     </div>
-    <div class="learn-tog" id="solarTog" onclick="toggleSolar()" style="width:100%;box-sizing:border-box">
+    <button type="button" class="learn-tog" id="solarTog" aria-pressed="false" onclick="toggleSolar()" style="width:100%;box-sizing:border-box">
       <div class="tog-dot"></div><span>సౌరమానం · Solar Calendar</span>
-    </div>
+    </button>
     <div id="solarStyleWrap" style="display:none;margin-top:8px">
       <div style="font-size:.6rem;color:var(--txt3);font-family:'Cinzel',serif;letter-spacing:.06em;margin-bottom:4px">REGIONAL STYLE</div>
       <div class="opt-pills" id="solarStylePills1" style="margin-bottom:4px">
@@ -349,11 +409,7 @@ body.lrn .plc{background:rgba(224,123,39,.2)}
     <div class="pr" id="sbSolarRow" style="display:none"><span class="pk">Souramana</span><span class="pv" id="sbSolar">—</span></div>
   </div>
   <span class="sb-lbl">📖 Navigate</span>
-  <nav id="stepNav"></nav>
-  
-  <div class="view-badge">
-    <img src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fgithub.io%2Fsandhyavandanam&count_bg=%23C9A227&title_bg=%2313100A&icon=&icon_color=%23E7E7E7&title=Views&edge_flat=true" alt="Views"/>
-  </div>
+  <nav id="stepNav" aria-label="Sandhyavandanam steps"></nav>
 </aside>
 
 <main id="main">
@@ -416,14 +472,39 @@ function sunLon(jd){
 }
 function moonLon(jd){
   const T=(jd-2451545)/36525;
-  const L1=mod360(218.3164477+481267.88123421*T), D=mod360(297.8501921+445267.1114034*T)*D2R;
-  const M=mod360(357.5291092+35999.0502909*T)*D2R, Mp=mod360(134.9633964+477198.8675055*T)*D2R;
-  const F=mod360(93.2720950+483202.0175233*T)*D2R;
+  const T2=T*T, T3=T2*T;
+  const L1=mod360(218.3164477+481267.88123421*T-0.0015786*T2+T3/538841);
+  const D=mod360(297.8501921+445267.1114034*T-0.0018819*T2+T3/545868)*D2R;
+  const M=mod360(357.5291092+35999.0502909*T-0.0001536*T2+T3/24490000)*D2R;
+  const Mp=mod360(134.9633964+477198.8675055*T+0.0087414*T2+T3/69699)*D2R;
+  const F=mod360(93.2720950+483202.0175233*T-0.0036539*T2-T3/3526000)*D2R;
   const c=6.288774*Math.sin(Mp)+1.274027*Math.sin(2*D-Mp)+0.658314*Math.sin(2*D)+0.213618*Math.sin(2*Mp)
     -0.185116*Math.sin(M)-0.114332*Math.sin(2*F)+0.058793*Math.sin(2*D-2*Mp)+0.057066*Math.sin(2*D-M-Mp)
     +0.053322*Math.sin(2*D+Mp)+0.045758*Math.sin(2*D-M)-0.040923*Math.sin(M-Mp)-0.034720*Math.sin(D)
     -0.030383*Math.sin(M+Mp)+0.015327*Math.sin(2*D-2*F)-0.012528*Math.sin(Mp+2*F)+0.010980*Math.sin(Mp-2*F);
   return mod360(L1+c-ayanamsha(jd));
+}
+// ---- Approximate local sunrise (NOAA equation-of-time / declination formula)
+// Used so Panchanga angas (tithi, nakshatra, vasara) are evaluated at local
+// sunrise (Udaya) rather than arbitrary clock time. Falls back to 06:00 at
+// polar latitudes during polar day/night. ----
+function approxSunriseHour(year,month,day,lat,lon,tzOffsetHours){
+  const jd0=jdFromDate(year,month,day,12-tzOffsetHours);
+  const n=jd0-2451545.0;
+  const L=mod360(280.460+0.9856474*n);
+  const g=mod360(357.528+0.9856003*n)*D2R;
+  const lambda=(L+1.915*Math.sin(g)+0.020*Math.sin(2*g))*D2R;
+  const eps=(23.439-0.0000004*n)*D2R;
+  const sinDec=Math.sin(eps)*Math.sin(lambda);
+  const cosDec=Math.sqrt(Math.max(0,1-sinDec*sinDec));
+  const cosH=(Math.cos(90.833*D2R)-Math.sin(lat*D2R)*sinDec)/(Math.cos(lat*D2R)*cosDec);
+  if(cosH>1||cosH<-1)return 6.0;
+  const H=Math.acos(cosH)/D2R; // degrees from solar noon
+  const ra=Math.atan2(Math.cos(eps)*Math.sin(lambda),Math.cos(lambda))/D2R;
+  const eotMin=4*((L-mod360(ra)+540)%360-180);
+  const solarNoonMin=720-4*lon-eotMin+tzOffsetHours*60;
+  const srHours=(solarNoonMin-4*H)/60;
+  return((srHours%24)+24)%24;
 }
 function getTithi(jd){const d=mod360(moonLon(jd)-sunLon(jd));const t=Math.floor(d/12)+1;return t>30?1:t;}
 function getNakshatra(jd){return Math.floor(moonLon(jd)/(360/27))+1;}
@@ -482,15 +563,20 @@ function computePurnimantaMasa(ti,amanta){
 }
 
 // ---- Elapsed-year era count (Kali / Shaka / Vikrama), tied to the actual
-// astronomical Chaitra-masa boundary rather than a fixed calendar cutoff
-// (the old code incremented Shaka on a hardcoded "March 19", which is wrong
-// in years where Ugadi/Chaitra falls later). ----
-const KALI_EPOCH_JD=588465.5; // JD of the Kali Yuga epoch (mean sunrise, Ujjain, 3102 BCE)
-function elapsedYears(jd,maasaNum){
-  const siderealYear=365.25636;
-  const ahar=jd-KALI_EPOCH_JD;
-  const kali=Math.floor((ahar+(4-maasaNum)*30)/siderealYear);
-  const saka=kali-3179;
+// astronomical Chaitra Shukla Pratipada (Ugadi) new-moon boundary rather than
+// a fixed calendar cutoff or linear approximation. ----
+function chaitraNewMoonJD(gregYear){
+  const meena=findSankranti(jdFromDate(gregYear,3,14,0),330);
+  if(meena===null)return jdFromDate(gregYear,3,22,0);
+  const d=mod360(moonLon(meena)-sunLon(meena));
+  let nm=meena+(360-d)/12.190749;
+  for(let i=0;i<6;i++){let err=mod360(moonLon(nm)-sunLon(nm));if(err>180)err-=360;nm-=err/12.190749;}
+  return nm;
+}
+function elapsedYears(jd,gregYear){
+  const ugadiJD=chaitraNewMoonJD(gregYear);
+  const saka=(jd>=ugadiJD)?gregYear-78:gregYear-79;
+  const kali=saka+3179;
   const vikrama=saka+135;
   return{kali,saka,vikrama};
 }
@@ -625,8 +711,11 @@ const CITIES=[
 // ============================================================
 const S={lat:17.385,lon:78.487,city:'Hyderabad',sandhya:'auto',pc:null,ls:null,
   manualSD:false,learning:true,lang:'la',_lastSD:null,
-  era:'shaka',masaSys:'amanta',showSolar:false,solarStyle:'sanskrit'};
+  era:'shaka',masaSys:'amanta',showSolar:false,solarStyle:'sanskrit',fontScale:1,hc:false};
 
+function escapeHtml(str){
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
 function loadPrefs(){
   try{
     const raw=localStorage.getItem('sandhya_panchang_prefs');
@@ -636,12 +725,20 @@ function loadPrefs(){
       if(p.masaSys)S.masaSys=p.masaSys;
       if(typeof p.showSolar==='boolean')S.showSolar=p.showSolar;
       if(p.solarStyle)S.solarStyle=p.solarStyle;
+      if(p.lang)S.lang=p.lang;
+      if(p.sandhya){S.sandhya=p.sandhya;S.manualSD=p.sandhya!=='auto';}
+      if(typeof p.learning==='boolean')S.learning=p.learning;
+      if(typeof p.fontScale==='number'&&p.fontScale>=0.8&&p.fontScale<=1.6)S.fontScale=p.fontScale;
+      if(typeof p.hc==='boolean')S.hc=p.hc;
     }
   }catch(e){}
 }
 function savePrefs(){
   try{
-    localStorage.setItem('sandhya_panchang_prefs',JSON.stringify({era:S.era,masaSys:S.masaSys,showSolar:S.showSolar,solarStyle:S.solarStyle}));
+    localStorage.setItem('sandhya_panchang_prefs',JSON.stringify({
+      era:S.era,masaSys:S.masaSys,showSolar:S.showSolar,solarStyle:S.solarStyle,
+      lang:S.lang,sandhya:S.sandhya,learning:S.learning,fontScale:S.fontScale,hc:S.hc
+    }));
   }catch(e){}
 }
 // Returns whichever masa (amanta/purnimanta) is currently selected for display.
@@ -651,24 +748,23 @@ function curEraNum(p){return S.era==='shaka'?p.saka:S.era==='vikram'?p.vikrama:p
 function computePC(){
   const now=new Date();
   const tz=-now.getTimezoneOffset()/60;
-  const h=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
-  const jd=jdFromDate(now.getFullYear(),now.getMonth()+1,now.getDate(),h-tz);
+  const gy=now.getFullYear(),gm=now.getMonth()+1,gd=now.getDate();
+  const srH=approxSunriseHour(gy,gm,gd,S.lat,S.lon,tz);
+  const jd=jdFromDate(gy,gm,gd,srH-tz);
   const ti=getTithi(jd)-1,na=getNakshatra(jd)-1,wd=getWeekday(jd);
   const ay=getAyana(jd);
   const pk=ti<15?'s':'k';
 
   const amanta=computeAmantaMasa(jd);
   const purnimanta=computePurnimantaMasa(ti,amanta);
-  const maasaNum=amanta.ma+1; // 1=Chaitra; elapsed-year reckoning is always anchored to Amanta Chaitra
-  const{kali,saka,vikrama}=elapsedYears(jd,maasaNum);
+  const{kali,saka,vikrama}=elapsedYears(jd,gy);
   const sv=getSamvatsara(saka);
 
   const solar=computeSouramana(jd);
-  const gy=now.getFullYear();
   const bengali=bengaliYear(jd,gy);
   const kollam=kollamYear(jd,gy);
 
-  return{ti,na,wd,ay,sv,pk,jd,date:now,amanta,purnimanta,kali,saka,vikrama,solar,bengali,kollam};
+  return{ti,na,wd,ay,sv,pk,jd,date:now,srH,amanta,purnimanta,kali,saka,vikrama,solar,bengali,kollam};
 }
 function getSD(){
   if(S.sandhya!=='auto')return S.sandhya;
@@ -676,9 +772,10 @@ function getSD(){
   return h<11?'pratah':h<16?'madhya':'sayam';
 }
 
-function updateAll(){
+function updateAll(doSyncTabs=false){
   S.pc=computePC();S.ls=calcLS(S.lat,S.lon,S.city);
-  updateClock();updateBadge();updatePC();updateSB();updateLocDisp();buildSK();syncTabs();
+  updateClock();updateBadge();updatePC();updateSB();updateLocDisp();buildSK();
+  if(doSyncTabs)syncTabs();
 }
 function updateClock(){
   const n=new Date(), el=document.getElementById('hClock');
@@ -692,7 +789,7 @@ function updateBadge(){
 function updateLocDisp(){
   const el=document.getElementById('locDisp');if(!el||!S.ls)return;
   const l=S.ls;
-  el.innerHTML=`<strong>${S.city}</strong><br><span style="color:var(--saffron2);font-size:.72rem">${l.t.te} ${l.d.te}</span><br><span style="color:var(--txt3);font-size:.68rem">${l.r1.te}–${l.r2.te} మధ్యే</span>`;
+  el.innerHTML=`<strong>${escapeHtml(S.city)}</strong><br><span style="color:var(--saffron2);font-size:.72rem">${l.t.te} ${l.d.te}</span><br><span style="color:var(--txt3);font-size:.68rem">${l.r1.te}–${l.r2.te} మధ్యే</span>`;
 }
 function updatePC(){
   const p=S.pc;if(!p)return;
@@ -709,10 +806,10 @@ function updatePC(){
   document.getElementById('pcVE').textContent=V_EN[p.wd];
   document.getElementById('pcN').textContent=N_TE[p.na];
   document.getElementById('pcNE').textContent=N_EN[p.na];
-  document.getElementById('pcM').textContent=adhTe+M_TE[m.ma]+(pk?' శుక్ల':', కృష్ణ')+' పక్షే';
+  document.getElementById('pcM').textContent=adhTe+M_TE[m.ma]+(pk?' శుక్ల':' కృష్ణ')+' పక్షే';
   document.getElementById('pcME').textContent=adhEn+M_EN[m.ma]+(pk?' Shukla':' Krishna');
   document.getElementById('pcS').textContent=SAM_TE[p.sv%60];
-  document.getElementById('pcAR').textContent=AYANA[p.ay].te+' · '+RITU[Math.floor(m.ma/2)%6].te;
+  document.getElementById('pcAR').textContent=AYANA[p.ay].te+' · '+RITU[Math.floor(p.amanta.ma/2)%6].te;
   const eraEl=document.getElementById('pcEra');
   if(eraEl)eraEl.textContent=ERA_INFO[S.era].te+' '+curEraNum(p);
   const eraElE=document.getElementById('pcEraE');
@@ -740,7 +837,7 @@ function updateSB(){
   const m=curMasa(p);
   document.getElementById('sbSam').textContent=SAM_TE[p.sv%60];
   document.getElementById('sbAya').textContent=AYANA[p.ay].te;
-  document.getElementById('sbRit').textContent=RITU[Math.floor(m.ma/2)%6].te;
+  document.getElementById('sbRit').textContent=RITU[Math.floor(p.amanta.ma/2)%6].te;
   document.getElementById('sbMas').textContent=(m.adhika?'అధిక ':'')+M_TE[m.ma];
   document.getElementById('sbPak').textContent=p.pk==='s'?'శుక్ల పక్షే':'కృష్ణ పక్షే';
   document.getElementById('sbTit').textContent=T_TE[p.ti];
@@ -764,25 +861,41 @@ function updateSB(){
 // ============================================================
 // AUDIO MANAGER
 // ============================================================
-let curAud=null;
+let curAud=null, curAudUrl=null;
+function syncAudBtns(url,playing,errMsg){
+  document.querySelectorAll('.abtn[data-aud]').forEach(b=>{
+    const isThis=b.dataset.aud===url;
+    b.classList.toggle('playing',isThis&&playing);
+    b.textContent=(isThis&&playing)?'⏸ Pause':'🔊 Play';
+    const errEl=b.parentElement&&b.parentElement.querySelector('.aerr');
+    if(errEl){errEl.textContent=(isThis&&errMsg)?errMsg:'';errEl.style.display=(isThis&&errMsg)?'inline':'none';}
+  });
+}
 function playA(url){
   if(!url)return;
-  if(curAud && curAud.src.includes(url)){
-    if(curAud.paused)curAud.play();else curAud.pause();
-  }else{
-    if(curAud)curAud.pause();
-    curAud=new Audio(url);
-    curAud.play();
+  if(curAud&&curAudUrl===url){
+    if(curAud.paused){
+      curAud.play().then(()=>syncAudBtns(url,true,'')).catch(()=>syncAudBtns(url,false,'Audio failed to play'));
+    }else{
+      curAud.pause();syncAudBtns(url,false,'');
+    }
+    return;
   }
+  if(curAud){curAud.pause();syncAudBtns(curAudUrl,false,'');}
+  curAudUrl=url;
+  curAud=new Audio(url);
+  curAud.addEventListener('ended',()=>{if(curAudUrl===url)syncAudBtns(url,false,'');});
+  curAud.addEventListener('error',()=>{if(curAudUrl===url)syncAudBtns(url,false,'Audio unavailable');});
+  curAud.play().then(()=>syncAudBtns(url,true,'')).catch(()=>syncAudBtns(url,false,'Audio failed to play'));
 }
 function backA(url){
-  if(curAud && curAud.src.includes(url)){
-    curAud.currentTime=Math.max(0, curAud.currentTime-5);
+  if(curAud&&curAudUrl===url){
+    curAud.currentTime=Math.max(0,curAud.currentTime-5);
   }
 }
 function audBtn(f){
   if(!f)return'';
-  return `<div class="actrl"><button class="abtn" onclick="playA('${f}')">🔊 Play</button><button class="abtn" onclick="backA('${f}')">↺ Back 5s</button></div>`;
+  return `<div class="actrl"><button type="button" class="abtn" data-aud="${f}" onclick="playA('${f}')">🔊 Play</button><button type="button" class="abtn" onclick="backA('${f}')">↺ Back 5s</button><span class="aerr" style="display:none"></span></div>`;
 }
 
 // ============================================================
@@ -796,9 +909,9 @@ function buildSK(){
   const p=S.pc,l=S.ls,s=getSD();if(!p||!l)return;
   const v=p.sv%60,ti=p.ti,m=curMasa(p),ma=m.ma,na=p.na,wd_=p.wd,pk=p.pk==='s';
   const svow={
-    pratah:w('ప్రాతః సంధ్యాముపాసిష్యే','प्रातः सन्ध्यामुपासिष्ये','prātaḥ sandhyāmupāsiṣyē'),
-    madhya:w('మాధ్యాహ్నిక సంధ్యాముపాసిష్యే','माध्याह्निक सन्ध्यामुपासिष्ये','mādhyāhnika sandhyāmupāsiṣyē'),
-    sayam:w('సాయం సంధ్యాముపాసిష్యే','सायं सन्ध्यामुपासिष्ये','sāyaṃ sandhyāmupāsiṣyē'),
+    pratah:['ప్రాతః సంధ్యాముపాసిష్యే','प्रातः सन्ध्यामुपासिष्ये','prātaḥ sandhyāmupāsiṣyē'],
+    madhya:['మాధ్యాహ్నిక సంధ్యాముపాసిష్యే','माध्याह्निक सन्ध्यामुपासिष्ये','mādhyāhnika sandhyāmupāsiṣyē'],
+    sayam:['సాయం సంధ్యాముపాసిష్యే','सायं सन्ध्यामुपासिष्ये','sāyaṃ sandhyāmupāsiṣyē'],
   }[s];
 
   const adhTe=m.adhika?'అధిక ':'',adhDev=m.adhika?'अधिक ':'',adhIa=m.adhika?'adhika ':'';
@@ -818,7 +931,7 @@ function buildSK(){
     w('శ్రీ','श्री','śrī'),
     wd(SAM_TE[v]+' నామ సంవత్సరే', SAM_DEV[v]+' नाम संवत्सरे', SAM_IAST[v]+' nāma saṃvatsarē'),
     wd(AYANA[p.ay].te, AYANA[p.ay].dev, AYANA[p.ay].ia),
-    wd(RITU[Math.floor(ma/2)%6].te, RITU[Math.floor(ma/2)%6].dev, RITU[Math.floor(ma/2)%6].ia),
+    wd(RITU[Math.floor(p.amanta.ma/2)%6].te, RITU[Math.floor(p.amanta.ma/2)%6].dev, RITU[Math.floor(p.amanta.ma/2)%6].ia),
     wd(adhTe+M_SK_TE[ma], adhDev+M_SK_DEV[ma], adhIa+M_SK_IA[ma]),
     wd(pk?'శుక్ల పక్షే':'కృష్ణ పక్షే', pk?'शुक्ल पक्षे':'कृष्ण पक्षे', pk?'śukla pakṣē':'kṛṣṇa pakṣē'),
     wd(T_SK_TE[ti], T_SK_DEV[ti], T_SK_IA[ti]),
@@ -829,7 +942,7 @@ function buildSK(){
     w('శుభ తిథౌ','शुभ तिथौ','śubha tithau'),
     wp('శ్రీమాన్ [గోత్రః] [శర్మ] నామధేయః','श्रीमान् [गोत्रः] [शर्मा] नामधेयः','śrīmān [gōtraḥ] [śarmā] nāmadhēyaḥ'),
     w('శ్రీ పరమేశ్వర ప్రీత్యర్థం','श्री परमेश्वर प्रीत्यर्थं','śrī paramēśvara prītyarthaṃ'),
-    wd(svow.te.replace(/<[^>]+>/g,''),svow.dev.replace(/<[^>]+>/g,''),svow.ia.replace(/<[^>]+>/g,'')),
+    wd(svow[0],svow[1],svow[2]),
   ];
 
   const te=words.map(x=>x.te).join(' ')+' ॥', dev=words.map(x=>x.dev).join(' ')+' ॥', ia=words.map(x=>x.ia).join(' ')+' ॥';
@@ -857,7 +970,7 @@ const STEPS=[
  blocks:[{rows:[r('ఓం మహాగణాధిపతయే నమః','ॐ महागणाधिपतये नमः','Om mahāgaṇādhipatayē namaḥ'),r('శ్రీ గురుభ్యో నమః','श्री गुरुभ्यो नमः','śrī gurubhyō namaḥ'),r('హరిః ఓం','हरिः ॐ','hariḥ ōm')]}]},
 {id:'pavitra',n:2,te:'శుచిః',en:'Purification (Pavitra Mantra)',
  blocks:[
-  {rows:[r('ఓం అపవిత్రః','ॐ अपवित्रः','Om apavitraḥ'),r('పవిత్రోవా','पवित्रोवा','pavitrōvā'),r('సర్వావస్థాం','सर्वावस्थां','sarvāvasthāṃ'),r('గతోపివా','गतोपिवा','gatōpivā'),r('యస్మరేత్','यस्मरेत्','yasmārēt'),r('పుండరీకాక్షం','पुण्डरीकाक्षं','puṇḍarīkākṣaṃ'),r('సబాహ్యా','सबाह्या','sabāhyā'),r('అభ్యంతరశ్శుచిః','अभ्यन्तरश्शुचिः','abhyantaraśśuciḥ')]},
+  {rows:[r('ఓం అపవిత్రః','ॐ अपवित्रः','Om apavitraḥ'),r('పవిత్రోవా','पवित्रोवा','pavitrōvā'),r('సర్వావస్థాం','सर्वावस्थां','sarvāvasthāṃ'),r('గతోపివా','गतोपिवा','gatōpivā'),r('యస్మరేత్','यस्मरेत्','yasmarēt'),r('పుండరీకాక్షం','पुण्डरीकाक्षं','puṇḍarīkākṣaṃ'),r('సబాహ్యా','सबाह्या','sabāhyā'),r('అభ్యంతరశ్శుచిః','अभ्यन्तरश्शुचिः','abhyantaraśśuciḥ')]},
   {note:'(Sprinkle water on head 3 times)',rows:[r('పుండరీకాక్ష పుండరీకాక్ష పుండరీకాక్షాయ నమః','पुण्डरीकाक्ष पुण्डरीकाक्ष पुण्डरीकाक्षाय नमः','puṇḍarīkākṣa puṇḍarīkākṣa puṇḍarīkākṣāya namaḥ')]}
  ]},
 {id:'achamanam',n:3,te:'పురాణ ఆచమనం',en:'24 Keshavadi Namas & Smrutyachamanam',aud:'srutyachamanam.mp3',
@@ -869,11 +982,11 @@ const STEPS=[
  ]},
 {id:'bhuta',n:4,te:'భూతోచ్ఛాటనము',en:'Bhuta Uchatana',
  instr:{te:'అక్షింతలు చేతిలో ఉంచుకొని మంత్రం చెప్పి వెనక్కి విసరాలి',en:'Hold akshatas, recite mantra and throw them backwards'},
- blocks:[{rows:[r('ఉత్తిష్ఠంతు','उत्तिष्ठन्तु','uttiṣṭhantu'),r('భూత పిశాచాః','भूत पिशाचाः','bhūta piśācāḥ'),r('యేతే భూమి','येते भूमि','yētē bhūmi'),r('భారకాః','भारकाः','bhārakāḥ'),r('ఏతేషామవిరోధేన','एतेषामविरोधेन','ētēṣāmavirōdhēna'),r('బ్రహ్మకర్మ','ब्रह्मकर्म','brahmakarmā'),r('సమారభే','समारभे','samārabhē')]}
+ blocks:[{rows:[r('ఉత్తిష్ఠంతు','उत्तिष्ठन्तु','uttiṣṭhantu'),r('భూత పిశాచాః','भूत पिशाचाः','bhūta piśācāḥ'),r('యేతే భూమి','येते भूमि','yētē bhūmi'),r('భారకాః','भारकाः','bhārakāḥ'),r('ఏతేషామవిరోధేన','एतेषामविरोधेन','ētēṣāmavirōdhēna'),r('బ్రహ్మకర్మ','ब्रह्मकर्म','brahmakarma'),r('సమారభే','समारभे','samārabhē')]}
  ]},
 {id:'pranayamam',n:5,te:'ప్రాణాయామము',en:'Pranayamam',
  instr:{te:'కుడి చేతితో ముక్కు పట్టుకొని మంత్రం పఠించాలి',en:'Hold nose with right hand and recite.'},
- blocks:[{rows:[r('ఓం భూః','ॐ भूः','Om bhūḥ'),r('ఓం భువః','ॐ भुवः','Om bhuvaḥ'),r('ఓగ్ం సువః','ओगं सुवः','oguṃ suvaḥ'),r('ఓం మహః','ॐ महः','Om mahaḥ'),r('ఓం జనః','ॐ जनः','Om janaḥ'),r('ఓం తపః','ॐ तपः','Om tapaḥ'),r('ఓగ్ం సత్యమ్','ओगं सत्यम्','oguṃ satyam'),r('ఓం తత్సవితుర్వరేణ్యం','ॐ तत्सवितुर्वरेण्यं','Om tatsaviturvarēṇyaṃ'),r('భర్గో దేవస్య ధీమహి','भर्गो देवस्य धीमहि','bhargō dēvasya dhīmahi'),r('ధియో యో నః ప్రచోదయాత్','धियो यो नः प्रचोदयात्','dhiyō yō naḥ pracōdayāt'),r('ఓమాపో','ओमापो','Omāpō'),r('జ్యోతీ రసోమృతం','ज्योती रसोऽमृतं','jyōtī rasōmṛtaṃ'),r('బ్రహ్మ భూర్భువస్సువరోమ్','ब्रह्म भूर्भुवस्सुवरोम्','brahmā bhūrbhuvassuvarōm')]}]},
+ blocks:[{rows:[r('ఓం భూః','ॐ भूः','Om bhūḥ'),r('ఓం భువః','ॐ भुवः','Om bhuvaḥ'),r('ఓగ్ం సువః','ओगं सुवः','oguṃ suvaḥ'),r('ఓం మహః','ॐ महः','Om mahaḥ'),r('ఓం జనః','ॐ जनः','Om janaḥ'),r('ఓం తపః','ॐ तपः','Om tapaḥ'),r('ఓగ్ం సత్యమ్','ओगं सत्यम्','oguṃ satyam'),r('ఓం తత్సవితుర్వరేణ్యం','ॐ तत्सवितुर्वरेण्यं','Om tatsaviturvarēṇyaṃ'),r('భర్గో దేవస్య ధీమహి','भर्गो देवस्य धीमहि','bhargō dēvasya dhīmahi'),r('ధియో యో నః ప్రచోదయాత్','धियो यो नः प्रचोदयात्','dhiyō yō naḥ pracōdayāt'),r('ఓమాపో','ओमापो','Omāpō'),r('జ్యోతీ రసోమృతం','ज्योती रसोऽमृतं','jyōtī rasōmṛtaṃ'),r('బ్రహ్మ భూర్భువస్సువరోమ్','ब्रह्म भूर्भुवस्सुवरोम्','brahma bhūrbhuvassuvarōm')]}]},
 {id:'sankalpa',n:6,te:'సంకల్పం',en:'Sankalpam',special:'sankalpa',
  instr:{te:'చేతులు మోకాళ్లపై ఉంచుకొని మంత్రం చెప్పాలి.',en:'Rest hands on knees. Location data auto-computed.'}},
 {id:'marjana',n:7,te:'మార్జనము (ఆపోహిష్ఠా)',en:'Marjanam (Apohishta)',aud:'apo_hista_marjana_mantram.mp3',
@@ -885,9 +998,9 @@ const STEPS=[
 {id:'punarmarj',n:9,te:'పునః మార్జనము',en:'Punah Marjanam',rem:['a'],
  instr:{te:'ఈ మూడు మంత్రాలతో శిరస్సుపై నీళ్లు జల్లుకోవాలి',en:'Sprinkle water on head with these 3 mantras'},
  blocks:[
-  {note:'దధిక్రావుణ్ణో (Dadhikravunno)',aud:'dadhikravanno_punar_marjananam.mp3',rows:[r('దధిక్రావుణ్ణో','दधिक्रावुण्णो','dadhikrāvunṇō'),r('అకారిషమ్','अकारिषम्','akāriṣam'),r('జిష్ణో రశ్వస్య','जिष्णो रश्वस्य','jiṣṇō raśvasya'),r('వాజినః','वाजिनः','vājinah'),r('సురభినో ముఖాకరత్','सुरभिनो मुखाकरत्','surabhinō mukhākarat'),r('ప్రణ ఆయూగ్ంషి తారిషత్','प्रण आयूगूंषि तारिषत्','praṇa āyūguṃṣi tāriṣat')]},
+  {note:'దధిక్రావుణ్ణో (Dadhikravunno)',aud:'dadhikravanno_punar_marjananam.mp3',rows:[r('దధిక్రావుణ్ణో','दधिक्रावुण्णो','dadhikrāvuṇṇō'),r('అకారిషమ్','अकारिषम्','akāriṣam'),r('జిష్ణో రశ్వస్య','जिष्णो रश्वस्य','jiṣṇō raśvasya'),r('వాజినః','वाजिनः','vājinaḥ'),r('సురభినో ముఖాకరత్','सुरभिनो मुखाकरत्','surabhinō mukhākarat'),r('ప్రణ ఆయూగ్ంషి తారిషత్','प्रण आयूगूंषि तारिषत्','praṇa āyūguṃṣi tāriṣat')]},
   {note:'ఆపోహిష్ఠా (Apohishta)',aud:'apo_hista_marjana_mantram.mp3',rows:[r('ఓం ఆపోహిష్ఠా … జనయథా చ నః','ॐ आपोहिष्ठा … जनयथा च नः','Om āpōhiṣṭhā … janayathā ca naḥ')]},
-  {note:'హిరణ్యవర్ణాః (Hiranyavarnah)',aud:'hiranya_varnah_mantram.mp3',rows:[r('హిరణ్యవర్ణాః','हिरण्यवर्णाः','hiraṇyavarṇāḥ'),r('శుచయః పావకాః','शुचयः पावकाः','śucayaḥ pāvakāḥ'),r('యా సుజాతః కశ్యపో','या सुजातः कश्यपो','yā sujātaḥ kaśyapō'),r('యా స్వింద్రః','या स्विन्द्रः','yā svindraḥ'),r('అగ్నిం యా గర్భం దధిరే','अग्निं या गर्भं दधिरे','agniṃ yā garbhaṃ dadhirē'),r('విరూపాః','विरूपाः','virūpāḥ'),r('తాన ఆపశ్శగ్గ్ స్యోనా భవంతు','तान आपश्शग्ग् स्योना भवन्तु','tāna āpaśśagg syōnā bhavantu'),r('యాసాగ్ం రాజా వరుణో','यासागुं राजा वरुणो','yāsāguṃ rājā varuṇō'),r('యాతి మధ్యే సత్యానృతే అవపశ్యం జనానామ్','याति मध्ये सत्यानृते अवपश्यं जनानाम्','yāti madhyē satyānṛtē avapaśyaṃ janānām'),r('మధుశ్చుతశ్శుచయో యాః పావకాః','मधुश्चुतश्शुचयो याः पावकाः','madhuścutaśśucayō yāḥ pāvakāḥ'),r('తాన ఆపశ్శగ్గ్ స్యోనా భవంతు','तान आपश्शग्ग् स्योना भवन्तु','tāna āpaśśagg syōnā bhavantu'),r('యాసాం దేవా దివి కృణ్వంతి భక్షం','यासां देवा दिवि कृण्वन्ति भक्षं','yāsāṃ dēvā divi kṛṇvanti bhakṣaṃ'),r('యా అంతరిక్షే బహుథా భవంతి','या अन्तरिक्षे बहुथा भवन्ति','yā antarikṣē bahutha bhavanti'),r('యాః పృథివీం పయసోందంతి','याः पृथिवीं पयसोन्दन्ति','yāḥ pṛthivīṃ payasōndanti'),r('శుక్రాస్తాన ఆపశగ్గ్ స్యోనా భవంతు','शुक्रास्तान आपशग्ग् स्योना भवन्तु','śukrāstāna āpaśagg syōnā bhavantu'),r('యాః శివేన మా చక్షుషా పశ్యతాపః','याः शिवेन मा चक्षुषा पश्यतापः','yāḥ śivēna mā cakṣuṣā paśyatāpaḥ'),r('శివయా తను వోపస్పృశత త్వచ మ్మే','शिवया तनु वोपस्पृशत त्वच म्मे','śivayā tanu vōpaspṛśata tvaca mmē'),r('సర్వాగ్ం అగ్నీగ్ం రప్సుషదో హువే వో','सर्वागुं अग्नीगुं रप्सुषदो हुवे वो','sarvāguṃ agnīguṃ rapsuṣadō huvē vō'),r('మయి వర్చో బల మోజో నిధత్త','मयि वर्चो बल मोजो निधत्त','mayi varcō bala mōjō nidhatta')]}
+  {note:'హిరణ్యవర్ణాః (Hiranyavarnah)',aud:'hiranya_varnah_mantram.mp3',rows:[r('హిరణ్యవర్ణాః','हिरण्यवर्णाः','hiraṇyavarṇāḥ'),r('శుచయః పావకాః','शुचयः पावकाः','śucayaḥ pāvakāḥ'),r('యా సుజాతః కశ్యపో','या सुजातः कश्यपो','yā sujātaḥ kaśyapō'),r('యా స్వింద్రః','या स्विन्द्रः','yā svindraḥ'),r('అగ్నిం యా గర్భం దధిరే','अग्निं या गर्भं दधिरे','agniṃ yā garbhaṃ dadhirē'),r('విరూపాః','विरूपाः','virūpāḥ'),r('తాన ఆపశ్శగ్గ్ స్యోనా భవంతు','तान आपश्शग्ग् स्योना भवन्तु','tāna āpaśśagg syōnā bhavantu'),r('యాసాగ్ం రాజా వరుణో','यासागुं राजा वरुणो','yāsāguṃ rājā varuṇō'),r('యాతి మధ్యే సత్యానృతే అవపశ్యం జనానామ్','याति मध्ये सत्यानृते अवपश्यं जनानाम्','yāti madhyē satyānṛtē avapaśyaṃ janānām'),r('మధుశ్చుతశ్శుచయో యాః పావకాః','मधुश्चुतश्शुचयो याः पावकाः','madhuścutaśśucayō yāḥ pāvakāḥ'),r('తాన ఆపశ్శగ్గ్ స్యోనా భవంతు','तान आपश्शग्ग् स्योना भवन्तु','tāna āpaśśagg syōnā bhavantu'),r('యాసాం దేవా దివి కృణ్వంతి భక్షం','यासां देवा दिवि कृण्वन्ति भक्षं','yāsāṃ dēvā divi kṛṇvanti bhakṣaṃ'),r('యా అంతరిక్షే బహుథా భవంతి','या अन्तरिक्षे बहुथा भवन्ति','yā antarikṣē bahuthā bhavanti'),r('యాః పృథివీం పయసోందంతి','याः पृथिवीं पयसोन्दन्ति','yāḥ pṛthivīṃ payasōndanti'),r('శుక్రాస్తాన ఆపశగ్గ్ స్యోనా భవంతు','शुक्रास्तान आपशग्ग् स्योना भवन्तु','śukrāstāna āpaśagg syōnā bhavantu'),r('యాః శివేన మా చక్షుషా పశ్యతాపః','याः शिवेन मा चक्षुषा पश्यतापः','yāḥ śivēna mā cakṣuṣā paśyatāpaḥ'),r('శివయా తను వోపస్పృశత త్వచ మ్మే','शिवया तनु वोपस्पृशत त्वच म्मे','śivayā tanu vōpaspṛśata tvaca mmē'),r('సర్వాగ్ం అగ్నీగ్ం రప్సుషదో హువే వో','सर्वागुं अग्नीगुं रप्सुषदो हुवे वो','sarvāguṃ agnīguṃ rapsuṣadō huvē vō'),r('మయి వర్చో బల మోజో నిధత్త','मयि वर्चो बल मोजो निधत्त','mayi varcō bala mōjō nidhatta')]}
  ]},
 {id:'papavim',n:10,te:'పాపవిమోచన మంత్రం',en:'Papa Vimochana',aud:'drupadadiva_munchatu.mp3',
  instr:{te:'చేతిలో నీళ్లు తీసుకొని వాసన చూసి పాంచపాత్రలో వదిలేయాలి',en:'Take water, smell it, release into vessel'},
@@ -904,17 +1017,17 @@ const STEPS=[
  instr:{te:'నమస్కారముద్రలో చెప్పాలి',en:'Recite in Anjali mudra'},
  blocks:[
   {rows:[r('ఓమిత్యేకాక్షరం బ్రహ్మ','ओमित्येकाक्षरं ब्रह्म','ōmityēkākṣaraṃ brahma'),r('అగ్నిర్దేవతా బ్రహ్మ ఇత్యార్షమ్','अग्निर्देवता ब्रह्म इत्यार्षम्','agnirdēvatā brahma ityārṣam'),r('గాయత్రం ఛందం పరమాత్మం సరూపమ్','गायत्रं छन्दं परमात्मं सरूपम्','gāyatraṃ chandaṃ paramātmaṃ sarūpam'),r('సాయుజ్యం వినియోగమ్','सायुज्यं विनियोगम्','sāyujyaṃ viniyōgam')]},
-  {rows:[r('ఆయాతు వరదా దేవీ','आयातु वरदा देवी','āyātu varadā dēvī'),r('అక్షరం బ్రహ్మసంమితమ్','अक्षरं ब्रह्मसंमितम्','akṣaraṃ brahmasaṃmitam'),r('గాయత్రీం ఛందసాం మాటేదం బ్రహ్మ జుషస్వ మే','गायत्रीं छन्दसां मातेदं ब्रह्म जुषस्व मे','gāyatrīṃ chandasāṃ māṭēdaṃ brahma juṣasva mē'),r('యదహ్నాత్ కురుతే పాపం తదహ్నాత్ ప్రతిముచ్యతే','यदह्नात् कुरुते पापं तदह्नात् प्रतिमुच్యਤੇ','yadahnāt kurutē pāpaṃ tadahnāt pratimucyatē'),r('యద్రాత్రియాత్ కురుతే పాపం తద్రాత్రియాత్ ప్రతిముచ్యతే','यद्रात्रियात् कुरुते पापं तद्रात्रियात् प्रतिमुच्यते','yadrātriyāt kurutē pāpaṃ tadrātriyāt pratimucyatē'),r('సర్వ వర్ణే మహాదేవి సంధ్యావిద్యే సరస్వతి','सर्व वर्णे महादेवि सन्ध्याविद्ये सरस्वति','sarva varṇē mahādēvi sandhyāvidyē sarasvati')]},
-  {rows:[r('ఓజోసి సహోసి బలమసి భ్రాజోసి','ओजोसि सहोसि बलमसि भ्राजोसि','ōjōsi sahōsi balamasi bhrājōsi'),r('దేవానాం ధామనామాసి','देवानां धामनामासि','dēvānāṃ dhāmanāmāsi'),r('విశ్వమసి విశ్వాయుస్సర్వమసి సర్వాయురభిభూరోమ్','विश्वमसि विश्वायुस्सर्वमसि सर्वायुरभिभूरों','viśvamasi viśvāyussarvamasi sarvāyurabhibhūrōm')]},
+  {rows:[r('ఆయాతు వరదా దేవీ','आयातु वरदा देवी','āyātu varadā dēvī'),r('అక్షరం బ్రహ్మసంమితమ్','अक्षरं ब्रह्मसंमितम्','akṣaraṃ brahmasaṃmitam'),r('గాయత్రీం ఛందసాం మాటేదం బ్రహ్మ జుషస్వ మే','गायत्रीं छन्दसां मातेदं ब्रह्म जुषस्व मे','gāyatrīṃ chandasāṃ mātēdaṃ brahma juṣasva mē'),r('యదహ్నాత్ కురుతే పాపం తదహ్నాత్ ప్రతిముచ్యతే','यदह्नात् कुरुते पापं तदह्नात् प्रतिमुच्यते','yadahnāt kurutē pāpaṃ tadahnāt pratimucyatē'),r('యద్రాత్రియాత్ కురుతే పాపం తద్రాత్రియాత్ ప్రతిముచ్యతే','यद्रात्रियात् कुरुते पापं तद्रात्रियात् प्रतिमुच्यते','yadrātriyāt kurutē pāpaṃ tadrātriyāt pratimucyatē'),r('సర్వ వర్ణే మహాదేవి సంధ్యావిద్యే సరస్వతి','सर्व वर्णे महादेवि सन्ध्याविद्ये सरस्वति','sarva varṇē mahādēvi sandhyāvidyē sarasvati')]},
+  {rows:[r('ఓజోసి సహోసి బలమసి భ్రాజోసి','ओजोसि सहोसि बलमसि भ्राजोसि','ōjōsi sahōsi balamasi bhrājōsi'),r('దేవానాం ధామనామాసి','देवानां धामनामासि','dēvānāṃ dhāmanāmāsi'),r('విశ్వమసి విశ్వాయుస్సర్వమసి సర్వాయురభిభూరోమ్','विश्वमसि विश्वायुस्सर्वमसि सर्वायुरभिभूरोम्','viśvamasi viśvāyussarvamasi sarvāyurabhibhūrōm')]},
   {rows:[r('గాయత్రీ మావాహయామి','गायत्री मावाहयामि','gāyatrī māvāhayāmi'),r('సావిత్రీ మావాహయామి','सावित्री मावाहयामि','sāvitrī māvāhayāmi'),r('సరస్వతీ మావాహయామి','सरस्वती मावाहयामि','sarasvatī māvāhayāmi'),r('ఛందర్షీ నావాహయామి','छन्दर्षी नावाहयामि','chandarṣī nāvāhayāmi'),r('శ్రియ మావాహయామి','श्रिय मावाहयामि','śriya māvāhayāmi')]},
   {rows:[r('గాయత్రియా గాయత్రీ చ్ఛందో విశ్వామిత్రఋషి స్సవితా దేవతాగ్నిర్ముఖం బ్రహ్మా శిరో విష్ణుర్హృదయగ్ం రుద్రశ్శిఖా','गायत्रिया गायत्री च्छन्दो विश्वामित्रऋषि स्सविता देवताग्निर्मुखं ब्रह्मा शिरो विष्णुर्हृदयगुं रुद्रश्शिखा','gāyatriyā gāyatrī cchandō viśvāmitraṛṣi ssavitā dēvatāgnirmukhaṃ brahmā śirō viṣṇurhṛdayaguṃ rudraśśikhā'),r('పృథివీ యోనిః ప్రాణాపాన వ్యానోదాన సమానా సప్రాణా శ్వేతవర్ణా సాంఖ్యాయన సగోత్రా','पृथिवी योनिः प्राणापान व्यानोदान समाना सप्राणा श्वेतवर्णा सांख्यायन सगोत्रा','pṛthivī yōniḥ prāṇāpāna vyānōdāna samānā saprāṇā śvētavarṇā sāṃkhyāyana sagōtrā'),r('గాయత్రీ చతుర్విగ్ం శత్యక్షరా త్రిపదా షట్కుక్షిః పంచశీర్షోపనయనే వినియోగః','गायत्री चतुर्विगुं शत्यक्षरा त्रिपदा षट्कुक्षिः पञ्चशीर्षोपनयने विनियोगः','gāyatrī caturviguṃ śatyakṣarā tripadā ṣaṭkukṣiḥ pañcaśīrṣōpanayanē viniyōgaḥ')]}
  ]},
 {id:'japam',n:15,te:'మంత్ర జపం',en:'Mantra Japam',rem:['a','p'],
  instr:{te:'108 సార్లు గాయత్రీ జపం చేయాలి.',en:'Perform Nyasa, Dhyanam, 24 Mudras, then 108 Gayatri Mantra Japa.'},
  blocks:[
-  {note:'జపసంకల్పః',rows:[r('పూర్వోక్త ఏవంగుణ విశేషణ విశిష్ఠాయాం శుభతిథౌ','पूर्वोक्त एवंगुण विशेषण विशिष्ठायां शुभतिथौ','pūrvōkta ēvaṃguṇa viśēṣaṇa viśiṣṭhāyāṃ śubhatithau'),r('మమోపాత్త దురిత క్షయద్వారా శ్రీ పరమేశ్వర ముద్దిస్య','ममोपात्त दुरित क्षयद्वारा श्री परमेश्वर मुद्दिस्य','mamōpātta durita kṣayadvārā śrī paramēśvara muddisya'),r('శ్రీ పరమేశ్వర ప్రీత్యర్థం సంధ్యాంగ యథాశక్తి గాయత్రీ మహామంత్ర జపం కరిష్యే ॥','श्री परमेश्वर प्रीत्यर्थं सन्ध्याङ्ग यथाशक्ति गायत्री महामन्त्र जपं करिष्ये ॥','śrī paramēśvara prītyarthaṃ sandhyāṅga yathāśakti gāyatrī mahāmantra japaṃ kariṣyē ॥')]},
-  {note:'కరన్యాసః',rows:[r('ఓం తత్సవితుః బ్రహ్మాత్మనే అంగుష్టాభ్యాం నమః','ॐ तत्सवितुः ब्रह्मात्मने अङ्गुष्टाभ्यां नमः','ōm tatsavituḥ brahmātmanē aṅguṣṭābhyāṃ namaḥ'),r('వరేణ్యం విష్ణవాత్మనే తర్జనీభ్యాం నమః','वरेण्यं विष्णवात्मने तर्जनीभ्यां नमः','varēṇyaṃ viṣṇvātmanē tarjanībhyāṃ namaḥ'),r('భర్గో దేవస్య రుద్రాత్మనే మధ్యమాభ్యాం నమః','भर्गो देवस्य रुद्रात्मने मध्यमाभ्यां नमः','bhargō dēvasya rudrātmanē madhyamābhyāṃ namaḥ'),r('ధీమహి సత్యాత్మనే అనామికాభ్యాం నమః','धीमहि सत्यात्मने अनामिकाभ्यां नमः','dhīmahi satyātmanē anāmikābhyāṃ namaḥ'),r('ధియో యో నః జ్ఞానాత్మనే కనిష్టికాభ్యాం నమః','धियो यो नः ज्ञानात्मने कनिष्टिकाभ्यां नमः','dhiyō yō naḥ jñānātmanē kaniṣṭikābhyāṃ namaḥ'),r('ప్రచోదయాత్ సర్వాత్మనే కరతల కరపృష్టాభ్యాం నమః','प्रचोदयात् सर्वात्मने करतल करपृष्टाभ्यां नमः','pracōdayāt sarvātmanē karatala karapṛṣṭābhyāṃ namaḥ')]},
-  {note:'అంగన్యాసః',rows:[r('ఓం తత్సవితుః బ్రహ్మాత్మనే హృదయాయ నమః','ॐ तत्सवितुः ब्रह्मात्मने हृदयाय नमः','ōm tatsavituḥ brahmātmanē hṛdayāya namaḥ'),r('వరేణ్యం విష్ణవాత్మనే శిరసే స్వాహా','वरेण्यं विष्णवात्मने शिरसे स्वाहा','varēṇyaṃ viṣṇvātmanē śirasē svāhā'),r('భర్గో దేవస్య రుద్రాత్మనే శిఖాయై వషట్','भर्गो देवस्य रुद्रात्मने शिखायै वषट्','bhargō dēvasya rudrātmanē śikhāyai vaṣaṭ'),r('ధీమహి సత్యాత్మనే కవచాయ హుమ్','धीमहि सत्यात्मने कवचाय हुम्','dhīmahi satyātmanē kavacāya hum'),r('ధియో యో నః జ్ఞానాత్మనే నేత్రత్రయాయ వౌషట్','धियो यो नः ज्ञानात्मने नेत्रत्रयाय वौषट्','dhiyō yō naḥ jñānātmanē nētratrayāya vauṣaṭ'),r('ప్రచోదయాత్ సర్వాత్మనే అస్త్రాయఫట్','प्रचोदयात् सर्वात्मने अस्त्रायफट्','pracōdayāt sarvātmanē astrāyaphaṭ'),r('ఓం భూర్భువస్స్వరోమితి దిగ్భంధః','ॐ भूर्भुवस्स्वरोमिति दिग्बन्धः','ōm bhūrbhuvassvarōmiti digbhandhaḥ')]},
+  {note:'జపసంకల్పః',rows:[r('పూర్వోక్త ఏవంగుణ విశేషణ విశిష్టాయాం శుభతిథౌ','पूर्वोक्त एवंगुण विशेषण विशिष्टायां शुभतिथौ','pūrvōkta ēvaṃguṇa viśēṣaṇa viśiṣṭāyāṃ śubhatithau'),r('మమోపాత్త దురిత క్షయద్వారా శ్రీ పరమేశ్వర ముద్దిశ్య','ममोपात्त दुरित क्षयद्वारा श्री परमेश्वर मुद्दिश्य','mamōpātta durita kṣayadvārā śrī paramēśvara muddiśya'),r('శ్రీ పరమేశ్వర ప్రీత్యర్థం సంధ్యాంగ యథాశక్తి గాయత్రీ మహామంత్ర జపం కరిష్యే ॥','श्री परमेश्वर प्रीत्यर्थं सन्ध्याङ्ग यथाशक्ति गायत्री महामन्त्र जपं करिष्ये ॥','śrī paramēśvara prītyarthaṃ sandhyāṅga yathāśakti gāyatrī mahāmantra japaṃ kariṣyē ॥')]},
+  {note:'కరన్యాసః',rows:[r('ఓం తత్సవితుః బ్రహ్మాత్మనే అంగుష్టాభ్యాం నమః','ॐ तत्सवितुः ब्रह्मात्मने अङ्गुष्ठाभ्यां नमः','ōm tatsavituḥ brahmātmanē aṅguṣṭhābhyāṃ namaḥ'),r('వరేణ్యం విష్ణవాత్మనే తర్జనీభ్యాం నమః','वरेण्यं विष्णवात्मने तर्जनीभ्यां नमः','varēṇyaṃ viṣṇvātmanē tarjanībhyāṃ namaḥ'),r('భర్గో దేవస్య రుద్రాత్మనే మధ్యమాభ్యాం నమః','भर्गो देवस्य रुद्रात्मने मध्यमाभ्यां नमः','bhargō dēvasya rudrātmanē madhyamābhyāṃ namaḥ'),r('ధీమహి సత్యాత్మనే అనామికాభ్యాం నమః','धीमहि सत्यात्मने अनामिकाभ्यां नमः','dhīmahi satyātmanē anāmikābhyāṃ namaḥ'),r('ధియో యో నః జ్ఞానాత్మనే కనిష్టికాభ్యాం నమః','धियो यो नः ज्ञानात्मने कनिष्ठिकाभ्यां नमः','dhiyō yō naḥ jñānātmanē kaniṣṭhikābhyāṃ namaḥ'),r('ప్రచోదయాత్ సర్వాత్మనే కరతల కరపృష్టాభ్యాం నమః','प्रचोदयात् सर्वात्मने करतल करपृष्ठाभ्यां नमः','pracōdayāt sarvātmanē karatala karapṛṣṭhābhyāṃ namaḥ')]},
+  {note:'అంగన్యాసః',rows:[r('ఓం తత్సవితుః బ్రహ్మాత్మనే హృదయాయ నమః','ॐ तत्सवितुः ब्रह्मात्मने हृदयाय नमः','ōm tatsavituḥ brahmātmanē hṛdayāya namaḥ'),r('వరేణ్యం విష్ణవాత్మనే శిరసే స్వాహా','वरेण्यं विष्णवात्मने शिरसे स्वाहा','varēṇyaṃ viṣṇvātmanē śirasē svāhā'),r('భర్గో దేవస్య రుద్రాత్మనే శిఖాయై వషట్','भर्गो देवस्य रुद्रात्मने शिखायै वषट्','bhargō dēvasya rudrātmanē śikhāyai vaṣaṭ'),r('ధీమహి సత్యాత్మనే కవచాయ హుమ్','धीमहि सत्यात्मने कवचाय हुम्','dhīmahi satyātmanē kavacāya hum'),r('ధియో యో నః జ్ఞానాత్మనే నేత్రత్రయాయ వౌషట్','धियो यो नः ज्ञानात्मने नेत्रत्रयाय वौषट्','dhiyō yō naḥ jñānātmanē nētratrayāya vauṣaṭ'),r('ప్రచోదయాత్ సర్వాత్మనే అస్త్రాయఫట్','प्रचोदयात् सर्वात्मने अस्त्रायफट्','pracōdayāt sarvātmanē astrāyaphaṭ'),r('ఓం భూర్భువస్స్వరోమితి దిగ్భంధః','ॐ भूर्भुवस्स्वरोमिति दिग्बन्धः','ōm bhūrbhuvassvarōmiti digbandhaḥ')]},
   {note:'ధ్యానం',rows:[r('ముక్తావిద్రుమ హేమనీల ధవళచ్ఛాయైర్ముఖైస్త్రీక్షణైః','मुक्ताविद्रुम हेमनील धवळच्छायैर्मुखैस्त्रीक्षणैः','muktāvidruma hēmanīla dhavaḷacchāyairmukhaistrīkṣaṇaiḥ'),r('యుక్తామిందుని బద్ధరత్నమకుటాం తత్త్వార్థ వర్ణాత్మికామ్','युक्तामिन्दुनि बद्धरत्नमकुटां तत्त्वार्थ वर्णात्मिकाम्','yuktāminduni baddharatnamakuṭāṃ tattvārtha varṇātmikām'),r('గాయత్రీం వరదాభయాంకుశ కశాశ్శుభ్రంకపాలంగదామ్','गायत्रीं वरदाभयाङ्कुश कशाश्शुभ्रंकपालंगदाम्','gāyatrīṃ varadābhayāṃkuśa kaśāśśubhraṃkapālaṃgadām'),r('శంఖంచక్ర మధారవింద యుగళం హస్తైర్వహంతీం భజే ॥','शङ्खंचक्र मधारविन्द युगळं हस्तैर्वहन्तीं भजे ॥','śaṃkhaṃcakra madhāravinda yugaḷaṃ hastairvahantīṃ bhajē ॥')]},
   {note:'చతుర్వింశతి ముద్రా ప్రదర్శనం',rows:[r('సుముఖం సంపుటించైవ వితతం విస్తృతం తథా','सुमुखं संपुटिंचैव विततं विस्तृतं तथा','sumukhaṃ saṃpuṭiṃcaiva vitataṃ vistṛtaṃ tathā'),r('ద్విముఖం త్రిముఖంచైవ చతుః పంచ ముఖం తథా','द्विमुखं त्रिमुखंचैव चतुः पञ्च मुखं तथा','dvimukhaṃ trimukhaṃcaiva catuḥ paṃca mukhaṃ tathā'),r('షణ్ముఖోథో ముఖం చైవ వ్యాపకాంజలికం తథా','षण्मुखोथो मुखं चैव व्यापकाञ्जलिकं तथा','ṣaṇmukhōthō mukhaṃ caiva vyāpakāṃjalikaṃ tathā'),r('శకటం యమపాశం చ గ్రథితం సమ్ముఖోన్ముఖమ్','शकटं यमपाशं च ग्रथितं सम्मुखोन्मुखम्','śakaṭaṃ yamapāśaṃ ca grathitaṃ sammukhōnmukham'),r('ప్రలంబం ముష్టికం చైవ మత్స్యః కూర్మో వరాహకమ్','प्रलम्बं मुष्टिकं चैव मत्स्यः कूर्मो वराहकम्','pralaṃbaṃ muṣṭikaṃ caiva matsyaḥ kūrmō varāhakam'),r('సింహాక్రాంతం మహాక్రాంతం ముద్గరం పల్లవం తథా','सिंहाक्रान्तं महाक्रान्तं मुद्गरं पल्लवं तथा','siṃhākrāntaṃ mahākrāntaṃ mudgaraṃ pallavaṃ tathā'),r('చతుర్వింశతి ముద్రా వై గాయత్ర్యాం సుప్రతిష్ఠితాః','चतुर्विंशति मुद्रा वै गायत्र्यां सुप्रतिष्ठिताः','caturviṃśati mudrā vai gāyatryāṃ supratiṣṭhitāḥ'),r('ఇతిముద్రా న జానాతి గాయత్రీ నిష్ఫలా భవేత్ ॥','इतिमुद्रा न जानाति गायत्री निष्फला भवेत् ॥','itimudrā na jānāti gāyatrī niṣphalā bhavēt ॥')]},
   {note:'యో దేవ స్సవితా',rows:[r('యో దేవ స్సవితాస్మాకం ధియో ధర్మాదిగోచరాః','यो देव स्सवितास्माकं धियो धर्मादिगोचराः','yō dēva ssavitāsmākaṃ dhiyō dharmādigōcarāḥ'),r('ప్రేరయేత్తస్య యద్భర్గస్త ద్వరేణ్య ముపాస్మహే ॥','प्रेरयेत्तस्य यद्भर्गस्त द्वरेण्य मुपास्महे ॥','prērayēttasya yadbhargasta dvarēṇya mupāsmahē ॥')]},
@@ -923,7 +1036,7 @@ const STEPS=[
 {id:'japavasanam',n:16,te:'మంత్ర జపావసానం',en:'Mantra Japavasanam',rem:['a','p'],
  instr:{te:'మరలా న్యాసాలు చేసి, అష్టముద్రలు ప్రదర్శించి బ్రహ్మార్పణం చేయాలి.',en:'Repeat Nyasas, show Ashtamudra, and perform Brahmarpanam.'},
  blocks:[
-  {note:'జపసంకల్పః',rows:[r('పూర్వోక్త ఏవంగుణ విశేషణ విశిష్ఠాయాం శుభతిథౌ మమోపాత్త దురిత క్షయద్వారా శ్రీ పరమేశ్వర ముద్దిస్య శ్రీ పరమేశ్వర ప్రీత్యర్థం సంధ్యాంగ యథాశక్తి గాయత్రీ మహామంత్ర జపం కరిష్యే ॥','पूर्वोक्त एवंगुण विशेषण विशिष्ठायां शुभतिथौ ममोपात्त दुरित क्षयद्वारा श्री परमेश्वर मुद्दिस्य श्री परमेश्वर प्रीत्यर्थं सन्ध्याङ्ग यथाशक्ति गायत्री महामन्त्र जपं करिष्ये ॥','pūrvōkta ēvaṃguṇa viśēṣaṇa viśiṣṭhāyāṃ śubhatithau mamōpātta durita kṣayadvārā śrī paramēśvara muddisya śrī paramēśvara prītyarthaṃ sandhyāṅga yathāśakti gāyatrī mahāmantra japaṃ kariṣyē ॥')]},
+  {note:'జపసమాప్తిః (Closing after 108 Japa)',rows:[r('పూర్వోక్త ఏవంగుణ విశేషణ విశిష్టాయాం శుభతిథౌ మమోపాత్త దురిత క్షయద్వారా శ్రీ పరమేశ్వర ముద్దిశ్య శ్రీ పరమేశ్వర ప్రీత్యర్థం సంధ్యాంగ గాయత్రీ మహామంత్ర జపావసానం కరిష్యే ॥','पूर्वोक्त एवंगुण विशेषण विशिष्टायां शुभतिथौ ममोपात्त दुरित क्षयद्वारा श्री परमेश्वर मुद्दिश्य श्री परमेश्वर प्रीत्यर्थं सन्ध्याङ्ग गायत्री महामन्त्र जपावसानं करिष्ये ॥','pūrvōkta ēvaṃguṇa viśēṣaṇa viśiṣṭāyāṃ śubhatithau mamōpātta durita kṣayadvārā śrī paramēśvara muddiśya śrī paramēśvara prītyarthaṃ sandhyāṅga gāyatrī mahāmantra japāvasānaṃ kariṣyē ॥')]},
   {note:'కరన్యాసః, అంగన్యాసః, ధ్యానం',rows:[r('(ముందు చెప్పిన విధంగా కరన్యాస, అంగన్యాస, ధ్యానములు చేయవలెను)','(पूर्ववत् करन्यास, अङ्गन्यास, ध्यानं कुर्यात्)','(Perform Karanyasa, Anganyasa, and Dhyanam as before)')]},
   {note:'అష్టముద్రా ప్రదర్శనం',rows:[r('సురభిర్జ్ఞాన చక్రే చ యోనిః కూర్మోథ పంకజమ్','सुरभिर्ज्ञान चक्रे च योनिः कूर्मोथ पङ्कजम्','surabhirjñāna cakrē ca yōniḥ kūrmōtha paṃkajam'),r('లింగం నిర్యాణ ముద్రా చేత్యష్ట ముద్రాః ప్రకీర్తితాః ॥','लिङ्गं निर्याण मुद्रा चेत्यष्ट मुद्राः प्रकीर्तिताः ॥','liṃgaṃ niryāṇa mudrā cētyaṣṭa mudrāḥ prakīrtitāḥ ॥')]},
   {note:'బ్రహ్మార్పణం',rows:[r('ఓం తత్సద్బ్రహ్మార్పణమస్తు ।','ॐ तत्सद्ब्रह्मार्पणमस्तु ।','Om tatsadbrahmārpaṇamastu ।')]}
@@ -951,9 +1064,9 @@ const STEPS=[
  ]},
 {id:'udvasana',n:22,te:'గాయత్రీ ప్రస్థాన ప్రార్థనా',en:'Gayatri Udvasana',
  blocks:[
-  {note:'గాయత్రీ ఉద్వాసన',rows:[r('ఉత్తమే శిఖరే జాతే భూమ్యాం పర్వతమూర్థని । బ్రాహ్మణేభ్యోభ్యనుజ్ఞాతా గచ్చదేవి యథాసుఖమ్ ।','उत्तमे शिखरे जाते भूम्यां पर्वतमूर्धनि । ब्राह्मणेभ्योऽभ्यनुज्ञाता गच्छदेवि यथासुखम् ।','uttamē śikharē jātē bhūmyāṃ parvatamūrthani । brāhmaṇēbhyōbhyanujñātā gaccadēvi yathāsukham ।'),r('స్తుతో మయా వరదా వేదమాతా ప్రచోదయంతీ పవనే ద్విజాతా ।','स्तुतो मया वरदा वेदमाता प्रचोदयन्ती पवने द्विजाता ।','stutō mayā varadā vēdamātā pracōdayantī pavanē dvijātā ।'),r('ఆయుః పృథివ్యాం ద్రవిణం బ్రహ్మవర్చసం మహ్యం దత్వా ప్రజాతుం బ్రహ్మలోకమ్ ॥','आयुः पृथिव्यां द्रविणं ब्रह्मवर्चसं मह्यं दत्त्वा प्रजातुं ब्रह्मलोकम् ॥','āyuḥ pṛthivyāṃ draviṇaṃ brahmavarcasaṃ mahyaṃ datvā prajātuṃ brahmalōkam ॥')]},
+  {note:'గాయత్రీ ఉద్వాసన',rows:[r('ఉత్తమే శిఖరే జాతే భూమ్యాం పర్వతమూర్ధని । బ్రాహ్మణేభ్యోభ్యనుజ్ఞాతా గచ్చదేవి యథాసుఖమ్ ।','उत्तमे शिखरे जाते भूम्यां पर्वतमूर्धनि । ब्राह्मणेभ्योऽभ्यनुज्ञाता गच्छदेवि यथासुखम् ।','uttamē śikharē jātē bhūmyāṃ parvatamūrdhani । brāhmaṇēbhyōbhyanujñātā gacchadēvi yathāsukham ।'),r('స్తుతో మయా వరదా వేదమాతా ప్రచోదయంతీ పవనే ద్విజాతా ।','स्तुतो मया वरदा वेदमाता प्रचोदयन्ती पवने द्विजाता ।','stutō mayā varadā vēdamātā pracōdayantī pavanē dvijātā ।'),r('ఆయుః పృథివ్యాం ద్రవిణం బ్రహ్మవర్చసం మహ్యం దత్వా ప్రజాతుం బ్రహ్మలోకమ్ ॥','आयुः पृथिव्यां द्रविणं ब्रह्मवर्चसं मह्यं दत्त्वा प्रजातुं ब्रह्मलोकम् ॥','āyuḥ pṛthivyāṃ draviṇaṃ brahmavarcasaṃ mahyaṃ datvā prajātuṃ brahmalōkam ॥')]},
   {note:'భగవన్నమస్కారః',rows:[r('నమోస్త్వనంతాయ సహస్రమూర్తయే సహస్ర పాదాక్షి శిరోరు బాహవే ।','नमोऽस्त्वनन्ताय सहस्रमूर्तये सहस्र पादाक्षि शिरोरु बाहवे ।','namōstvanantāya sahasramūrtayē sahasra pādākṣi śirōru bāhavē ।'),r('సహస్ర నామ్నే పురుషాయ శాశ్వతే సహస్రకోటీ యుగ ధారిణే నమః ॥','सहस्र नाम्ने पुरुषाय शाश्वते सहस्रकोटी युग धारिणे नमः ॥','sahasra nāmnē puruṣāya śāśvatē sahasrakōṭī yuga dhāriṇē namaḥ ॥')]},
-  {note:'భూమ్యాకాశాభి వందనం',rows:[r('ఇదం ద్యావా పృథివీ సత్యమస్తు । పితర్మాతర్యది హోప బృవేవామ్ ।','इदं द्यावा पृथिवी सत्यमस्तु । पितर्मातर्यदि होप बृवेवाम् ।','idaṃ dyāvā pṛthivī satyamastu । pitarvātaryadi hōpa bṛvēvām ।'),r('భూతం దేవానా మవమే అవోభిః । విద్యా మేషం వృజినం జీరదానుమ్ ॥','भूतं देवाना मवमे अवोभिः । विद्या मेषं वृजिनं जीरदानुम् ॥','bhūtaṃ dēvānā mavamē avōbhiḥ । vidyā mēṣaṃ vṛjinaṃ jīradānum ॥'),r('ఆకాశాత్పతితం తోయం యథా గచ్ఛతి సాగరమ్ । సర్వదేవ నమస్కారః కేశవం ప్రతిగచ్ఛతి ॥','आकाशात्पतितं तोयं यथा गच्छति सागरम् । सर्वदेव नमस्कारः केशवं प्रतिगच्छति ॥','ākāśātpatitaṃ tōyaṃ yathā gacchati sāgaram । sarvadēva namaskāraḥ kēśavaṃ pratigacchati ॥'),r('శ్రీ కేశవం ప్రతిగచ్ఛత్యోన్నమ ఇతి ।','श्री केशवं प्रतिगच्छत्योन्नम इति ।','śrī kēśavaṃ pratigacchatyōnnama iti ।'),r('సర్వవేదేషు యత్పుణ్యమ్ । సర్వతీర్థేషు యత్ఫలమ్ । తత్ఫలం పురుష ఆప్నోతి స్తుత్వాదేవం జనార్ధనమ్ ॥','सर्ववेदेषु यत्पुण्यम् । सर्वतीर्थेषु यत्फलम् । तत्फलं पुरुष आप्नोति स्तुत्वादेवं जनार्धनम् ॥','sarvavēdēṣu yatpuṇyam । sarvatīrthēṣu yatphalam । tatphalaṃ puruṣa āpnōti stutvādēvaṃ janārdhanam ॥'),r('స్తుత్వాదేవం జనార్ధన ఓం నమ ఇతి ॥','स्तुत्वादेवं जनार्धन ॐ नम इति ॥','stutvādēvaṃ janārdhana ōm nama iti ॥'),r('వాసనాద్వాసుదేవస్య వాసితం తే జగత్రయమ్ । సర్వభూత నివాసోసి శ్రీవాసుదేవ నమోస్తుతే ॥','वासनाद्वासुदेवस्य वासितं ते जगत्त्रयम् । सर्वभूत निवासोऽसि श्रीवासुदेव नमोऽस्तुते ॥','vāsanādvāsudēvasya vāsitaṃ tē jagatrayam । sarvabhūta nivāsōsi śrīvāsudēva namōstutē ॥'),r('శ్రీ వాసుదేవ నమోస్తుతే ఓం నమ ఇతి ।','श्री वासुदेव नमोऽस्तुते ॐ नम इति ।','śrī vāsudēva namōstutē ōm nama iti ।')]}
+  {note:'భూమ్యాకాశాభి వందనం',rows:[r('ఇదం ద్యావా పృథివీ సత్యమస్తు । పితర్మాతర్యది హోప బృవేవామ్ ।','इदं द्यावा पृथिवी सत्यमस्तु । पितर्मातर्यदि होप बृवेवाम् ।','idaṃ dyāvā pṛthivī satyamastu । pitarmātaryadi hōpa bṛvēvām ।'),r('భూతం దేవానా మవమే అవోభిః । విద్యా మేషం వృజినం జీరదానుమ్ ॥','भूतं देवाना मवमे अवोभिः । विद्या मेषं वृजिनं जीरदानुम् ॥','bhūtaṃ dēvānā mavamē avōbhiḥ । vidyā mēṣaṃ vṛjinaṃ jīradānum ॥'),r('ఆకాశాత్పతితం తోయం యథా గచ్ఛతి సాగరమ్ । సర్వదేవ నమస్కారః కేశవం ప్రతిగచ్ఛతి ॥','आकाशात्पतितं तोयं यथा गच्छति सागरम् । सर्वदेव नमस्कारः केशवं प्रतिगच्छति ॥','ākāśātpatitaṃ tōyaṃ yathā gacchati sāgaram । sarvadēva namaskāraḥ kēśavaṃ pratigacchati ॥'),r('శ్రీ కేశవం ప్రతిగచ్ఛత్యోన్నమ ఇతి ।','श्री केशवं प्रतिगच्छत्योन्नम इति ।','śrī kēśavaṃ pratigacchatyōnnama iti ।'),r('సర్వవేదేషు యత్పుణ్యమ్ । సర్వతీర్థేషు యత్ఫలమ్ । తత్ఫలం పురుష ఆప్నోతి స్తుత్వాదేవం జనార్దనమ్ ॥','सर्ववेदेषु यत्पुण्यम् । सर्वतीर्थेषु यत्फलम् । तत्फलं पुरुष आप्नोति स्तुत्वादेवं जनार्दनम् ॥','sarvavēdēṣu yatpuṇyam । sarvatīrthēṣu yatphalam । tatphalaṃ puruṣa āpnōti stutvādēvaṃ janārdanam ॥'),r('స్తుత్వాదేవం జనార్దన ఓం నమ ఇతి ॥','स्तुत्वादेवं जनार्दन ॐ नम इति ॥','stutvādēvaṃ janārdana ōm nama iti ॥'),r('వాసనాద్వాసుదేవస్య వాసితం తే జగత్త్రయమ్ । సర్వభూత నివాసోసి శ్రీవాసుదేవ నమోస్తుతే ॥','वासनाद्वासुदेवस्य वासितं ते जगत्त्रयम् । सर्वभूत निवासोऽसि श्रीवासुदेव नमोऽस्तुते ॥','vāsanādvāsudēvasya vāsitaṃ tē jagattrayam । sarvabhūta nivāsōsi śrīvāsudēva namōstutē ॥'),r('శ్రీ వాసుదేవ నమోస్తుతే ఓం నమ ఇతి ।','श्री वासुदेव नमोऽस्तुते ॐ नम इति ।','śrī vāsudēva namōstutē ōm nama iti ।')]}
  ]},
 {id:'pravara',n:23,te:'అభివాదః (ప్రవర)',en:'Abhivada – Pravara',
  instr:{te:'తమ గోత్రం, ప్రవరం, సూత్రం, శాఖ, పేరు చెప్పాలి',en:'Recite your Gotra, Pravara, Sutra, Shakha, name'},
@@ -961,7 +1074,7 @@ const STEPS=[
  ]},
 {id:'ishvara',n:24,te:'ఈశ్వరార్పణం',en:'Ishvararpanam',rem:['a'],
  instr:{te:'నీళ్లు నారాయణుడికి సమర్పించాలి',en:'Offer water to Narayana'},
- blocks:[{rows:[r('కాయేన వాచా మనసేంద్రియైర్వా । బుద్ధ్యాత్మనా వా ప్రకృతే స్స్వభావాత్ ।','कायेन वाचा मनसेन्द्रियैर्वा । बुद्ध्यात्मना वा प्रकृते स्स्वभावात् ।','kāyēna vācā manasēndriyairvā । buddhyātmanā vā prakṛtē ssvabhāvāt ।'),r('కరోమి యద్యత్సకలం పరస్మై శ్రీమన్నారాయణాయేతి సమర్పయామి ॥','करोमि यद्यत्सकलं परस्मै श्रीमन्नारायणायेति समर्पयामि ॥','karōmi yadyatsakalaṃ parasmai śrīmannārāyaṇāyēti samarpayāmi ॥'),r('హరిః ఓం తత్సత్ । తత్సర్వం శ్రీ పరమేశ్వరార్పణమస్తు । ఓం శాంతిః శాంతిః శాంతిః ||','हरिः ॐ तत्सत् । तत्सर्वं श्री परमेश्वरार्पणमस्तु । ॐ शान्तिः शान्तिः शान्तिः ॥','hariḥ ōm tatsat । tatsarvaṃ śrī paramēśvarārpaṇamastu । ōm śāntiḥ śāntiḥ śāntiḥ ||')]}
+ blocks:[{rows:[r('కాయేన వాచా మనసేంద్రియైర్వా । బుద్ధ్యాత్మనా వా ప్రకృతే స్స్వభావాత్ ।','कायेन वाचा मनसेन्द्रियैर्वा । बुद्ध्यात्मना वा प्रकृते स्स्वभावात् ।','kāyēna vācā manasēndriyairvā । buddhyātmanā vā prakṛtē ssvabhāvāt ।'),r('కరోమి యద్యత్సకలం పరస్మై శ్రీమన్నారాయణాయేతి సమర్పయామి ॥','करोमि यद्यत्सकलं परस्मै श्रीमन्नारायणायेति समर्पयामि ॥','karōmi yadyatsakalaṃ parasmai śrīmannārāyaṇāyēti samarpayāmi ॥'),r('హరిః ఓం తత్సత్ । తత్సర్వం శ్రీ పరమేశ్వరార్పణమస్తు । ఓం శాంతిః శాంతిః శాంతిః ॥','हरिः ॐ तत्सत् । तत्सर्वं श्री परमेश्वरार्पणमस्तु । ॐ शान्तिः शान्तिः शान्तिः ॥','hariḥ ōm tatsat । tatsarvaṃ śrī paramēśvarārpaṇamastu । ōm śāntiḥ śāntiḥ śāntiḥ ॥')]}
  ]}
 ];
 
@@ -970,40 +1083,40 @@ const STEPS=[
 // ============================================================
 function buildMacPanes(){
   const pt=[r('సూర్యశ్చ','सूर्यश्च','sūryaśca'),r('మామన్యుశ్చ','मामन्युश्च','māmanyuśca'),r('మన్యుపతయశ్చ','मन्युपतयश्च','manyupatayaśca'),r('మన్యుకృతేభ్యః','मन्युकृतेभ्यः','manyukṛtēbhyaḥ'),r('పాపేభ్యో రక్షన్తాం','पापेभ्यो रक्षन्तां','pāpēbhyō rakṣantāṃ'),r('యద్రాత్రియా పాపమకార్షమ్','यद्रात्रिया पापमकार्षम्','yadrātriyā pāpamakārṣaṃ'),r('మనసా వాచా హస్తాభ్యాం','मनसा वाचा हस्ताभ्यां','manasā vācā hastābhyāṃ'),r('పద్భ్యాం ఉదరేణ శిశ్నా','पद्भ्यां उदरेण शिश्ना','padbhyāṃ udarēṇa śiśnā'),r('రాత్రిస్తదవలంపతు','रात्रिस्तदवलुम्पतु','rātristadavalumpatu'),r('యత్కించ దురితం మయి','यत्किञ्च दुरितं मयि','yatkiñca duritaṃ mayi'),r('ఇదమహం మామమృత యోనౌ','इदमहं माममृत योनौ','idamahaṃ māmamṛta yōnau'),r('సూర్యే జ్యోతిషి జుహోమి స్వాహా','सूर्ये ज्योतिषि जुहोमि स्वाहा','sūryē jyōtiṣi juhōmi svāhā')];
-  const md=[r('ఆపః పునంతు పృథివీం పృథివీ పూతా పునాతు మాం','आपः पुनन्तु पृथिवीं पृथिवी पूता पुनातु मां','āpaḥ punantu pṛthivīṃ pṛthivī pūtā punātu māṃ'),r('పునంతు బ్రహ్మణస్పతిః బ్రహ్మ పూతా పునాతు మాం','पुनन्तु ब्रह्मणस्पतिः ब्रह्म पूता पुनातु मां','punantu brahmaṇaspatiḥ brahma pūtā punātu māṃ'),r('యదుచ్ఛిష్టం అభోజ్యం యద్వా దుశ్చరితం మమ','यदुच्छिष्टं अभोज्यं यद्वा दुश्चरितं मम','yaducchiṣṭaṃ abhōjyaṃ yadvā duścaritaṃ mama'),r('సర్వం పునంతు మామాపో సతాంచ ప్రతిగ్రహగ్‍ స్వాహా','सर्वं पुनन्तु मामापो सताञ्च प्रतिग्रहगुं स्वाहा','sarvaṃ punantu māmāpō satāñca pratigrahaguṃ svāhā')];
+  const md=[r('ఆపః పునంతు పృథివీం పృథివీ పూతా పునాతు మాం','आपः पुनन्तु पृथिवीं पृथिवी पूता पुनातु मां','āpaḥ punantu pṛthivīṃ pṛthivī pūtā punātu māṃ'),r('పునంతు బ్రహ్మణస్పతిః బ్రహ్మ పూతా పునాతు మాం','पुनन्तु ब्रह्मणस्पतिः ब्रह्म पूता पुनातु मां','punantu brahmaṇaspatiḥ brahma pūtā punātu māṃ'),r('యదుచ్ఛిష్టం అభోజ్యం యద్వా దుశ్చరితం మమ','यदुच्छिष्टं अभोज्यं यद्वा दुश्चरितं मम','yaducchiṣṭaṃ abhōjyaṃ yadvā duścaritaṃ mama'),r('సర్వం పునంతు మామాపో సతాంచ ప్రతిగ్రహగ్ం స్వాహా','सर्वं पुनन्तु मामापो सताञ्च प्रतिग्रहगुं स्वाहा','sarvaṃ punantu māmāpō satāñca pratigrahaguṃ svāhā')];
   const sy=[r('అగ్నిశ్చ','अग्निश्च','agniśca'),r('మామన్యుశ్చ','मामन्युश्च','māmanyuśca'),r('మన్యుపతయశ్చ','मन्युपतयश्च','manyupatayaśca'),r('మన్యుకృతేభ్యః','मन्युकृतेभ्यः','manyukṛtēbhyaḥ'),r('పాపేభ్యో రక్షన్తాం','पापेभ्यो रक्षन्तां','pāpēbhyō rakṣantāṃ'),r('యదహ్నా పాపమకార్షమ్','यदह्ना पापमकार्षम्','yadahnā pāpamakārṣaṃ'),r('మనసా వాచా హస్తాభ్యాం','मनसा वाचा हस्ताभ्यां','manasā vācā hastābhyāṃ'),r('పద్భ్యాం ఉదరేణ శిశ్నా','पद्भ्यां उदरेण शिश्ना','padbhyāṃ udarēṇa śiśnā'),r('అహస్తదవలంపతు','अहस्तदवलुम्पतु','ahastadavalumpatu'),r('యత్కించ దురితం మయి','यत्किञ्च दुरितं मयि','yatkiñca duritaṃ mayi'),r('ఇదమహం మామమృత యోనౌ','इदमहं माममृत योनौ','idamahaṃ māmamṛta yōnau'),r('సత్యే జ్యోతిషి జుహోమి స్వాహా','सत्ये ज्योतिषि जुहोमि स्वाहा','satyē jyōtiṣi juhōmi svāhā')];
-  return `<div class="vt"><div class="vtb on" onclick="swVT(this,'mac')">🌄 ప్రాతః</div><div class="vtb" onclick="swVT(this,'mac')">☀️ మాధ్యాహ్నం</div><div class="vtb" onclick="swVT(this,'mac')">🌇 సాయం</div></div>
-  <div class="vp on" id="mac-0">${audBtn('pratah_sandhya_mantra_achamanam.mp3')}${m3(pt)}</div>
-  <div class="vp" id="mac-1">${audBtn('madhyahnika_sandhya_mantra_achamanam.mp3')}${m3(md)}</div>
-  <div class="vp" id="mac-2">${audBtn('saayam_sandhya_mantra_achamanam.mp3')}${m3(sy)}</div>`;
+  return `<div class="vt" role="tablist" aria-label="Mantra Achamanam time of day"><button type="button" role="tab" aria-selected="true" class="vtb on" onclick="swVT(this,'mac')">🌄 ప్రాతః</button><button type="button" role="tab" aria-selected="false" class="vtb" onclick="swVT(this,'mac')">☀️ మాధ్యాహ్నం</button><button type="button" role="tab" aria-selected="false" class="vtb" onclick="swVT(this,'mac')">🌇 సాయం</button></div>
+  <div class="vp on" role="tabpanel" id="mac-0">${audBtn('pratah_sandhya_mantra_achamanam.mp3')}${m3(pt)}</div>
+  <div class="vp" role="tabpanel" id="mac-1">${audBtn('madhyahnika_sandhya_mantra_achamanam.mp3')}${m3(md)}</div>
+  <div class="vp" role="tabpanel" id="mac-2">${audBtn('saayam_sandhya_mantra_achamanam.mp3')}${m3(sy)}</div>`;
 }
 
 function buildArghyaPanes(){
   const arp=m3([r('ఓం భూర్భువస్సువః ॥ తత్సవితుర్వరేణ్యం భర్గో దేవస్య ధీమహి । ధియో యో నః ప్రచోదయాత్ ॥ (3 సార్లు)','ॐ भूर्भुवस्सुवः ॥ तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि । धियो यो नः प्रचोदयात् ॥ (3 times)','Om bhūrbhuvassuvaḥ ॥ tatsaviturvarēṇyaṃ bhargō dēvasya dhīmahi । dhiyō yō naḥ pracōdayāt ॥ (3 times)')]);
-  const arm=m3([r('ఓం హగ్‍ం సశ్శుచిషద్వసురంతరిక్షసద్దోతా వేదిషదతిథిర్దురోణసత్ ।','ॐ हगुं सश्शुचिषद्वसुरन्तरिक्षसद्दोता वेदिषदतिथिर्दुरोणसत् ।','Om haguṃ saśśuciṣadvasurantarikṣasaddōtā vēdiṣadatithirdurōṇasat ।'),r('నృషద్వరసదృతసద్వ్యోమసదబ్జా గోజా ఋతజా అద్రిజా ఋతం బృహత్ ॥ (3 సార్లు)','नृषद्वरसदृतसद्व्योमसदब्जा गोजा ऋतजा अद्रिजा ऋतं बृहत् ॥ (3 times)','nṛṣadvarasadṛtasadvyōmasadabjā gōjā ṛtajā adrijā ṛtaṃ bṛhat ॥ (3 times)')]);
+  const arm=m3([r('ఓం హగ్ం సశ్శుచిషద్వసురంతరిక్షసద్దోతా వేదిషదతిథిర్దురోణసత్ ।','ॐ हगुं सश्शुचिषद्वसुरन्तरिक्षसद्दोता वेदिषदतिथिर्दुरोणसत् ।','Om haguṃ saśśuciṣadvasurantarikṣasaddōtā vēdiṣadatithirdurōṇasat ।'),r('నృషద్వరసదృతసద్వ్యోమసదబ్జా గోజా ఋతజా అద్రిజా ఋతం బృహత్ ॥ (3 సార్లు)','नृषद्वरसदृतसद्व्योमसदब्जा गोजा ऋतजा अद्रिजा ऋतं बृहत् ॥ (3 times)','nṛṣadvarasadṛtasadvyōmasadabjā gōjā ṛtajā adrijā ṛtaṃ bṛhat ॥ (3 times)')]);
   const ars=m3([r('ఓం భూర్భువస్సువః ॥ తత్సవితుర్వరేణ్యం భర్గో దేవస్య ధీమహి । ధియో యో నః ప్రచోదయాత్ ॥ (3 సార్లు)','ॐ भूर्भुवस्सुवः ॥ तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि । धियो यो नः प्रचोदयात् ॥ (3 times)','Om bhūrbhuvassuvaḥ ॥ tatsaviturvarēṇyaṃ bhargō dēvasya dhīmahi । dhiyō yō naḥ pracōdayāt ॥ (3 times)'),r('ఓం భూః । ఓం భువః । ఓగ్ం సువః । ఓం మహః । ఓం జనః । ఓం తపః । ఓగ్ం సత్యమ్ । (ప్రాయశ్చిత్త అర్ఘ్యం)','ॐ भूः । ॐ भुवः । ओगं सुवः । ॐ महः । ॐ जनः । ॐ तपः । ओगं सत्यम् । (प्रायश्चित्त अर्घ्य)','Om bhūḥ । Om bhuvaḥ । oguṃ suvaḥ । Om mahaḥ । Om janaḥ । Om tapaḥ । oguṃ satyam । (Prāyaścitta arghya)')]);
-  return `<div class="vt"><div class="vtb on" onclick="swVT(this,'ar')">🌄 ప్రాతః (తూర్పు)</div><div class="vtb" onclick="swVT(this,'ar')">☀️ మాధ్యాహ్నం (ఉత్తరం)</div><div class="vtb" onclick="swVT(this,'ar')">🌇 సాయం (పశ్చిమం)</div></div>
-  <div class="vp on" id="ar-0">${arp}</div>
-  <div class="vp" id="ar-1">${audBtn('madhyahnika_arghya.mp3')}${arm}</div>
-  <div class="vp" id="ar-2">${ars}</div>`;
+  return `<div class="vt" role="tablist" aria-label="Arghya time of day"><button type="button" role="tab" aria-selected="true" class="vtb on" onclick="swVT(this,'ar')">🌄 ప్రాతః (తూర్పు)</button><button type="button" role="tab" aria-selected="false" class="vtb" onclick="swVT(this,'ar')">☀️ మాధ్యాహ్నం (ఉత్తరం)</button><button type="button" role="tab" aria-selected="false" class="vtb" onclick="swVT(this,'ar')">🌇 సాయం (పశ్చిమం)</button></div>
+  <div class="vp on" role="tabpanel" id="ar-0">${arp}</div>
+  <div class="vp" role="tabpanel" id="ar-1">${audBtn('madhyahnika_arghya.mp3')}${arm}</div>
+  <div class="vp" role="tabpanel" id="ar-2">${ars}</div>`;
 }
 
 function buildSuPanes(){
   const pt=[r('ఓం మిత్రస్య చర్షణీ ధృత శ్రవో దేవస్య సాన సిమ్ । సత్యం చిత్రశ్ర వస్తమమ్ ।','ॐ मित्रस्य चर्षणी धृत श्रवो देवस्य सान सिम् । सत्यं चित्रश्र वस्तमम् ।','Om mitrasya carṣaṇī dhṛta śravō dēvasya sāna sim । satyaṃ citraśra vastamam ।'),r('మిత్రో జనాన్ యాతయతి ప్రజానన్మిత్రో దాధార పృథివీ ముతద్యామ్ ।','मित्रो जनान् यातयति प्रजानन्मित्रो दाधार पृथिवी मुतद्याम् ।','mitrō janān yātayati prajānanmitrō dādhāra pṛthivī mutadyām ।'),r('మిత్రః కృష్టీ రనిమిషాభి చష్టే సత్యాయ హవ్యం ఘృతవద్విధేమ ।','मित्रः कृष्टी रनिमिषाभि चष्टे सत्याय हव्यं घृतवद्विधेम ।','mitraḥ kṛṣṭī ranimiṣābhi caṣṭē satyāya havyaṃ ghṛtavadvidhēma ।'),r('ప్రసమిత్త్ర మర్త్యో అస్తు ప్రయస్వా న్యస్త ఆదిత్య శిక్షతి వ్రతేన ।','प्रसमित्त्र मर्त्यो अस्तु प्रयस्वा न्यस्त आदित्य शिक्षति व्रतेन ।','prasamittra martyō astu prayasvā nyasta āditya śikṣati vratēna ।'),r('న హన్యతే న జీయతే త్వోతోనైన మగ్ంహో అశ్నో త్యంతితో న దూరాత్ ॥','न हन्यते न जीयते त्वोतोनैन मगुंहो अश्नो त्यन्तितो न दूरात् ॥','na hanyatē na jīyatē tvōtōnaina maguṃhō aśnō tyantitō na dūrāt ॥')];
   const md=[r('ఓం ఆ సత్యేన రజసా వర్తమానో నివేశయ న్నమృతం మర్త్యంచ । హిరణ్యయేన సవితా రథేనాదేవో యాతి భువనా నిపశ్యన్ ॥','ॐ आ सत्येन रजसा वर्तमानो निवेशय न्नमृतं मर्त्यंच । हिरण्ययेन सविता रथेनादेवो याति भुवना निपश्यन् ॥','Om ā satyēna rajasā vartamānō nivēśaya nnamṛtaṃ martyaṃca । hiraṇyayēna savitā rathēnādēvō yāti bhuvanā nipaśyan ॥'),r('ఉద్వ యంతమస స్పరి పశ్యంతో జ్యోతి రుత్తరమ్ । దేవందేవాత్రా సూర్య మగన్మ జ్యోతి రుత్తమం ॥','उद्व यन्तमस स्परि पश्यन्तो ज्योति रुत्तरम् । देवन्देवात्रा सूर्य मगन्म ज्योति रुत्तमं ॥','udva yantamasa spari paśyantō jyōti ruttaram । dēvandēvātrā sūrya maganma jyōti ruttamaṃ ॥'),r('ఉదుత్యం జాతవేదసం దేవం వహంతి కేతవః । దృశే విశ్వాయ సూర్యమ్ ॥','उदुत्यं जातवेदसं देवं वहन्ति केतवः । दृशे विश्वाय सूर्यम् ॥','udutyaṃ jātavēdasaṃ dēvaṃ vahanti kētavaḥ । dṛśē viśvāya sūryam ॥'),r('చిత్రం దేవానా ముదగా దనీకం చక్షుర్మిత్రస్య వరుణ స్యాగ్నేః ।','चित्रं देवाना मुदगा दनीकं चक्षुर्मित्रस्य वरुण स्याग्नेः ।','citraṃ dēvānā mudagā danīkaṃ cakṣurmitrasya varuṇa syāgnēḥ ।'),r('అప్రా ద్యావా పృథివీ అంతరిక్షగ్ం సూర్య ఆత్మా జగత స్తస్థుషశ్చ ॥','अप्रा द्यावा पृथिवी अन्तरिक्षगुं सूर्य आत्मा जगत स्तस्थुषश्च ॥','aprā dyāvā pṛthivī antarikṣaguṃ sūrya ātmā jagata stasthuṣaśca ॥'),r('తచ్చక్షుర్దేవహితం పురస్తాచ్చుక్ర ముచ్చరత్ । పశ్యేమ శరదశ్శతం జీవేమ శరదశ్శతం నందామ శరదశ్శతం మోదామ శరదశ్శతం భవామ శరదశ్శతగ్ం శృణవామ శరదశ్శతం పబ్రవామ శరదశ్శతమజీతాస్యామ శరదశ్శతం జోక్చ సూర్యం దృషే ॥','तच्चक्षुर्देवहितं पुरस्ताच्चुक्र मुच्चरत् । पश्येम शरदश्शतं जीवेम शरदश्शतं नन्दाम शरदश्शतं मोदाम शरदश्शतं भवाम शरदश्शतगुं शृणवाम शरदश्शतं पब्रवाम शरदश्शतमजीतास्याम शरदश्शतं जोक्च सूर्यं दृषे ॥','taccakṣurdēvahitaṃ purastāccukra muccarat । paśyēma śaradaśśataṃ jīvēma śaradaśśataṃ nandāma śaradaśśataṃ mōdāma śaradaśśataṃ bhavāma śaradaśśataguṃ śṛṇavāma śaradaśśataṃ pabravāma śaradaśśatamajītāsyāma śaradaśśataṃ jōkca sūryaṃ dṛṣē ॥'),r('య ఉదగాన్మహతోర్ణవా ద్విభ్రాజమాన స్సరిరస్య మధ్యాత్సమా వృషభో లోహితాక్షసూర్యో విపశ్చిన్మనసా పునాతు ॥','य उदगान्महतोर्णवा द्विभ्राजमान स्सरिरस्य मध्यात्समा वृषभो लोहिताक्षसूर्यो विपश्चिन्मनसा पुनातु ॥','ya udagānmahatōrṇavā dvibhrājamāna ssarirasya madhyātsamā vṛṣabhō lōhitākṣasūryō vipaścinmanasā punātu ॥')];
   const sy=[r('ఓం ఇమమ్మే వరుణ శృధీ హవ మద్యా చ మృడయ । త్వా మవస్యు రాచకే ॥','ॐ इमम्मे वरुण शृधी हव मद्या च मृडय । त्वा मवस्यु राचके ॥','Om imammē varuṇa śṛdhī hava madyā ca mṛḍaya । tvā mavasyu rācakē ॥'),r('తత్వా యామి బ్రహ్మణా వందమానస్త దాశాస్తే యజమానో హవిర్భిః ।','तत्वा यामि ब्रह्मणा वन्दमानस्त दाशास्ते यजमानो हविर्भिः ।','tatvā yāmi brahmaṇā vandamānasta dāśāstē yajamānō havirbhiḥ ।'),r('అహేడమానో వరుణేహ బోధ్యురుశగ్ం సమాన ఆయుః ప్రమోషీః ॥','अहेडमानो वरुणेह बोध्युरुशगुं समान आयुः प्रमोषीः ॥','ahēḍamānō varuṇēha bōdhyuruśaguṃ samāna āyuḥ pramōṣīḥ ॥'),r('యచ్చిద్ధితే విశోయథా ప్రదేవ వరుణవ్రతమ్ । మినీమసిద్య విద్యవి ।','यच्चिद्धिते विशोयथा प्रदेव वरुणव्रतम् । मिनीमसिद्य विद्यवि ।','yacciddhitē viśōyathā pradēva varuṇavratam । minīmasidya vidyavi ।'),r('యత్కించేదం వరుణదైవ్యే జనేభిద్రోహమ్మనుష్యాశ్చరామసి ।','यत्किञ्चेदं वरुणदैव्ये जनेभिद्रोहम्मनुष्याश्चरामसि ।','yatkiñcēdaṃ varuṇadaivyē janēbhidrōhammanuṣyāścarāmasi ।'),r('అచిత్తీ యత్తవ ధర్మాయుయోపిమమానస్తస్మా దేనసో దేవరీరిషః ।','अचित्ती यत्तव धर्मायुयोपिममानस्तस्मा देनसो देवरीरिषः ।','acittī yattava dharmāyuyōpimamānastasmā dēnasō dēvarīriṣaḥ ।'),r('కితవాసో యద్రిరిపుర్నదీవి యద్వాఘా సత్యముతయన్న విద్మ ।','कितवासो यद्रिरिपुर्नदीवि यद्वाघा सत्यमुतयन्न विद्म ।','kitavāsō yadriripurnadīvi yadvāghā satyamutayanna vidma ।'),r('సర్వాతావిష్య శిధిరేవదేవాథాతేస్యామ వరుణ ప్రియాసః ॥','सर्वाताविष्य शिधिरेवदेवाथातेस्याम वरुण प्रियासः ॥','sarvātāviṣya śidhirēvadēvāthātēsyāma varuṇa priyāsaḥ ॥')];
-  return `<div class="vt"><div class="vtb on" onclick="swVT(this,'su')">🌄 ప్రాతః (తూర్పు)</div><div class="vtb" onclick="swVT(this,'su')">☀️ మాధ్యాహ్నం (ఉత్తరం)</div><div class="vtb" onclick="swVT(this,'su')">🌇 సాయం (పశ్చిమం)</div></div>
-  <div class="vp on" id="su-0">${audBtn('pratah_sandhya.mp3')}${m3(pt)}</div>
-  <div class="vp" id="su-1">${audBtn('madhyahnika_sandhya.mp3')}${m3(md)}</div>
-  <div class="vp" id="su-2">${audBtn('saayam_sandhya.mp3')}${m3(sy)}</div>`;
+  return `<div class="vt" role="tablist" aria-label="Surya Upasthanam time of day"><button type="button" role="tab" aria-selected="true" class="vtb on" onclick="swVT(this,'su')">🌄 ప్రాతః (తూర్పు)</button><button type="button" role="tab" aria-selected="false" class="vtb" onclick="swVT(this,'su')">☀️ మాధ్యాహ్నం (ఉత్తరం)</button><button type="button" role="tab" aria-selected="false" class="vtb" onclick="swVT(this,'su')">🌇 సాయం (పశ్చిమం)</button></div>
+  <div class="vp on" role="tabpanel" id="su-0">${audBtn('pratah_sandhya.mp3')}${m3(pt)}</div>
+  <div class="vp" role="tabpanel" id="su-1">${audBtn('madhyahnika_sandhya.mp3')}${m3(md)}</div>
+  <div class="vp" role="tabpanel" id="su-2">${audBtn('saayam_sandhya.mp3')}${m3(sy)}</div>`;
 }
 
 function buildTpPanes(){
   const t0=m3([r('సంధ్యాం తర్పయామి','सन्ध्यां तर्पयामि','sandhyāṃ tarpayāmi'),r('గాయత్రీం తర్పయామి','गायत्रीं तर्पयामि','gāyatrīṃ tarpayāmi'),r('బ్రాహ్మీం తర్పయామి','ब्राह्मीं तर्पयामि','brāhmīṃ tarpayāmi'),r('నిమృజీం తర్పయామి','निमृजीं तर्पयामि','nimṛjīṃ tarpayāmi')]);
   const t1=m3([r('సంధ్యాం తర్పయామి','सन्ध्यां तर्पयामि','sandhyāṃ tarpayāmi'),r('సావిత్రీం తర్పయామి','सावित्रीं तर्पयामि','sāvitrīṃ tarpayāmi'),r('రౌద్రీం తర్పయామి','रौद्रीं तर्पयामि','raudrīṃ tarpayāmi'),r('నిమృజీం తర్పయామి','निमृजीं तर्पयामि','nimṛjīṃ tarpayāmi')]);
   const t2=m3([r('సంధ్యాం తర్పయామి','सन्ध्यां तर्पयामि','sandhyāṃ tarpayāmi'),r('సరస్వతీం తర్పయామి','सरस्वतीं तर्पयामि','sarasvatīṃ tarpayāmi'),r('వైష్ణవీం తర్పయామి','वैष्णवीं तर्पयामि','vaiṣṇavīṃ tarpayāmi'),r('నిమృజీం తర్పయామి','निमृजीं तर्पयामि','nimṛjīṃ tarpayāmi')]);
-  return `<div class="vt"><div class="vtb on" onclick="swVT(this,'tp')">🌄 ప్రాతః</div><div class="vtb" onclick="swVT(this,'tp')">☀️ మాధ్యాహ్నం</div><div class="vtb" onclick="swVT(this,'tp')">🌇 సాయం</div></div>
-  <div class="vp on" id="tp-0">${t0}</div><div class="vp" id="tp-1">${t1}</div><div class="vp" id="tp-2">${t2}</div>`;
+  return `<div class="vt" role="tablist" aria-label="Tarpanam time of day"><button type="button" role="tab" aria-selected="true" class="vtb on" onclick="swVT(this,'tp')">🌄 ప్రాతః</button><button type="button" role="tab" aria-selected="false" class="vtb" onclick="swVT(this,'tp')">☀️ మాధ్యాహ్నం</button><button type="button" role="tab" aria-selected="false" class="vtb" onclick="swVT(this,'tp')">🌇 సాయం</button></div>
+  <div class="vp on" role="tabpanel" id="tp-0">${t0}</div><div class="vp" role="tabpanel" id="tp-1">${t1}</div><div class="vp" role="tabpanel" id="tp-2">${t2}</div>`;
 }
 
 function renderBlock(b){
@@ -1036,15 +1149,22 @@ function buildStep(s){
 function renderAll(){
   document.getElementById('stepsContainer').innerHTML=STEPS.map(buildStep).join('');
   document.getElementById('stepNav').innerHTML=STEPS.map(s=>`<a class="nav-s" href="#step-${s.id}" data-id="${s.id}" onclick="navHL('${s.id}')"><span class="nn">${s.n}</span><span class="nm">${s.te}</span></a>`).join('');
-  document.getElementById('mobnav').innerHTML=STEPS.map(s=>`<button class="mb" onclick="goStep('${s.id}')">${s.n}. ${s.te.split(' ')[0]}</button>`).join('');
+  const mob=document.getElementById('mobnav');
+  if(mob){
+    mob.setAttribute('role','navigation');
+    mob.setAttribute('aria-label','Sandhyavandanam steps');
+    mob.innerHTML=STEPS.map(s=>`<button type="button" class="mb" data-id="${s.id}" onclick="goStep('${s.id}')">${s.n}. ${s.te.split(' ')[0]}</button>`).join('');
+  }
 }
 
 function swVT(btn,pfx){
   const card=btn.closest('.sc'), tabs=btn.parentElement.querySelectorAll('.vtb');
   tabs.forEach((t,i)=>{
-    t.classList.toggle('on',t===btn);
+    const on=t===btn;
+    t.classList.toggle('on',on);
+    t.setAttribute('aria-selected',on?'true':'false');
     const p=card.querySelector(`#${pfx}-${i}`);
-    if(p)p.classList.toggle('on',t===btn);
+    if(p)p.classList.toggle('on',on);
   });
 }
 
@@ -1054,14 +1174,32 @@ function syncTabs(){
     const p0=document.getElementById(pfx+'-0');if(!p0)return;
     const card=p0.closest('.sc');if(!card)return;
     card.querySelectorAll('.vtb').forEach((t,i)=>{
-      t.classList.toggle('on',i===idx);
+      const on=i===idx;
+      t.classList.toggle('on',on);
+      t.setAttribute('aria-selected',on?'true':'false');
       const p=card.querySelector(`#${pfx}-${i}`);
-      if(p)p.classList.toggle('on',i===idx);
+      if(p)p.classList.toggle('on',on);
     });
   });
 }
 
-function navHL(id){document.querySelectorAll('.nav-s').forEach(e=>e.classList.toggle('on',e.dataset.id===id));}
+function navHL(id){
+  document.querySelectorAll('.nav-s').forEach(e=>{
+    const on=e.dataset.id===id;
+    e.classList.toggle('on',on);
+    if(on)e.setAttribute('aria-current','step');else e.removeAttribute('aria-current');
+  });
+  document.querySelectorAll('.mb').forEach(e=>{
+    const on=e.dataset.id===id;
+    e.classList.toggle('on',on);
+    if(on){
+      e.setAttribute('aria-current','step');
+      if(e.offsetParent!==null&&typeof e.scrollIntoView==='function'){
+        e.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+      }
+    }else e.removeAttribute('aria-current');
+  });
+}
 function goStep(id){const el=document.getElementById('step-'+id);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});navHL(id);}}
 
 function setupSearch(inpId,dropId,cb){
@@ -1082,10 +1220,10 @@ function setupSearch(inpId,dropId,cb){
   document.addEventListener('click',e=>{if(!inp.contains(e.target)&&!dd.contains(e.target))dd.style.display='none';});
 }
 
-function setLoc(lat,lon,city){
+function setLoc(lat,lon,city,doSyncTabs=false){
   S.lat=lat;S.lon=lon;S.city=city;
-  localStorage.setItem('sandhya_loc',JSON.stringify({lat,lon,city}));
-  updateAll();
+  try{localStorage.setItem('sandhya_loc',JSON.stringify({lat,lon,city}));}catch(e){}
+  updateAll(doSyncTabs);
 }
 
 function getGPS(){
@@ -1096,7 +1234,7 @@ function getGPS(){
   },e=>alert('GPS error: '+e.message));
 }
 
-function setSandhya(v){S.sandhya=v;S.manualSD=v!=='auto';updateAll();}
+function setSandhya(v){S.sandhya=v;S.manualSD=v!=='auto';savePrefs();updateAll(true);}
 function setEra(btn){
   document.querySelectorAll('#eraPills .op').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
   S.era=btn.dataset.v;savePrefs();updateAll();
@@ -1107,7 +1245,8 @@ function setMasaSys(btn){
 }
 function toggleSolar(){
   S.showSolar=!S.showSolar;
-  document.getElementById('solarTog').classList.toggle('on',S.showSolar);
+  const st=document.getElementById('solarTog');
+  if(st){st.classList.toggle('on',S.showSolar);st.setAttribute('aria-pressed',S.showSolar?'true':'false');}
   document.getElementById('solarStyleWrap').style.display=S.showSolar?'':'none';
   savePrefs();updateAll();
 }
@@ -1115,43 +1254,59 @@ function setSolarStyle(btn){
   document.querySelectorAll('#solarStylePills1 .op, #solarStylePills2 .op').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
   S.solarStyle=btn.dataset.v;savePrefs();updateAll();
 }
+function adjFont(delta){
+  S.fontScale=Math.max(0.8,Math.min(1.6,Math.round((S.fontScale+delta)*10)/10));
+  document.documentElement.style.setProperty('--fs',String(S.fontScale));
+  savePrefs();
+}
+function togHC(){
+  S.hc=!S.hc;
+  document.body.classList.toggle('hc',S.hc);
+  const b=document.getElementById('hcTog');
+  if(b){b.classList.toggle('on',S.hc);b.setAttribute('aria-pressed',S.hc?'true':'false');}
+  savePrefs();
+}
 function applyPanchangPrefUI(){
   document.querySelectorAll('#eraPills .op').forEach(b=>b.classList.toggle('on',b.dataset.v===S.era));
   document.querySelectorAll('#masaPills .op').forEach(b=>b.classList.toggle('on',b.dataset.v===S.masaSys));
   document.querySelectorAll('#solarStylePills1 .op, #solarStylePills2 .op').forEach(b=>b.classList.toggle('on',b.dataset.v===S.solarStyle));
-  document.getElementById('solarTog').classList.toggle('on',S.showSolar);
+  const st=document.getElementById('solarTog');
+  if(st){st.classList.toggle('on',S.showSolar);st.setAttribute('aria-pressed',S.showSolar?'true':'false');}
   document.getElementById('solarStyleWrap').style.display=S.showSolar?'':'none';
+  const ss=document.getElementById('sandhyaSel');if(ss)ss.value=S.sandhya;
+  const lt=document.getElementById('ltog');
+  if(lt){lt.classList.toggle('on',S.learning);lt.setAttribute('aria-pressed',S.learning?'true':'false');}
+  document.body.classList.toggle('lrn',S.learning);
+  document.body.classList.remove('la','lt','ld','li','ltd','lti');
+  document.body.classList.add(S.lang);
+  document.querySelectorAll('.lp').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
+  document.documentElement.style.setProperty('--fs',String(S.fontScale));
+  document.body.classList.toggle('hc',S.hc);
+  const hc=document.getElementById('hcTog');
+  if(hc){hc.classList.toggle('on',S.hc);hc.setAttribute('aria-pressed',S.hc?'true':'false');}
 }
 function setLang(btn){
   document.querySelectorAll('.lp').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
-  const l=btn.dataset.l,body=document.body;
-  body.className=body.className.replace(/\bla\b|\blt\b|\bld\b|\bli\b|\bltd\b|\blti\b/g,'').trim()+' '+l+(S.learning?' lrn':'');
+  const l=btn.dataset.l;
+  document.body.classList.remove('la','lt','ld','li','ltd','lti');
+  document.body.classList.add(l);
   S.lang=l;
+  savePrefs();
 }
 function togLearn(){
   S.learning=!S.learning;
-  document.getElementById('ltog').classList.toggle('on',S.learning);
-  const body=document.body;
-  if(S.learning){if(!body.classList.contains('lrn'))body.classList.add('lrn');}
-  else body.classList.remove('lrn');
+  const lt=document.getElementById('ltog');
+  if(lt){lt.classList.toggle('on',S.learning);lt.setAttribute('aria-pressed',S.learning?'true':'false');}
+  document.body.classList.toggle('lrn',S.learning);
+  savePrefs();
 }
 
-// Analytics
+// Scroll spy (highlights active step in sidebar & horizontal mobile nav)
 function setupSpy(){
-  const sData=JSON.parse(localStorage.getItem('sandhya_scroll_analytics')||'{}');
-  const eTimes={};
   const obs=new IntersectionObserver(es=>{
     es.forEach(e=>{
-      const id=e.target.id;
       if(e.isIntersecting){
-        navHL(id.replace('step-',''));
-        eTimes[id]=Date.now();
-      }else{
-        if(eTimes[id]){
-          sData[id]=(sData[id]||0)+(Date.now()-eTimes[id]);
-          delete eTimes[id];
-          localStorage.setItem('sandhya_scroll_analytics',JSON.stringify(sData));
-        }
+        navHL(e.target.id.replace('step-',''));
       }
     });
   },{threshold:0.3});
@@ -1162,13 +1317,20 @@ window.addEventListener('DOMContentLoaded',()=>{
   renderAll();
   loadPrefs();
   applyPanchangPrefUI();
-  const saved=localStorage.getItem('sandhya_loc');
-  if(saved){const o=JSON.parse(saved);setLoc(o.lat,o.lon,o.city);}
-  else setLoc(S.lat,S.lon,S.city);
+  let loadedLoc=null;
+  try{
+    const saved=localStorage.getItem('sandhya_loc');
+    if(saved)loadedLoc=JSON.parse(saved);
+  }catch(e){}
+  if(loadedLoc&&typeof loadedLoc.lat==='number'&&typeof loadedLoc.lon==='number'&&loadedLoc.city){
+    setLoc(loadedLoc.lat,loadedLoc.lon,loadedLoc.city,true);
+  }else{
+    setLoc(S.lat,S.lon,S.city,true);
+  }
   
   setupSearch('citySearch','cityDrop',(lt,ln,n)=>setLoc(lt,ln,n));
   setupSpy();
-  setInterval(()=>{updateClock();if(!S.manualSD){const s=getSD();if(s!==S._lastSD){S._lastSD=s;updateAll();}}},1000);
+  setInterval(()=>{updateClock();if(!S.manualSD){const s=getSD();if(s!==S._lastSD){S._lastSD=s;updateAll(true);}}},1000);
 });
 </script>
 </body>
